@@ -109,7 +109,7 @@
 
 | Năm | Hội nghị | Bài báo | Chủ đề | Ghi chú |
 |---|---|---|---|---|
-| 2023 | ISSTA | Large Language Models Are Zero-Shot Fuzzers: Fuzzing Deep-Learning Libraries via LLMs (TitanFuzz) | LLM fuzzing | 65 lỗi, 44 lỗi mới; [arXiv 2212.14834](https://arxiv.org/pdf/2212.14834.pdf) |
+| 2023 | ISSTA | Large Language Models Are Zero-Shot Fuzzers: Fuzzing Deep-Learning Libraries via LLMs (TitanFuzz) | LLM fuzzing | 65 lỗi, 41 (bản arXiv) hoặc 44 (bản ISSTA/artifact) lỗi mới; [arXiv 2212.14834](https://arxiv.org/pdf/2212.14834.pdf) |
 | 2024 | ICSE | Fuzz4All: Universal Fuzzing with Large Language Models | LLM fuzzing | 98 lỗi trong GCC, Clang, Z3, OpenJDK...; [arXiv 2308.04748](https://arxiv.org/abs/2308.04748) |
 | 2023 | NeurIPS | Jailbroken: How Does LLM Safety Training Fail? | Jailbreak LLM | Bài có ảnh hưởng lớn |
 | 2024 | NeurIPS (D&B) | AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents | Benchmark bảo mật LLM agent | Bài có ảnh hưởng lớn |
