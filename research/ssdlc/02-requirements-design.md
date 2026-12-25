@@ -285,7 +285,7 @@ Quy tắc DFD tốt (cùng nguồn): không có dữ liệu "từ trên trời r
 
 ### 4.3. STRIDE và STRIDE-per-element
 
-STRIDE do Loren Kohnfelder và Praerit Garg (Microsoft) đề xuất năm 1999 **(chưa xác minh từ tài liệu gốc)**. Mỗi loại threat vi phạm một thuộc tính bảo mật ([MSDN 2006](https://learn.microsoft.com/en-us/archive/msdn-magazine/2006/november/uncover-security-design-flaws-using-the-stride-approach); [OWASP Threat Modeling Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html)):
+STRIDE do Loren Kohnfelder và Praerit Garg (Microsoft) đề xuất trong bài *"The Threats to Our Products"*, Microsoft Interface (tạp chí nội bộ), **01/04/1999**. Thông tin này được xác nhận qua blog "20 Years of STRIDE" của Shostack (2019) và bài hồi tưởng của chính Kohnfelder, chi tiết trong [11 §1.1](11-stride-attack-trees.md#11-bài-báo-gốc-của-kohnfelder-và-garg-1999-đã-xác-minh). Mỗi loại threat vi phạm một thuộc tính bảo mật ([MSDN 2006](https://learn.microsoft.com/en-us/archive/msdn-magazine/2006/november/uncover-security-design-flaws-using-the-stride-approach); [OWASP Threat Modeling Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html)):
 
 | Threat | Thuộc tính bị vi phạm | Ví dụ web | Nhóm mitigation chuẩn |
 |---|---|---|---|
@@ -731,4 +731,5 @@ Các chuẩn đang phát triển (theo NIST IR 8547, 10/2026): một FIPS chữ 
 - Ngày kiểm định: 23/12/2026 (kiểm định độc lập).
 - Số khẳng định đã kiểm: khoảng 150. Gồm: 345 requirement và số requirement từng chương ASVS 5.0 (đếm lại trên mã nguồn), khoảng 65 ASVS ID được trích (nội dung và level), định nghĩa level và định dạng `v5.0.0-x.y.z`, các release ASVS/MASVS, MASVS-PRIVACY, Threat Modeling Manifesto, bảng STRIDE-per-element và ký hiệu DFD (MSDN 2006), tên 7 stage PASTA, LINDDUN GO (33 card), Schneier 1999, DREADful, SDL Bug Bar, nguyên lý OWASP DevGuide, OWASP Top 10:2025/A06 (39 CWE), 29 tên CWE và 12 tên CAPEC, CAPEC 3.9/559, ATT&CK v20.1, tham số Password Storage Cheat Sheet, NIST IR 8547 final (10/2026, bảng 2 và 4, mốc 2030/2035, EO 14412, OMB M-26-15, TLS 1.3 trước 02/01/2030), phiên bản Microsoft TMT, Threat Dragon, pytm, Threagile.
 - Số lỗi đã sửa: 4 lỗi nội dung (trích dẫn tenant isolation trong A06; tên CWE-256; cách LeBlanc mô tả chồng chéo của STRIDE; ví dụ hối lộ trong attack tree của Schneier). Có thêm 4 chỗ bổ sung hoặc làm rõ: thông tin xuất bản Sindre & Opdahl (đã xác minh, bỏ nhãn "chưa xác minh"); LeBlanc đánh giá các yếu tố DREAD là hợp lý; thêm ASVS 3.3.4 (HttpOnly) vào T04; trạng thái FIPS 206.
-- Còn chưa xác minh: ngày phát hành bản cuối OWASP Top 10:2025, số requirement PCI DSS 4.0 về script trên trang thanh toán, chi tiết LINDDUN MAESTRO, mốc Kohnfelder & Garg 1999, chi tiết NIST SP 800-63B-4 (mới chỉ đối chiếu qua ASVS).
+- Còn chưa xác minh: ngày phát hành bản cuối OWASP Top 10:2025, số requirement PCI DSS 4.0 về script trên trang thanh toán, chi tiết LINDDUN MAESTRO, chi tiết NIST SP 800-63B-4 (mới chỉ đối chiếu qua ASVS).
+- Cập nhật 24/12/2026: nguồn gốc STRIDE (Kohnfelder & Garg, 01/04/1999) đã được xác minh qua file 08 và 11.

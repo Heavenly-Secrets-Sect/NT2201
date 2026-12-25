@@ -17,6 +17,11 @@ File này là **bản tổng quan**. Nội dung chuyên sâu, có trích nguồn
 | 05 | DevSecOps & đo lường: pipeline CI/CD mẫu, policy as code, Security Champions, metrics, DORA, DSOMM | [05-devsecops-metrics.md](ssdlc/05-devsecops-metrics.md) |
 | 06 | SSDLC cho hệ thống AI/LLM: OWASP LLM/Agentic Top 10, MITRE ATLAS, NIST AI, threat model LLM | [06-ai-llm-secure-development.md](ssdlc/06-ai-llm-secure-development.md) |
 | 07 | Pháp lý & tuân thủ: Mỹ, EU (CRA, NIS2, AI Act), PCI DSS, Việt Nam | [07-regulations-compliance.md](ssdlc/07-regulations-compliance.md) |
+| 08 | Threat modeling thực hành: quy trình & workshop, Trike/hTMM/PnG/Kill Chain, OWASP Risk Rating, FAIR, pytm/Threagile, nghiên cứu thực nghiệm | [08-threat-modeling-practice.md](ssdlc/08-threat-modeling-practice.md) |
+| 09 | Threat modeling theo loại hệ thống: Cloud/K8s, API, Mobile, IoT/OT/ô tô (TARA), AI agent/MCP, CI/CD; 2 ví dụ hoàn chỉnh | [09-threat-modeling-domains.md](ssdlc/09-threat-modeling-domains.md) |
+| 10 | Trust boundary, attack surface & vulnerability: loại boundary, Zero Trust, CWE/CVE/CAPEC, vòng đời lỗ hổng, bảng boundary → CWE → CVE | [10-trust-boundary-vulnerability.md](ssdlc/10-trust-boundary-vulnerability.md) |
+| 11 | STRIDE & cây tấn công chuyên sâu: S/T/R/I/D/E chi tiết, per-element vs per-interaction, ví dụ mobile banking, định lượng attack tree, ADTree, bài tập | [11-stride-attack-trees.md](ssdlc/11-stride-attack-trees.md) |
+| 12 | Threat statement: threat grammar của AWS Threat Composer, tiêu chí chất lượng, truy vết sang ASVS/test, thư viện 36 statement mẫu | [12-threat-statement.md](ssdlc/12-threat-statement.md) |
 
 ---
 
@@ -84,7 +89,7 @@ File này là **bản tổng quan**. Nội dung chuyên sâu, có trích nguồn
 ### 2.2. Giai đoạn 2 – Thiết kế (Design)
 **Mục tiêu:** tìm lỗi thiết kế trước khi viết code. Lỗi thiết kế thường không thể vá bằng code.
 
-**Threat Modeling (Mô hình hóa mối đe dọa)** là hoạt động cốt lõi, trả lời 4 câu hỏi (theo Threat Modeling Manifesto):
+**Threat Modeling (Mô hình hóa mối đe dọa)** là hoạt động cốt lõi (chuyên sâu trong các file [08](ssdlc/08-threat-modeling-practice.md)–[12](ssdlc/12-threat-statement.md)), trả lời 4 câu hỏi (theo Threat Modeling Manifesto):
 1. Chúng ta đang xây dựng gì? (vẽ **DFD – Data Flow Diagram**, xác định **trust boundary**)
 2. Điều gì có thể sai?
 3. Chúng ta sẽ làm gì với nó?
