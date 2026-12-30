@@ -247,6 +247,50 @@ Các mục cần chốt _(nhóm tự đề xuất; cột ví dụ lấy từ [đ
 |---|---|---|---|
 | | | | |
 
+### Tổ chức thực nghiệm có versioning
+
+**Yêu cầu:** tổ chức thực nghiệm có quản lý phiên bản, để mỗi con số trong báo cáo truy ngược được về đúng mã nguồn, dữ liệu và cấu hình đã tạo ra nó.
+
+**Cần quản lý phiên bản những gì** _(nhóm tự đề xuất)_:
+
+| Thành phần | Cách ghi phiên bản |
+|---|---|
+| Mã nguồn | Commit Git; gắn tag cho bản dùng để đánh giá chính, ví dụ `eval-v1` |
+| Dữ liệu | Tên, phiên bản hoặc revision, mã băm SHA-256; dữ liệu đã xử lý thì kèm script tạo ra nó |
+| Mô hình, adapter | Tên và commit revision trên Hugging Face, không để mặc định `main`; mô hình qua API thì ghi mã phiên bản và ngày gọi |
+| Prompt | Lưu thành tệp trong Git, sửa thì tạo tệp mới (`v1`, `v2`) |
+| Cấu hình | Mỗi thực nghiệm một tệp YAML: seed, temperature, số mẫu, đường dẫn |
+| Môi trường | `requirements.txt` ghi cứng phiên bản hoặc Docker image; phiên bản CUDA, Bandit, CodeQL và bộ luật |
+| Kết quả | Giữ kết quả thô, không ghi đè; mỗi lần chạy một thư mục riêng |
+
+**Cấu trúc thư mục gợi ý:**
+
+```text
+experiments/
+├── configs/      # cấu hình từng thực nghiệm (YAML)
+├── prompts/      # prompt theo phiên bản
+├── data/         # script tải, xử lý và mã băm; không commit dữ liệu lớn
+├── src/          # mã chạy và chấm điểm
+├── runs/         # mỗi lần chạy một thư mục theo mã lần chạy
+└── analysis/     # script tạo bảng, hình từ runs/
+```
+
+**Mã lần chạy:** `<ngày>_<thực nghiệm>_<mô hình>_s<seed>`, ví dụ `20270105_q2-prompt_lpo_s1`. Mỗi thư mục chứa bản sao cấu hình, commit, log, kết quả thô và điểm số.
+
+**Nhật ký thực nghiệm**
+
+| Mã lần chạy | Người chạy | Commit | Cấu hình | Dữ liệu (phiên bản) | Kết quả chính | Trạng thái (thử / chính thức / lỗi) | Ghi chú |
+|---|---|---|---|---|---|---|---|
+| | | | | | | | |
+
+**Quy tắc:**
+
+- Commit trước khi chạy; không chạy đánh giá chính khi mã còn thay đổi chưa commit.
+- Mỗi lần chỉ đổi một yếu tố, đổi thì tạo cấu hình và mã lần chạy mới.
+- Lần chạy lỗi hoặc kết quả xấu vẫn giữ trong nhật ký.
+- Bảng và hình trong bài tạo bằng script từ `runs/`, không chép tay.
+- Tệp lớn (trọng số, dữ liệu, kết quả thô) để ngoài Git, ví dụ Hugging Face, Kaggle Dataset hoặc DVC, và ghi link kèm mã băm. Không commit khóa API.
+
 ### Đóng góp và cách kiểm chứng
 
 **Yêu cầu:** mỗi đóng góp phải gắn với một cách kiểm chứng. Đóng góp chia theo ba loại: phương pháp, đánh giá, khả năng áp dụng.
