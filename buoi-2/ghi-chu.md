@@ -137,6 +137,29 @@ Cách làm _(nhóm tự đề xuất)_:
 |---|---|---|---|
 | | | | |
 
+### Xác định dữ liệu
+
+**Yêu cầu:** xác định rõ dữ liệu, nguồn, đơn vị và nhãn.
+
+| Yếu tố | Câu hỏi cần trả lời _(nhóm tự đề xuất)_ | Ví dụ: phát hiện lỗ hổng trong mã |
+|---|---|---|
+| **Dữ liệu** | Dùng dữ liệu gì, bao nhiêu mẫu, phạm vi nào (ngôn ngữ, thời gian, loại lỗi)? | Hàm C/C++ có và không có lỗ hổng |
+| **Nguồn** | Lấy từ đâu, phiên bản nào, giấy phép có cho dùng không? Công khai hay tự thu thập? | Bộ dữ liệu công khai, hoặc commit vá lỗi gắn với mã CVE |
+| **Đơn vị** | Một mẫu là gì: dòng, hàm, tệp, commit, kho mã hay gói? Thước đo có tính trên cùng đơn vị đó không? | Một hàm |
+| **Nhãn** | Có những nhãn nào, ai hoặc công cụ nào gán, theo tiêu chí gì, sai khoảng bao nhiêu? | Có lỗ hổng / không có lỗ hổng, suy ra từ commit vá lỗi |
+
+**Bảng dữ liệu của nhóm**
+
+| Dữ liệu | Nguồn (link, phiên bản, giấy phép) | Đơn vị | Số mẫu | Nhãn và cách gán | Hạn chế đã biết |
+|---|---|---|---|---|---|
+| | | | | | |
+
+Cần kiểm tra trước khi chạy thực nghiệm:
+
+- **Trùng lặp và rò rỉ:** không để cùng một mẫu, hoặc các mẫu gần giống nhau, nằm ở cả tập huấn luyện và tập kiểm tra. Với LLM, xem dữ liệu có công khai trước thời điểm mô hình được huấn luyện không.
+- **Chất lượng nhãn:** lấy ngẫu nhiên một số mẫu để kiểm tra tay. Commit vá lỗi thường sửa cả phần không liên quan nên dễ gán nhãn sai.
+- **Mất cân bằng nhãn:** ghi tỷ lệ từng nhãn; nếu lệch nhiều thì không chỉ báo độ chính xác (accuracy).
+
 ### Đóng góp và cách kiểm chứng
 
 **Yêu cầu:** mỗi đóng góp phải gắn với một cách kiểm chứng. Đóng góp chia theo ba loại: phương pháp, đánh giá, khả năng áp dụng.
@@ -170,7 +193,7 @@ Track 1 thường đóng góp ở loại đánh giá. Track 2 nên có đóng g�
 4. **Phương pháp:** quy trình thực hiện, phương pháp nền để đối chứng
    - Track 1: cách thu nhỏ phạm vi, cách so với bài gốc
    - Track 2: phương pháp đề xuất, các thành phần sẽ bóc tách
-5. **Thiết kế thực nghiệm:** dữ liệu, môi trường, thước đo, số lần chạy
+5. **Thiết kế thực nghiệm:** [dữ liệu (nguồn, đơn vị, nhãn)](#xác-định-dữ-liệu), môi trường, thước đo, số lần chạy
 6. **Kết quả dự kiến và đóng góp:** mỗi đóng góp kèm [cách kiểm chứng](#đóng-góp-và-cách-kiểm-chứng)
 7. **Rủi ro và phương án dự phòng:** thiếu mã nguồn hoặc dữ liệu, chi phí, đạo đức
 8. **Kế hoạch:** các mốc thời gian, phân công
