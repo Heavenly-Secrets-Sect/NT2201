@@ -24,11 +24,25 @@ Danh mục có **19 nhóm** chủ đề (đã xác nhận), tổng 127 đề tà
 
 ### Hai track
 
-| Track | Tên | Yêu cầu / phạm vi | Đề tài phù hợp |
+| Track | Tên | Trọng tâm | Trạng thái |
 |---|---|---|---|
-| 1 | Nghiên cứu cơ bản | _(điền)_ | |
-| 2 | Nghiên cứu nâng cao | _(điền)_ | |
+| 1 | Nghiên cứu cơ bản | Chủ yếu **tái lập** kết quả bài báo và **so sánh đối chứng** | Đã ghi nhận |
+| 2 | Nghiên cứu nâng cao | _(điền)_ | Chưa có thông tin |
 
+**Track 1: cách triển khai** _(nhóm tự đề xuất, không phải yêu cầu của giảng viên)_
+
+1. **Chọn phạm vi:** một hoặc hai kết quả chính của bài báo, không cần tái lập toàn bộ.
+2. **Tái lập:** chạy lại với mã nguồn và dữ liệu gốc, ghi rõ phiên bản, cấu hình, số lần chạy.
+3. **Đối chiếu:** đặt số đo được cạnh số trong bài, giải thích chênh lệch.
+4. **So sánh đối chứng:** so với một phương pháp nền trên cùng dữ liệu và cùng thước đo, mỗi lần chỉ đổi một yếu tố.
+5. **Kết luận:** kết quả nào lặp lại được, kết quả nào không, trong điều kiện nào.
+
+Khi chọn đề tài cho track 1, ưu tiên bài có mã nguồn và dữ liệu công khai, chạy được với tài nguyên của nhóm. Cột *Gợi ý mở rộng và đánh giá* trong [danh mục](danh-sach-de-tai.md) thường đã nêu sẵn phép so sánh có thể dùng làm đối chứng.
+
+**Cần xác nhận về hai track**
+
+- [ ] Track 2 yêu cầu gì thêm so với track 1:
+- [ ] Track 1 có bắt buộc phần mở rộng không, hay tái lập và so sánh là đủ:
 - [ ] Danh mục 127 đề tài thuộc track nào, hay mỗi track có tiêu chí riêng:
 - [ ] Khác nhau giữa hai track về sản phẩm nộp, khối lượng và cách chấm:
 - [ ] Có được chọn track tùy ý không, hay theo nhóm/điều kiện:
@@ -54,7 +68,6 @@ Danh mục có **19 nhóm** chủ đề (đã xác nhận), tổng 127 đề tà
 
 - [ ] Hạn và cách đăng ký đề tài:
 - [ ] Số người mỗi nhóm; hai nhóm có được trùng đề tài không:
-- [ ] Yêu cầu: tái hiện bài báo, mở rộng, hay cả hai:
 - [ ] Sản phẩm phải nộp (báo cáo, mã nguồn, slide, demo) và các mốc:
 - [ ] Cách chấm điểm:
 - [ ] Có được đề xuất đề tài ngoài danh mục không:
