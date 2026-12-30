@@ -160,6 +160,63 @@ Cần kiểm tra trước khi chạy thực nghiệm:
 - **Chất lượng nhãn:** lấy ngẫu nhiên một số mẫu để kiểm tra tay. Commit vá lỗi thường sửa cả phần không liên quan nên dễ gán nhãn sai.
 - **Mất cân bằng nhãn:** ghi tỷ lệ từng nhãn; nếu lệch nhiều thì không chỉ báo độ chính xác (accuracy).
 
+### Phân tích khám phá dữ liệu (EDA)
+
+> Kiến thức nhóm tự bổ sung.
+
+**EDA (Exploratory Data Analysis)** là bước xem xét dữ liệu bằng thống kê mô tả và biểu đồ trước khi chạy mô hình, để hiểu dữ liệu, phát hiện lỗi và chọn chỉ số phù hợp.
+
+| Bước | Xem gì | Công cụ / biểu đồ | Dùng để quyết định |
+|---|---|---|---|
+| 1. Tổng quan | Số mẫu, số cột, kiểu dữ liệu, giá trị thiếu | `df.info()`, `df.describe()`, `df.isna().sum()` | Loại hoặc bổ sung mẫu thiếu |
+| 2. Trùng lặp | Mẫu trùng hoàn toàn, mẫu gần giống | Băm nội dung đã chuẩn hóa, độ tương đồng Jaccard | Khử trùng **trước khi** chia tập |
+| 3. Nhãn | Tỷ lệ từng nhãn, theo loại lỗi (CWE), theo dự án | Biểu đồ cột | Cách chia tập, chọn chỉ số |
+| 4. Phân bố | Độ dài mã, số token, độ phức tạp | Histogram, boxplot; dùng trung vị khi phân bố lệch | Ngưỡng cắt, cửa sổ ngữ cảnh của mô hình |
+| 5. Ngoại lai | Mẫu quá dài, rỗng, mã sinh tự động | Boxplot, xem tay | Giữ hay loại, ghi rõ lý do |
+| 6. Quan hệ | Đặc trưng nào đi cùng nhãn | Boxplot theo nhãn, hệ số tương quan | Phát hiện lối tắt: ví dụ hàm có lỗ hổng luôn dài hơn thì mô hình có thể chỉ học độ dài |
+| 7. Thời gian và nguồn | Phân bố theo năm, theo dự án | Biểu đồ đường, biểu đồ cột | Chia theo thời gian hoặc theo dự án để tránh rò rỉ |
+
+- Mọi bước lọc cần ghi số mẫu trước và sau.
+- Chia tập xong thì chỉ phân tích sâu trên tập huấn luyện; không dùng tập kiểm tra để chọn đặc trưng hay ngưỡng.
+- Điều thấy được từ EDA mới là gợi ý cho giả thuyết, cần thực nghiệm riêng để kiểm chứng.
+
+### Lựa chọn chỉ số
+
+> Kiến thức nhóm tự bổ sung.
+
+Với bài toán phân loại, coi "có lỗ hổng" là lớp dương: **TP** báo đúng, **FP** báo nhầm, **FN** bỏ sót, **TN** đúng là an toàn.
+
+| Chỉ số | Công thức / ý nghĩa | Khi nào dùng |
+|---|---|---|
+| Accuracy | (TP + TN) / tổng số mẫu | Chỉ khi nhãn tương đối cân bằng |
+| Precision | TP / (TP + FP): trong các cảnh báo, bao nhiêu là đúng | Khi cảnh báo nhầm tốn công xử lý |
+| Recall | TP / (TP + FN): trong các lỗi thật, tìm được bao nhiêu | Khi bỏ sót gây hậu quả lớn |
+| FPR | FP / (FP + TN): tỷ lệ mẫu an toàn bị báo nhầm | Công cụ quét số lượng lớn mẫu an toàn |
+| F1 | 2 × Precision × Recall / (Precision + Recall) | Cần cân bằng precision và recall |
+| MCC | Tương quan giữa dự đoán và nhãn, dùng cả bốn ô TP, FP, FN, TN | Nhãn lệch, cần một số tổng hợp |
+| PR-AUC | Diện tích dưới đường precision–recall | So mô hình trên nhiều ngưỡng khi lớp dương hiếm |
+| ROC-AUC | Khả năng xếp mẫu dương trên mẫu âm | So khả năng xếp hạng; dễ trông quá tốt khi lớp dương hiếm |
+
+**Ví dụ vì sao accuracy dễ gây hiểu nhầm:** 1.000 hàm, 50 hàm có lỗ hổng. Mô hình luôn trả lời "an toàn" đạt accuracy 95% nhưng recall bằng 0.
+
+**Theo từng dạng bài toán trong danh mục:**
+
+| Bài toán | Chỉ số chính | Chỉ số đi kèm |
+|---|---|---|
+| Phát hiện lỗ hổng | Precision, recall, F1 hoặc MCC | FPR, kết quả theo CWE |
+| Định vị lỗi | Top-k (lỗi thật nằm trong k vị trí đầu), MRR | Số dòng phải đọc |
+| Sinh mã an toàn | Tỷ lệ mã **vừa đúng chức năng vừa an toàn** | Tỷ lệ đạt riêng từng tiêu chí |
+| Sửa lỗi, thẩm định bản vá | Tỷ lệ bản vá đúng (qua kiểm thử và được xác nhận) | Bản vá qua kiểm thử nhưng sai, lỗi hồi quy |
+| Thư viện do LLM đề xuất | Tỷ lệ thư viện không tồn tại | Tỷ lệ lặp lại cùng một tên giữa các lần chạy |
+| Tấn công và phòng thủ tác tử | Tỷ lệ tấn công thành công (ASR) | Tỷ lệ hoàn thành nhiệm vụ bình thường |
+
+**Cách chọn:**
+
+1. Xuất phát từ câu hỏi nghiên cứu và hậu quả của từng loại sai (báo nhầm hay bỏ sót).
+2. Xem tỷ lệ nhãn từ EDA, rồi chọn **một chỉ số chính** trước khi chạy và vài chỉ số phụ. Không đổi chỉ số chính sau khi thấy kết quả.
+3. Track 1 giữ đúng chỉ số của bài gốc để so được, thêm chỉ số khác nếu chỉ số gốc có hạn chế.
+4. Báo kèm chi phí (thời gian, token, tiền), số lần chạy và độ dao động hoặc khoảng tin cậy.
+
 ### Đóng góp và cách kiểm chứng
 
 **Yêu cầu:** mỗi đóng góp phải gắn với một cách kiểm chứng. Đóng góp chia theo ba loại: phương pháp, đánh giá, khả năng áp dụng.
@@ -193,7 +250,7 @@ Track 1 thường đóng góp ở loại đánh giá. Track 2 nên có đóng g�
 4. **Phương pháp:** quy trình thực hiện, phương pháp nền để đối chứng
    - Track 1: cách thu nhỏ phạm vi, cách so với bài gốc
    - Track 2: phương pháp đề xuất, các thành phần sẽ bóc tách
-5. **Thiết kế thực nghiệm:** [dữ liệu (nguồn, đơn vị, nhãn)](#xác-định-dữ-liệu), môi trường, thước đo, số lần chạy
+5. **Thiết kế thực nghiệm:** [dữ liệu (nguồn, đơn vị, nhãn)](#xác-định-dữ-liệu), môi trường, [chỉ số](#lựa-chọn-chỉ-số), số lần chạy
 6. **Kết quả dự kiến và đóng góp:** mỗi đóng góp kèm [cách kiểm chứng](#đóng-góp-và-cách-kiểm-chứng)
 7. **Rủi ro và phương án dự phòng:** thiếu mã nguồn hoặc dữ liệu, chi phí, đạo đức
 8. **Kế hoạch:** các mốc thời gian, phân công
