@@ -80,7 +80,30 @@ Ví dụ với bài toán "LLM đề xuất thư viện không tồn tại" (nh�
 - **Vòng 2:** `package hallucination`, `slopsquatting`, `dependency confusion`, `software supply chain`
 - **Vòng 3:** giữ bài đo tỷ lệ thư viện bịa ra khi sinh mã; loại bài chỉ nói về gói độc hại nói chung
 
-Ghi lại từ khóa, nơi tìm và ngày tìm ở mỗi vòng để đưa vào phần *Nghiên cứu liên quan* của đề cương. Track 1 dùng vòng 3 để chọn bài gốc cần tái lập; track 2 dùng vòng 3 để chỉ ra ngách còn trống so với các bài gần nhất.
+Ghi mỗi lần tìm vào [nhật ký tìm kiếm](#nhật-ký-tìm-kiếm) để đưa vào phần *Nghiên cứu liên quan* của đề cương. Track 1 dùng vòng 3 để chọn bài gốc cần tái lập; track 2 dùng vòng 3 để chỉ ra ngách còn trống so với các bài gần nhất.
+
+### Nhật ký tìm kiếm
+
+**Yêu cầu:** có nhật ký tìm kiếm để tránh trùng lặp, gồm tìm lại truy vấn đã tìm và đọc lại bài đã xét.
+
+Mẫu và quy tắc _(nhóm tự đề xuất)_:
+
+**Bảng 1. Các lần tìm**
+
+| Ngày | Người tìm | Vòng | Truy vấn (nguyên văn) | Nơi tìm | Bộ lọc (năm, loại bài) | Số bài đã xem | Số bài mới |
+|---|---|---|---|---|---|---|---|
+| | | | | | | | |
+
+**Bảng 2. Các bài đã xét** (mỗi bài một dòng)
+
+| Mã định danh (DOI / arXiv) | Tên bài | Năm | Tìm thấy từ truy vấn | Quyết định (giữ / loại / đọc sau) | Lý do | Người đọc |
+|---|---|---|---|---|---|---|
+| | | | | | | |
+
+- **Trước khi tìm:** xem bảng 1. Truy vấn đã có thì chỉ tìm bài mới từ ngày tìm gần nhất.
+- **Trước khi thêm bài:** tra bảng 2 theo DOI hoặc mã arXiv (bỏ phần phiên bản `v1`, `v2`), sau đó tra theo tên bài.
+- **Bản arXiv và bản hội nghị của cùng một bài:** gộp một dòng, ghi cả hai mã, trích dẫn bản chính thức.
+- **Bài bị loại vẫn giữ trong bảng** kèm lý do, để không ai phải đọc lại.
 
 ### Cập nhật tài liệu tham khảo liên tục
 
