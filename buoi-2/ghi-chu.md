@@ -53,7 +53,7 @@ Khi chọn đề tài cho track 1, ưu tiên bài có mã nguồn và dữ liệ
 3. **So sánh phương pháp:** chạy phương pháp đề xuất và các phương pháp hiện có trên cùng dữ liệu, cùng thước đo, cùng ngân sách.
 4. **Bóc tách phương pháp:** bỏ hoặc thay lần lượt từng thành phần để biết phần nào thực sự tạo ra kết quả.
 5. **Củng cố bằng chứng:** chạy nhiều lần, báo độ dao động, phân tích ca thất bại và nêu giới hạn.
-6. **Nêu đóng góp:** một đến ba ý, mỗi ý gắn với một kết quả thực nghiệm cụ thể.
+6. **Nêu đóng góp:** một đến ba ý, mỗi ý gắn với một [cách kiểm chứng](#đóng-góp-và-cách-kiểm-chứng) cụ thể.
 
 Track 2 vẫn nên bắt đầu bằng việc tái lập một phương pháp nền, để có mốc so sánh đáng tin.
 
@@ -137,6 +137,24 @@ Cách làm _(nhóm tự đề xuất)_:
 |---|---|---|---|
 | | | | |
 
+### Đóng góp và cách kiểm chứng
+
+**Yêu cầu:** mỗi đóng góp phải gắn với một cách kiểm chứng. Đóng góp chia theo ba loại: phương pháp, đánh giá, khả năng áp dụng.
+
+| Loại đóng góp | Ví dụ đóng góp | Cách kiểm chứng _(nhóm tự đề xuất)_ |
+|---|---|---|
+| **Phương pháp** | Kỹ thuật mới hoặc cải tiến một thành phần | So với phương pháp nền trên cùng dữ liệu, cùng thước đo; bóc tách để chứng minh phần mới tạo ra cải thiện |
+| **Đánh giá** | Bộ dữ liệu, thước đo, kết quả tái lập hoặc so sánh mới | Kiểm tra chất lượng nhãn (hai người gán, đo độ đồng thuận); chạy nhiều lần, báo độ dao động; công khai mã và dữ liệu để người khác chạy lại |
+| **Khả năng áp dụng** | Công cụ hoặc quy trình dùng được trong thực tế | Chạy trên dự án thực; đo thời gian, chi phí, cảnh báo nhầm; thử trên dự án hoặc ngôn ngữ khác |
+
+**Bảng đóng góp của nhóm** (đóng góp nào chưa điền được cách kiểm chứng thì bỏ hoặc viết lại)
+
+| Đóng góp | Loại | Cách kiểm chứng | Thước đo và mức coi là đạt | Kết quả |
+|---|---|---|---|---|
+| | | | | |
+
+Track 1 thường đóng góp ở loại đánh giá. Track 2 nên có đóng góp về phương pháp, kèm đánh giá hoặc khả năng áp dụng.
+
 ### Bản đề xuất nghiên cứu (nộp trong 2 tuần)
 
 - **Yêu cầu:** trong 2 tuần kể từ buổi 2, đưa ra bản đề xuất nghiên cứu ở dạng **đề cương mục lục**.
@@ -153,7 +171,7 @@ Cách làm _(nhóm tự đề xuất)_:
    - Track 1: cách thu nhỏ phạm vi, cách so với bài gốc
    - Track 2: phương pháp đề xuất, các thành phần sẽ bóc tách
 5. **Thiết kế thực nghiệm:** dữ liệu, môi trường, thước đo, số lần chạy
-6. **Kết quả dự kiến và đóng góp**
+6. **Kết quả dự kiến và đóng góp:** mỗi đóng góp kèm [cách kiểm chứng](#đóng-góp-và-cách-kiểm-chứng)
 7. **Rủi ro và phương án dự phòng:** thiếu mã nguồn hoặc dữ liệu, chi phí, đạo đức
 8. **Kế hoạch:** các mốc thời gian, phân công
 9. **Tài liệu tham khảo**
