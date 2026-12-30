@@ -66,6 +66,22 @@ Track 2 vẫn nên bắt đầu bằng việc tái lập một phương pháp n�
 - [ ] Khác nhau giữa hai track về sản phẩm nộp, khối lượng và cách chấm:
 - [ ] Có được chọn track tùy ý không, hay theo nhóm/điều kiện:
 
+### Tìm bài báo theo 3 vòng
+
+| Vòng | Việc chính | Cách làm _(nhóm tự đề xuất)_ | Kết quả |
+|---|---|---|---|
+| 1 | **Tìm theo bài toán** | Viết bài toán thành một câu (đầu vào, đầu ra, mục tiêu an toàn), tìm bằng từ khóa của chính câu đó, chưa tìm theo tên công cụ | Danh sách bài ban đầu |
+| 2 | **Mở rộng thuật ngữ** | Lấy từ đồng nghĩa, tên gọi khác, từ viết tắt trong các bài ở vòng 1 rồi tìm lại; xem thêm bài được trích dẫn và bài trích dẫn lại | Danh sách mở rộng, bảng thuật ngữ |
+| 3 | **Chọn bài toán gần nhất** | So từng bài với bài toán của nhóm theo đầu vào, đầu ra, dữ liệu, thước đo; giữ lại các bài giống nhất | Vài bài gần nhất, trong đó có bài gốc hoặc phương pháp nền |
+
+Ví dụ với bài toán "LLM đề xuất thư viện không tồn tại" (nhóm 13):
+
+- **Vòng 1:** `LLM recommends non-existent packages`
+- **Vòng 2:** `package hallucination`, `slopsquatting`, `dependency confusion`, `software supply chain`
+- **Vòng 3:** giữ bài đo tỷ lệ thư viện bịa ra khi sinh mã; loại bài chỉ nói về gói độc hại nói chung
+
+Ghi lại từ khóa, nơi tìm và ngày tìm ở mỗi vòng để đưa vào phần *Nghiên cứu liên quan* của đề cương. Track 1 dùng vòng 3 để chọn bài gốc cần tái lập; track 2 dùng vòng 3 để chỉ ra ngách còn trống so với các bài gần nhất.
+
 ### Bản đề xuất nghiên cứu (nộp trong 2 tuần)
 
 - **Yêu cầu:** trong 2 tuần kể từ buổi 2, đưa ra bản đề xuất nghiên cứu ở dạng **đề cương mục lục**.
@@ -126,6 +142,7 @@ Track 2 vẫn nên bắt đầu bằng việc tái lập một phương pháp n�
 | Việc | Người phụ trách | Hạn |
 |---|---|---|
 | Chọn track, lập danh sách 2–3 đề tài | | Tuần 1 |
+| Tìm bài theo 3 vòng cho từng đề tài | | Tuần 1 |
 | Đọc bài gốc, kiểm tra mã nguồn và dữ liệu, chạy thử vài mẫu | | Tuần 1 |
 | Chốt đề tài | | Cuối tuần 1 |
 | Viết đề cương mục lục, mỗi mục vài ý chính | | Tuần 2 |
