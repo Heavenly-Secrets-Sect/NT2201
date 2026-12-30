@@ -82,6 +82,21 @@ Ví dụ với bài toán "LLM đề xuất thư viện không tồn tại" (nh�
 
 Ghi lại từ khóa, nơi tìm và ngày tìm ở mỗi vòng để đưa vào phần *Nghiên cứu liên quan* của đề cương. Track 1 dùng vòng 3 để chọn bài gốc cần tái lập; track 2 dùng vòng 3 để chỉ ra ngách còn trống so với các bài gần nhất.
 
+### Cập nhật tài liệu tham khảo liên tục
+
+**Yêu cầu:** cập nhật liên tục tài liệu tham khảo về bài toán đang làm, không chỉ tìm một lần lúc viết đề cương.
+
+Cách làm _(nhóm tự đề xuất)_:
+
+- **Định kỳ:** mỗi tuần tìm lại bằng bộ từ khóa của vòng 2, lọc bài mới từ lần tìm trước; đặt thông báo từ khóa và trích dẫn trên Google Scholar cho các bài gần nhất.
+- **Khi có bài mới sát bài toán:** so lại như vòng 3. Track 1 xem có phương pháp nền hoặc kết quả tái lập mới không; track 2 xem ngách và giả thuyết còn mới không, nếu không thì điều chỉnh sớm.
+- **Kiểm tra phiên bản:** bài arXiv đã được công bố chính thức hoặc có bản mới thì cập nhật trích dẫn.
+- **Trước mỗi mốc nộp:** tìm lại một lần và rà danh sách tham khảo.
+
+| Ngày cập nhật | Bài báo (link) | Liên quan đến bài toán thế nào | Ảnh hưởng đến đề tài |
+|---|---|---|---|
+| | | | |
+
 ### Bản đề xuất nghiên cứu (nộp trong 2 tuần)
 
 - **Yêu cầu:** trong 2 tuần kể từ buổi 2, đưa ra bản đề xuất nghiên cứu ở dạng **đề cương mục lục**.
@@ -144,6 +159,7 @@ Ghi lại từ khóa, nơi tìm và ngày tìm ở mỗi vòng để đưa vào 
 | Chọn track, lập danh sách 2–3 đề tài | | Tuần 1 |
 | Tìm bài theo 3 vòng cho từng đề tài | | Tuần 1 |
 | Đọc bài gốc, kiểm tra mã nguồn và dữ liệu, chạy thử vài mẫu | | Tuần 1 |
+| Cập nhật tài liệu tham khảo về bài toán | | Hằng tuần, đến khi nộp đồ án |
 | Chốt đề tài | | Cuối tuần 1 |
 | Viết đề cương mục lục, mỗi mục vài ý chính | | Tuần 2 |
 | Rà soát và nộp bản đề xuất | | Cuối tuần 2 |
