@@ -27,7 +27,7 @@ Danh mục có **19 nhóm** chủ đề (đã xác nhận), tổng 127 đề tà
 | Track | Tên | Trọng tâm | Trạng thái |
 |---|---|---|---|
 | 1 | Nghiên cứu cơ bản | Chủ yếu **tái lập** kết quả bài báo và **so sánh đối chứng** | Đã ghi nhận |
-| 2 | Nghiên cứu nâng cao | _(điền)_ | Chưa có thông tin |
+| 2 | Nghiên cứu nâng cao | Tìm **ngách nghiên cứu**, đưa ra **giả thuyết mới**, **so sánh** các phương pháp và **bóc tách** từng phương pháp (ablation); cần có đóng góp và sức thuyết phục cao | Đã ghi nhận |
 
 **Track 1: cách triển khai** _(nhóm tự đề xuất, không phải yêu cầu của giảng viên)_
 
@@ -39,9 +39,20 @@ Danh mục có **19 nhóm** chủ đề (đã xác nhận), tổng 127 đề tà
 
 Khi chọn đề tài cho track 1, ưu tiên bài có mã nguồn và dữ liệu công khai, chạy được với tài nguyên của nhóm. Cột *Gợi ý mở rộng và đánh giá* trong [danh mục](danh-sach-de-tai.md) thường đã nêu sẵn phép so sánh có thể dùng làm đối chứng.
 
+**Track 2: cách triển khai** _(nhóm tự đề xuất, không phải yêu cầu của giảng viên)_
+
+1. **Tìm ngách:** đọc các bài cùng nhóm chủ đề, chỉ ra điều chưa ai làm hoặc làm chưa đủ, kèm trích dẫn.
+2. **Đặt giả thuyết:** viết thành câu kiểm chứng được, nêu trước kết quả nào sẽ bác bỏ nó.
+3. **So sánh phương pháp:** chạy phương pháp đề xuất và các phương pháp hiện có trên cùng dữ liệu, cùng thước đo, cùng ngân sách.
+4. **Bóc tách phương pháp:** bỏ hoặc thay lần lượt từng thành phần để biết phần nào thực sự tạo ra kết quả.
+5. **Củng cố bằng chứng:** chạy nhiều lần, báo độ dao động, phân tích ca thất bại và nêu giới hạn.
+6. **Nêu đóng góp:** một đến ba ý, mỗi ý gắn với một kết quả thực nghiệm cụ thể.
+
+Track 2 vẫn nên bắt đầu bằng việc tái lập một phương pháp nền, để có mốc so sánh đáng tin.
+
 **Cần xác nhận về hai track**
 
-- [ ] Track 2 yêu cầu gì thêm so với track 1:
+- [ ] Track 2 cần đóng góp mới đến mức nào; giả thuyết bị bác bỏ có được chấp nhận không:
 - [ ] Track 1 có bắt buộc phần mở rộng không, hay tái lập và so sánh là đủ:
 - [ ] Danh mục 127 đề tài thuộc track nào, hay mỗi track có tiêu chí riêng:
 - [ ] Khác nhau giữa hai track về sản phẩm nộp, khối lượng và cách chấm:
