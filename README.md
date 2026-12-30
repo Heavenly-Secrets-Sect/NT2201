@@ -8,6 +8,11 @@ An toàn ứng dụng và hệ thống - NT2201.26.2.CH.01
 - [Bộ tài liệu SSDLC chi tiết (12 chuyên đề, đã kiểm định nguồn)](buoi-1/ssdlc/)
 - [Tổng hợp bài báo nghiên cứu An toàn thông tin 2023 – 2026](buoi-1/infosec-papers-2023-2026.md)
 
+### Buổi 2: Đồ án môn học
+- [Ghi chú buổi 2](buoi-2/ghi-chu.md): mục tiêu đồ án, hai track (nghiên cứu cơ bản và nâng cao), việc cần hỏi giảng viên
+- [Danh mục đồ án HK2 2026–2027 (127 đề tài, 19 nhóm)](buoi-2/danh-sach-de-tai.md)
+- [CSV gốc của giảng viên (v2.7)](buoi-2/official-NT2201_DanhMuc_DoAn_HK2_2026-2027_v2.csv)
+
 ### Bài báo nghiên cứu 2022 – 2026 theo hướng
 Tổng cộng 164 bài trên arXiv, đăng lần đầu từ 2022 đến 2026 (2022: 28, 2023: 58, 2024: 17, 2025: 16, 2026: 45). Chi tiết từng hướng, nơi công bố đã xác minh và các câu hỏi nghiên cứu còn mở nằm trong [buoi-1/papers/](buoi-1/papers/README.md).
 
