@@ -27,7 +27,7 @@ Danh mục có **19 nhóm** chủ đề (đã xác nhận), tổng 127 đề tà
 | Track | Tên | Trọng tâm | Trạng thái |
 |---|---|---|---|
 | 1 | Nghiên cứu cơ bản | Chủ yếu **tái lập** kết quả bài báo ở **môi trường, phạm vi nhỏ**: chạy thử, đánh giá **khả năng tái lập** so với bài gốc và **so sánh đối chứng** | Đã ghi nhận |
-| 2 | Nghiên cứu nâng cao | Tìm **ngách nghiên cứu**, đưa ra **giả thuyết mới**, **so sánh** các phương pháp và **bóc tách** từng phương pháp (ablation); cần có đóng góp và sức thuyết phục cao | Đã ghi nhận |
+| 2 | Nghiên cứu nâng cao | Tìm **ngách nghiên cứu**, đưa ra **giả thuyết mới**, **so sánh** các phương pháp và **bóc tách** từng phương pháp (ablation); cần có đóng góp và sức thuyết phục cao. Cần **nộp ở hội nghị hạng A** | Đã ghi nhận |
 
 **Track 1: cách triển khai** _(nhóm tự đề xuất, không phải yêu cầu của giảng viên)_
 
@@ -66,6 +66,27 @@ Track 2 vẫn nên bắt đầu bằng việc tái lập một phương pháp n�
 - [ ] Khác nhau giữa hai track về sản phẩm nộp, khối lượng và cách chấm:
 - [ ] Có được chọn track tùy ý không, hay theo nhóm/điều kiện:
 
+### Bản đề xuất nghiên cứu (nộp trong 2 tuần)
+
+- **Yêu cầu:** trong 2 tuần kể từ buổi 2, đưa ra bản đề xuất nghiên cứu ở dạng **đề cương mục lục**.
+- **Hạn cụ thể:** _(điền ngày)_
+
+**Khung mục lục** _(nhóm tự đề xuất, chỉnh lại nếu giảng viên có mẫu)_
+
+1. **Giới thiệu:** bối cảnh, vấn đề an toàn, lý do chọn đề tài, track đã chọn
+2. **Mục tiêu và câu hỏi nghiên cứu:** mục tiêu, câu hỏi, phạm vi và giới hạn
+   - Track 1: kết quả nào của bài gốc sẽ được tái lập
+   - Track 2: ngách nghiên cứu và giả thuyết mới
+3. **Nghiên cứu liên quan:** bài báo gốc, các phương pháp hiện có, khoảng trống
+4. **Phương pháp:** quy trình thực hiện, phương pháp nền để đối chứng
+   - Track 1: cách thu nhỏ phạm vi, cách so với bài gốc
+   - Track 2: phương pháp đề xuất, các thành phần sẽ bóc tách
+5. **Thiết kế thực nghiệm:** dữ liệu, môi trường, thước đo, số lần chạy
+6. **Kết quả dự kiến và đóng góp**
+7. **Rủi ro và phương án dự phòng:** thiếu mã nguồn hoặc dữ liệu, chi phí, đạo đức
+8. **Kế hoạch:** các mốc thời gian, phân công
+9. **Tài liệu tham khảo**
+
 ### Đã biết từ danh mục v2.7
 
 - Có 127 đề tài (P001–P127), chia 19 nhóm. Mỗi đề tài gắn với một bài báo, kèm gợi ý mở rộng và cách đánh giá.
@@ -86,6 +107,7 @@ Track 2 vẫn nên bắt đầu bằng việc tái lập một phương pháp n�
 ### Cần hỏi hoặc xác nhận với giảng viên
 
 - [ ] Hạn và cách đăng ký đề tài:
+- [ ] Bản đề xuất: ngày nộp, nơi nộp, có mẫu hoặc giới hạn số trang không:
 - [ ] Số người mỗi nhóm; hai nhóm có được trùng đề tài không:
 - [ ] Sản phẩm phải nộp (báo cáo, mã nguồn, slide, demo) và các mốc:
 - [ ] Cách chấm điểm:
@@ -103,7 +125,11 @@ Track 2 vẫn nên bắt đầu bằng việc tái lập một phương pháp n�
 
 | Việc | Người phụ trách | Hạn |
 |---|---|---|
-| | | |
+| Chọn track, lập danh sách 2–3 đề tài | | Tuần 1 |
+| Đọc bài gốc, kiểm tra mã nguồn và dữ liệu, chạy thử vài mẫu | | Tuần 1 |
+| Chốt đề tài | | Cuối tuần 1 |
+| Viết đề cương mục lục, mỗi mục vài ý chính | | Tuần 2 |
+| Rà soát và nộp bản đề xuất | | Cuối tuần 2 |
 
 ## 4. Chưa hiểu, cần xem lại
 
