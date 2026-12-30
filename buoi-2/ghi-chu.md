@@ -220,7 +220,9 @@ Track 1 thường đóng góp ở loại đánh giá. Track 2 nên có đóng g�
 
 - [ ] Hạn và cách đăng ký đề tài:
 - [ ] Bản đề xuất: ngày nộp, nơi nộp, có mẫu hoặc giới hạn số trang không:
-- [ ] Số người mỗi nhóm; hai nhóm có được trùng đề tài không:
+- [ ] Số người mỗi nhóm:
+- [x] Hai nhóm có được trùng đề tài không: **không**
+- [x] Track 2 cần nộp hay phải được nhận: **phải được nhận**, hội nghị hạng A trở lên theo CORE
 - [ ] Sản phẩm phải nộp (báo cáo, mã nguồn, slide, demo) và các mốc:
 - [ ] Cách chấm điểm:
 - [ ] Có được đề xuất đề tài ngoài danh mục không:
@@ -229,9 +231,12 @@ Track 1 thường đóng góp ở loại đánh giá. Track 2 nên có đóng g�
 
 | Mã | Lý do chọn | Mã nguồn / dữ liệu có sẵn? | Rủi ro |
 |---|---|---|---|
-| | | | |
+| **P006** LPO | Đủ mô hình gốc / SFT / LPO để so sánh bên trong | Có: mã, dữ liệu, tập đánh giá, adapter | Mảng sinh mã an toàn đông người làm |
+| P102 MnemBound | Đã chạy lại, khớp số trong bài (2378/2400 = 99.1%) | Có | Xa hướng LLM; chủ yếu phân tích lại output có sẵn |
+| P002 DeepGuard | Can thiệp vào biểu diễn nhiều tầng | Có mã, không có weights | Repo phải vá mới chạy; huấn luyện bản 1.3B hết bộ nhớ trên một T4 |
+| P001 GoodVibe | Can thiệp ở cấp nơ-ron | Có mã trên [Zenodo](https://zenodo.org/records/20412229) | Thiếu mô hình chấm điểm chính |
 
-**Đề tài chốt:**
+**Đề tài chốt:** P006 – LPO, Track 2 (30/12/2026). Chi tiết, giả thuyết và kế hoạch: [de-tai-P006.md](de-tai-P006.md).
 
 ## 3. Việc cần làm
 

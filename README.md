@@ -13,6 +13,7 @@ An toàn ứng dụng và hệ thống - NT2201.26.2.CH.01
 - [Danh mục đồ án HK2 2026–2027 (127 đề tài, 19 nhóm)](buoi-2/danh-sach-de-tai.md)
 - [Gợi ý chọn đề tài: khả năng tái lập và resource](buoi-2/goi-y-de-tai.md) (kèm [kết quả quét từng bài](buoi-2/scan/))
 - [Đề xuất bài toán Track 2 (hội nghị hạng A): gap, link, hạn nộp](buoi-2/de-xuat-track-2.md)
+- [**Đề tài chốt: P006 – LPO** (giả thuyết, kế hoạch, nơi nộp)](buoi-2/de-tai-P006.md)
 - [CSV gốc của giảng viên (v2.7)](buoi-2/official-NT2201_DanhMuc_DoAn_HK2_2026-2027_v2.csv)
 
 ### Bài báo nghiên cứu 2022 – 2026 theo hướng
