@@ -26,16 +26,23 @@ Danh mục có **19 nhóm** chủ đề (đã xác nhận), tổng 127 đề tà
 
 | Track | Tên | Trọng tâm | Trạng thái |
 |---|---|---|---|
-| 1 | Nghiên cứu cơ bản | Chủ yếu **tái lập** kết quả bài báo và **so sánh đối chứng** | Đã ghi nhận |
+| 1 | Nghiên cứu cơ bản | Chủ yếu **tái lập** kết quả bài báo ở **môi trường, phạm vi nhỏ**: chạy thử, đánh giá **khả năng tái lập** so với bài gốc và **so sánh đối chứng** | Đã ghi nhận |
 | 2 | Nghiên cứu nâng cao | Tìm **ngách nghiên cứu**, đưa ra **giả thuyết mới**, **so sánh** các phương pháp và **bóc tách** từng phương pháp (ablation); cần có đóng góp và sức thuyết phục cao | Đã ghi nhận |
 
 **Track 1: cách triển khai** _(nhóm tự đề xuất, không phải yêu cầu của giảng viên)_
 
-1. **Chọn phạm vi:** một hoặc hai kết quả chính của bài báo, không cần tái lập toàn bộ.
-2. **Tái lập:** chạy lại với mã nguồn và dữ liệu gốc, ghi rõ phiên bản, cấu hình, số lần chạy.
-3. **Đối chiếu:** đặt số đo được cạnh số trong bài, giải thích chênh lệch.
-4. **So sánh đối chứng:** so với một phương pháp nền trên cùng dữ liệu và cùng thước đo, mỗi lần chỉ đổi một yếu tố.
-5. **Kết luận:** kết quả nào lặp lại được, kết quả nào không, trong điều kiện nào.
+1. **Thu nhỏ phạm vi:** chọn một hoặc hai kết quả chính, lấy tập con dữ liệu hoặc mô hình nhỏ hơn. Ghi rõ đã thu nhỏ những gì và cách chọn tập con.
+2. **Dựng môi trường và chạy thử:** chạy vài mẫu trước để kiểm tra mã nguồn, dữ liệu, thời gian và chi phí. Nếu không chạy được thì đổi phạm vi hoặc đổi đề tài sớm.
+3. **Tái lập:** chạy trên toàn bộ phạm vi đã chọn, ghi phiên bản, cấu hình, số lần chạy.
+4. **So với bài gốc:** điền bảng bên dưới và giải thích chênh lệch.
+5. **So sánh đối chứng:** so với một phương pháp nền trên cùng dữ liệu và cùng thước đo, mỗi lần chỉ đổi một yếu tố.
+6. **Kết luận về khả năng tái lập:** tái lập được, tái lập một phần hay không tái lập được, kèm lý do.
+
+| Kết quả cần tái lập | Thiết lập bài gốc | Thiết lập của nhóm | Số trong bài | Số nhóm đo | Chênh lệch và lý do | Mức tái lập |
+|---|---|---|---|---|---|---|
+| | | | | | | |
+
+Vì phạm vi đã thu nhỏ, số đo không so trực tiếp được với số của bài gốc. Nên so thêm xu hướng (phương pháp nào tốt hơn, hơn khoảng bao nhiêu); nếu bài có công bố kết quả từng mẫu thì tính lại số của bài trên đúng tập con đó.
 
 Khi chọn đề tài cho track 1, ưu tiên bài có mã nguồn và dữ liệu công khai, chạy được với tài nguyên của nhóm. Cột *Gợi ý mở rộng và đánh giá* trong [danh mục](danh-sach-de-tai.md) thường đã nêu sẵn phép so sánh có thể dùng làm đối chứng.
 
@@ -53,6 +60,7 @@ Track 2 vẫn nên bắt đầu bằng việc tái lập một phương pháp n�
 **Cần xác nhận về hai track**
 
 - [ ] Track 2 cần đóng góp mới đến mức nào; giả thuyết bị bác bỏ có được chấp nhận không:
+- [ ] Track 1 được thu nhỏ phạm vi đến mức nào (tập con dữ liệu, mô hình nhỏ hơn):
 - [ ] Track 1 có bắt buộc phần mở rộng không, hay tái lập và so sánh là đủ:
 - [ ] Danh mục 127 đề tài thuộc track nào, hay mỗi track có tiêu chí riêng:
 - [ ] Khác nhau giữa hai track về sản phẩm nộp, khối lượng và cách chấm:
