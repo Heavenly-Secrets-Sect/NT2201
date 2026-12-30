@@ -1,0 +1,2935 @@
+[
+ {
+  "topic": "01-llm-agent-security",
+  "arxiv": "2302.12173",
+  "title": "Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection",
+  "authors": [
+   "Kai Greshake",
+   "Sahar Abdelnabi",
+   "Shailesh Mishra",
+   "Christoph Endres",
+   "Thorsten Holz",
+   "Mario Fritz"
+  ],
+  "first_posted": "2023-02",
+  "venue": "Proceedings of the 16th ACM Workshop on Artificial Intelligence and Security",
+  "venue_source": "crossref",
+  "year": 2023,
+  "doi": "10.1145/3605764.3623985",
+  "note_vi": "Bài nền tảng về indirect prompt injection: lệnh độc nằm trong dữ liệu mà ứng dụng truy xuất; có taxonomy tác động và demo trên hệ thống thật (Bing Chat)."
+ },
+ {
+  "topic": "01-llm-agent-security",
+  "arxiv": "2310.12815",
+  "title": "Formalizing and Benchmarking Prompt Injection Attacks and Defenses",
+  "authors": [
+   "Yupei Liu",
+   "Yuqi Jia",
+   "Runpeng Geng",
+   "Jinyuan Jia",
+   "Neil Zhenqiang Gong"
+  ],
+  "first_posted": "2023-10",
+  "venue": "USENIX Security 2024",
+  "venue_source": "author-comment",
+  "year": null,
+  "doi": null,
+  "note_vi": "Hình thức hoá prompt injection; đánh giá 5 tấn công, 10 phòng thủ, 10 LLM, 7 tác vụ."
+ },
+ {
+  "topic": "01-llm-agent-security",
+  "arxiv": "2406.13352",
+  "title": "AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents",
+  "authors": [
+   "Edoardo Debenedetti",
+   "Jie Zhang",
+   "Mislav Balunović",
+   "Luca Beurer-Kellner",
+   "Marc Fischer",
+   "Florian Tramèr"
+  ],
+  "first_posted": "2024-06",
+  "venue": "Advances in Neural Information Processing Systems 37",
+  "venue_source": "crossref",
+  "year": 2024,
+  "doi": "10.52202/079017-2636",
+  "note_vi": "Môi trường đánh giá agent dùng tool: 97 tác vụ, 629 test case bảo mật."
+ },
+ {
+  "topic": "01-llm-agent-security",
+  "arxiv": "2402.06363",
+  "title": "StruQ: Defending Against Prompt Injection with Structured Queries",
+  "authors": [
+   "Sizhe Chen",
+   "Julien Piet",
+   "Chawin Sitawarin",
+   "David Wagner"
+  ],
+  "first_posted": "2024-02",
+  "venue": "USENIX Security 2025",
+  "venue_source": "author-comment",
+  "year": null,
+  "doi": null,
+  "note_vi": "Tách kênh lệnh và dữ liệu bằng front-end định dạng và LLM fine-tune."
+ },
+ {
+  "topic": "01-llm-agent-security",
+  "arxiv": "2403.04960",
+  "title": "IsolateGPT: An Execution Isolation Architecture for LLM-Based Agentic Systems",
+  "authors": [
+   "Yuhao Wu",
+   "Franziska Roesner",
+   "Tadayoshi Kohno",
+   "Ning Zhang",
+   "Umar Iqbal"
+  ],
+  "first_posted": "2024-03",
+  "venue": "Proceedings 2025 Network and Distributed System Security Symposium",
+  "venue_source": "crossref",
+  "year": 2025,
+  "doi": "10.14722/ndss.2025.241131",
+  "note_vi": "Kiến trúc cô lập thực thi giữa các app trong hệ thống LLM."
+ },
+ {
+  "topic": "01-llm-agent-security",
+  "arxiv": "2503.18813",
+  "title": "Defeating Prompt Injections by Design",
+  "authors": [
+   "Edoardo Debenedetti",
+   "Ilia Shumailov",
+   "Tianqi Fan",
+   "Jamie Hayes",
+   "Nicholas Carlini",
+   "Daniel Fabian",
+   "Christoph Kern",
+   "Chongyang Shi",
+   "Andreas Terzis",
+   "Florian Tramèr"
+  ],
+  "first_posted": "2025-03",
+  "venue": "2026 IEEE Conference on Secure and Trustworthy Machine Learning (SaTML)",
+  "venue_source": "crossref",
+  "year": 2026,
+  "doi": "10.1109/satml68715.2026.00040",
+  "note_vi": "CaMeL: tách luồng điều khiển và dữ liệu, dùng capability. Giải 77% tác vụ AgentDojo với bảo đảm bảo mật (không phòng thủ: 84%)."
+ },
+ {
+  "topic": "01-llm-agent-security",
+  "arxiv": "2510.09023",
+  "title": "The Attacker Moves Second: Stronger Adaptive Attacks Bypass Defenses Against Llm Jailbreaks and Prompt Injections",
+  "authors": [
+   "Milad Nasr",
+   "Nicholas Carlini",
+   "Chawin Sitawarin",
+   "Sander V. Schulhoff",
+   "Jamie Hayes",
+   "Michael Ilie",
+   "Juliette Pluto",
+   "Shuang Song",
+   "Harsh Chaudhari",
+   "Ilia Shumailov",
+   "Abhradeep Thakurta",
+   "Kai Yuanqing Xiao",
+   "Andreas Terzis",
+   "Florian Tramèr"
+  ],
+  "first_posted": "2025-10",
+  "venue": null,
+  "venue_source": null,
+  "year": null,
+  "doi": null,
+  "note_vi": "Tấn công thích nghi vượt qua 12 phòng thủ, phần lớn đạt tỷ lệ thành công trên 90%. Bắt buộc đọc nếu định đề xuất phòng thủ."
+ },
+ {
+  "topic": "01-llm-agent-security",
+  "arxiv": "2508.14925",
+  "title": "MCPTox: A Benchmark for Tool Poisoning Attack on Real-World MCP Servers",
+  "authors": [
+   "Zhiqiang Wang",
+   "Yichao Gao",
+   "Yanting Wang",
+   "Suyuan Liu",
+   "Haifeng Sun",
+   "Haoran Cheng",
+   "Guanquan Shi",
+   "Haohua Du",
+   "Xiangyang Li"
+  ],
+  "first_posted": "2025-08",
+  "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+  "venue_source": "crossref",
+  "year": 2026,
+  "doi": "10.1609/aaai.v40i42.40895",
+  "note_vi": "Benchmark tool poisoning trên 45 MCP server thật, 353 tool, 20 agent; tỷ lệ tấn công cao nhất 72,8%."
+ },
+ {
+  "topic": "01-llm-agent-security",
+  "arxiv": "2601.11893",
+  "title": "Taming Various Privilege Escalation in LLM-Based Agent Systems: A Mandatory Access Control Framework",
+  "authors": [
+   "Zimo Ji",
+   "Daoyuan Wu",
+   "Wenyuan Jiang",
+   "Pingchuan Ma",
+   "Zongjie Li",
+   "Yudong Gao",
+   "Shuai Wang",
+   "Yingjiu Li"
+  ],
+  "first_posted": "2026-01",
+  "venue": null,
+  "venue_source": null,
+  "year": null,
+  "doi": null,
+  "note_vi": "SEAgent: kiểm soát truy cập bắt buộc dựa trên ABAC và đồ thị luồng thông tin, chống leo thang đặc quyền."
+ },
+ {
+  "topic": "01-llm-agent-security",
+  "arxiv": "2605.17634",
+  "title": "AI Agents May Always Fall for Prompt Injections",
+  "authors": [
+   "Sahar Abdelnabi",
+   "Eugene Bagdasarian"
+  ],
+  "first_posted": "2026-05",
+  "venue": "NeurIPS 2026",
+  "venue_source": "author-comment",
+  "year": null,
+  "doi": null,
+  "note_vi": "Dùng Contextual Integrity để lập luận rằng tách lệnh/dữ liệu là chưa đủ; nêu lập luận bất khả thi."
+ },
+ {
+  "topic": "01-llm-agent-security",
+  "arxiv": "2606.15609",
+  "title": "FragFuse: Bypassing Access Control of Large Language Model Agents via Memory-Based Query Fragmentation and Fusion",
+  "authors": [
+   "Zixin Rao",
+   "Wentian Zhu",
+   "Chan Aristella Lu",
+   "Zhaorun Chen",
+   "Wei Niu",
+   "Le Guan",
+   "Bo Li",
+   "Zhen Xiang"
+  ],
+  "first_posted": "2026-06",
+  "venue": "USENIX Security 2026",
+  "venue_source": "author-comment",
+  "year": null,
+  "doi": null,
+  "note_vi": "Vượt kiểm soát truy cập bằng cách chia nhỏ truy vấn qua bộ nhớ dài hạn của agent."
+ },
+ {
+  "topic": "01-llm-agent-security",
+  "arxiv": "2610.13651",
+  "title": "ToFu: Exploiting and Fuzzing the LLM-Orchestrator-Tool Trust Boundary",
+  "authors": [
+   "Md Nazmul Islam Ananto",
+   "Pierre Prevost-Avenel",
+   "Colin Smith",
+   "Kyungtae Kim",
+   "Taegyu Kim",
+   "Arslan Khan"
+  ],
+  "first_posted": "2026-10",
+  "venue": null,
+  "venue_source": null,
+  "year": null,
+  "doi": null,
+  "note_vi": "Tự sinh kiểm tra ngữ nghĩa và fuzz harness cho tool: 273 MCP server, 3405 tool; lỗi đã xác minh ở 343 tool."
+ },
+ {
+  "topic": "01-llm-agent-security",
+  "arxiv": "2206.11349",
+  "title": "Prompt Injection: Parameterization of Fixed Inputs",
+  "authors": [
+   "Eunbi Choi",
+   "Yongrae Jo",
+   "Joel Jang",
+   "Minjoon Seo"
+  ],
+  "first_posted": "2022-05",
+  "venue": null,
+  "venue_source": null,
+  "year": null,
+  "doi": null,
+  "note_vi": "Công trình sớm về prompt injection, đề xuất tham số hóa đầu vào cố định để giảm rủi ro chèn lệnh."
+ },
+ {
+  "topic": "01-llm-agent-security",
+  "arxiv": "2306.05499",
+  "title": "Prompt Injection attack against LLM-integrated Applications",
+  "authors": [
+   "Yi Liu",
+   "Gelei Deng",
+   "Yuekang Li",
+   "Kailong Wang",
+   "Zihao Wang",
+   "Xiaofeng Wang",
+   "Tianwei Zhang",
+   "Yepang Liu",
+   "Haoyu Wang",
+   "Yan Zheng",
+   "Leo Yu Zhang",
+   "Yang Liu"
+  ],
+  "first_posted": "2023-06",
+  "venue": null,
+  "venue_source": null,
+  "year": null,
+  "doi": null,
+  "note_vi": "Khảo sát prompt injection trên ứng dụng thực tế tích hợp LLM, nền tảng cho nhiều nghiên cứu sau này."
+ },
+ {
+  "topic": "01-llm-agent-security",
+  "arxiv": "2308.01990",
+  "title": "From Prompt Injections to SQL Injection Attacks: How Protected is Your LLM-Integrated Web Application?",
+  "authors": [
+   "Rodrigo Pedro",
+   "Daniel Castro",
+   "Paulo Carreira",
+   "Nuno Santos"
+  ],
+  "first_posted": "2023-08",
+  "venue": null,
+  "venue_source": null,
+  "year": null,
+  "doi": null,
+  "note_vi": "Cho thấy prompt injection có thể dẫn tới SQL injection trong ứng dụng web tích hợp LLM."
+ },
+ {
+  "topic": "01-llm-agent-security",
+  "arxiv": "2309.02926",
+  "title": "Demystifying RCE Vulnerabilities in LLM-Integrated Apps",
+  "authors": [
+   "Tong Liu",
+   "Zizhuang Deng",
+   "Guozhu Meng",
+   "Yuekang Li",
+   "Kai Chen"
+  ],
+  "first_posted": "2023-09",
+  "venue": "Proceedings of the 2024 on ACM SIGSAC Conference on Computer and Communications Security",
+  "venue_source": "crossref",
+  "year": 2024,
+  "doi": "10.1145/3658644.3690338",
+  "note_vi": "Phân tích lỗ hổng thực thi mã từ xa (RCE) trong các ứng dụng tích hợp LLM."
+ },
+ {
+  "topic": "01-llm-agent-security",
+  "arxiv": "2312.14197",
+  "title": "Benchmarking and Defending Against Indirect Prompt Injection Attacks on Large Language Models",
+  "authors": [
+   "Jingwei Yi",
+   "Yueqi Xie",
+   "Bin Zhu",
+   "Emre Kiciman",
+   "Guangzhong Sun",
+   "Xing Xie",
+   "Fangzhao Wu"
+  ],
+  "first_posted": "2023-12",
+  "venue": "Proceedings of the 31st ACM SIGKDD Conference on Knowledge Discovery and Data Mining V.1",
+  "venue_source": "crossref",
+  "year": 2025,
+  "doi": "10.1145/3690624.3709179",
+  "note_vi": "Nghiên cứu prompt injection gián tiếp qua nội dung bên ngoài và đề xuất hướng phòng thủ."
+ },
+ {
+  "topic": "01-llm-agent-security",
+  "arxiv": "2312.00374",
+  "title": "The Philosopher's Stone: Trojaning Plugins of Large Language Models",
+  "authors": [
+   "Tian Dong",
+   "Minhui Xue",
+   "Guoxing Chen",
+   "Rayne Holland",
+   "Yan Meng",
+   "Shaofeng Li",
+   "Zhen Liu",
+   "Haojin Zhu"
+  ],
+  "first_posted": "2023-12",
+  "venue": "Proceedings 2025 Network and Distributed System Security Symposium",
+  "venue_source": "crossref",
+  "year": 2025,
+  "doi": "10.14722/ndss.2025.230164",
+  "note_vi": "Trình bày cách cài trojan vào plugin của LLM, một bề mặt tấn công của hệ agent."
+ },
+ {
+  "topic": "01-llm-agent-security",
+  "arxiv": "2307.02483",
+  "title": "Jailbroken: How Does LLM Safety Training Fail?",
+  "authors": [
+   "Alexander Wei",
+   "Nika Haghtalab",
+   "Jacob Steinhardt"
+  ],
+  "first_posted": "2023-07",
+  "venue": "Advances in Neural Information Processing Systems 36",
+  "venue_source": "crossref",
+  "year": 2023,
+  "doi": "10.52202/075280-3508",
+  "note_vi": "Phân tích vì sao huấn luyện an toàn của LLM có thể bị vượt qua bằng jailbreak."
+ },
+ {
+  "topic": "01-llm-agent-security",
+  "arxiv": "2308.03825",
+  "title": "\"Do Anything Now\": Characterizing and Evaluating In-The-Wild Jailbreak Prompts on Large Language Models",
+  "authors": [
+   "Xinyue Shen",
+   "Zeyuan Chen",
+   "Michael Backes",
+   "Yun Shen",
+   "Yang Zhang"
+  ],
+  "first_posted": "2023-08",
+  "venue": "Proceedings of the 2024 on ACM SIGSAC Conference on Computer and Communications Security",
+  "venue_source": "crossref",
+  "year": 2024,
+  "doi": "10.1145/3658644.3670388",
+  "note_vi": "Đặc trưng hóa các jailbreak prompt thu thập ngoài thực tế trên LLM."
+ },
+ {
+  "topic": "01-llm-agent-security",
+  "arxiv": "2307.08715",
+  "title": "MasterKey: Automated Jailbreak Across Multiple Large Language Model Chatbots",
+  "authors": [
+   "Gelei Deng",
+   "Yi Liu",
+   "Yuekang Li",
+   "Kailong Wang",
+   "Ying Zhang",
+   "Zefeng Li",
+   "Haoyu Wang",
+   "Tianwei Zhang",
+   "Yang Liu"
+  ],
+  "first_posted": "2023-07",
+  "venue": null,
+  "venue_source": null,
+  "year": null,
+  "doi": null,
+  "note_vi": "Tự động hóa jailbreak trên nhiều chatbot LLM, công bố tại NDSS 2024."
+ },
+ {
+  "topic": "02-software-supply-chain",
+  "arxiv": "2204.04008",
+  "title": "Taxonomy of Attacks on Open-Source Software Supply Chains",
+  "authors": [
+   "Piergiorgio Ladisa",
+   "Henrik Plate",
+   "Matias Martinez",
+   "Olivier Barais"
+  ],
+  "first_posted": "2022-04",
+  "venue": "2023 IEEE Symposium on Security and Privacy (SP)",
+  "venue_source": "crossref",
+  "year": 2023,
+  "doi": "10.1109/sp46215.2023.10179304",
+  "note_vi": "Taxonomy dạng attack tree: 107 vector tấn công, 94 sự cố thật, 33 biện pháp; khảo sát 17 chuyên gia và 134 lập trình viên."
+ },
+ {
+  "topic": "02-software-supply-chain",
+  "arxiv": "2202.13953",
+  "title": "Practical Automated Detection of Malicious npm Packages",
+  "authors": [
+   "Adriana Sejfia",
+   "Max Schäfer"
+  ],
+  "first_posted": "2022-02",
+  "venue": "Proceedings of the 44th International Conference on Software Engineering",
+  "venue_source": "crossref",
+  "year": 2022,
+  "doi": "10.1145/3510003.3510104",
+  "note_vi": "Amalfi: phát hiện gói npm độc hại bằng classifier, tái tạo gói từ mã nguồn và phát hiện bản sao."
+ },
+ {
+  "topic": "02-software-supply-chain",
+  "arxiv": "2301.05362",
+  "title": "An Empirical Study on Software Bill of Materials: Where We Stand and the Road Ahead",
+  "authors": [
+   "Boming Xia",
+   "Tingting Bi",
+   "Zhenchang Xing",
+   "Qinghua Lu",
+   "Liming Zhu"
+  ],
+  "first_posted": "2023-01",
+  "venue": "2023 IEEE/ACM 45th International Conference on Software Engineering (ICSE)",
+  "venue_source": "crossref",
+  "year": 2023,
+  "doi": "10.1109/icse48619.2023.00219",
+  "note_vi": "Phỏng vấn 17 người, khảo sát 65 người về thực trạng áp dụng SBOM."
+ },
+ {
+  "topic": "02-software-supply-chain",
+  "arxiv": "2309.11021",
+  "title": "An Empirical Study of Malicious Code In PyPI Ecosystem",
+  "authors": [
+   "Wenbo Guo",
+   "Zhengzi Xu",
+   "Chengwei Liu",
+   "Cheng Huang",
+   "Yong Fang",
+   "Yang Liu"
+  ],
+  "first_posted": "2023-09",
+  "venue": "2023 38th IEEE/ACM International Conference on Automated Software Engineering (ASE)",
+  "venue_source": "crossref",
+  "year": 2023,
+  "doi": "10.1109/ase56229.2023.00135",
+  "note_vi": "4.669 file gói độc hại trên PyPI; hơn 50% có nhiều hành vi độc hại."
+ },
+ {
+  "topic": "02-software-supply-chain",
+  "arxiv": "2309.02637",
+  "title": "Killing Two Birds with One Stone: Malicious Package Detection in NPM and PyPI using a Single Model of Malicious Behavior Sequence",
+  "authors": [
+   "Junan Zhang",
+   "Kaifeng Huang",
+   "Yiheng Huang",
+   "Bihuan Chen",
+   "Ruisi Wang",
+   "Chong Wang",
+   "Xin Peng"
+  ],
+  "first_posted": "2023-09",
+  "venue": "ACM Transactions on Software Engineering and Methodology",
+  "venue_source": "crossref",
+  "year": 2025,
+  "doi": "10.1145/3705304",
+  "note_vi": "Cerebro: một mô hình chuỗi hành vi dùng chung cho npm và PyPI."
+ },
+ {
+  "topic": "02-software-supply-chain",
+  "arxiv": "2310.09571",
+  "title": "On the Feasibility of Cross-Language Detection of Malicious Packages in npm and PyPI",
+  "authors": [
+   "Piergiorgio Ladisa",
+   "Serena Elisa Ponta",
+   "Nicola Ronzoni",
+   "Matias Martinez",
+   "Olivier Barais"
+  ],
+  "first_posted": "2023-10",
+  "venue": "Annual Computer Security Applications Conference",
+  "venue_source": "crossref",
+  "year": 2023,
+  "doi": "10.1145/3627106.3627138",
+  "note_vi": "Đặc trưng độc lập ngôn ngữ để phát hiện chéo npm và PyPI."
+ },
+ {
+  "topic": "02-software-supply-chain",
+  "arxiv": "2502.06662",
+  "title": "Pinning Is Futile: You Need More Than Local Dependency Versioning to Defend against Supply Chain Attacks",
+  "authors": [
+   "Hao He",
+   "Bogdan Vasilescu",
+   "Christian Kästner"
+  ],
+  "first_posted": "2025-02",
+  "venue": "Proceedings of the ACM on Software Engineering",
+  "venue_source": "crossref",
+  "year": 2025,
+  "doi": "10.1145/3715728",
+  "note_vi": "Mô phỏng npm: ghim phiên bản dependency trực tiếp có thể làm tăng rủi ro nhận bản cập nhật độc hại ở đồ thị lớn."
+ },
+ {
+  "topic": "02-software-supply-chain",
+  "arxiv": "2512.04338",
+  "title": "One Detector Fits All: Robust and Adaptive Detection of Malicious Packages from PyPI to Enterprises",
+  "authors": [
+   "Biagio Montaruli",
+   "Luca Compagna",
+   "Serena Elisa Ponta",
+   "Davide Balzarotti"
+  ],
+  "first_posted": "2025-12",
+  "venue": "2025 IEEE Annual Computer Security Applications Conference (ACSAC)",
+  "venue_source": "crossref",
+  "year": 2025,
+  "doi": "10.1109/acsac67867.2025.00053",
+  "note_vi": "Huấn luyện đối kháng chống obfuscation; thử trên 122.398 gói PyPI trong 80 ngày."
+ },
+ {
+  "topic": "02-software-supply-chain",
+  "arxiv": "2511.20313",
+  "title": "A Reality Check on SBOM-based Vulnerability Management: An Empirical Study and A Path Forward",
+  "authors": [
+   "Li Zhou",
+   "Marc Dacier",
+   "Charalambos Konstantinou"
+  ],
+  "first_posted": "2025-11",
+  "venue": "Proceedings of the Sixteenth ACM Conference on Data and Application Security and Privacy",
+  "venue_source": "crossref",
+  "year": 2026,
+  "doi": "10.1145/3800506.3803490",
+  "note_vi": "2.414 repo: scanner dựa trên SBOM có 92,0% false positive trong case study; phân tích lời gọi hàm loại được 61,9% số cảnh báo sai."
+ },
+ {
+  "topic": "02-software-supply-chain",
+  "arxiv": "2601.05622",
+  "title": "A Large Scale Empirical Analysis on the Adherence Gap between Standards and Tools in SBOM",
+  "authors": [
+   "Chengjie Wang",
+   "Jingzheng Wu",
+   "Hao Lyu",
+   "Xiang Ling",
+   "Tianyue Luo",
+   "Yanjun Wu",
+   "Chen Zhao"
+  ],
+  "first_posted": "2026-01",
+  "venue": "ACM Transactions on Software Engineering and Methodology",
+  "venue_source": "crossref",
+  "year": 2026,
+  "doi": "10.1145/3788692",
+  "note_vi": "55.444 SBOM từ 6 công cụ: nhất quán giữa các công cụ khi nhận diện gói chỉ 7,84–12,77% tuỳ ngôn ngữ."
+ },
+ {
+  "topic": "02-software-supply-chain",
+  "arxiv": "2607.22140",
+  "title": "No Edges, No Verdict: A Large-Scale Empirical Study of Declared Dependency Graphs in 78K SBOMs in the Wild",
+  "authors": [
+   "Artur Zięba-Kozarzewski"
+  ],
+  "first_posted": "2026-07",
+  "venue": null,
+  "venue_source": null,
+  "year": null,
+  "doi": null,
+  "note_vi": "78.612 SBOM: 52,9% thiếu trường quan hệ dependency, nên \"không có đường đi\" không đồng nghĩa \"không reachable\"."
+ },
+ {
+  "topic": "02-software-supply-chain",
+  "arxiv": "2206.09422",
+  "title": "Are your dependencies code reviewed?: Measuring code review coverage in dependency updates",
+  "authors": [
+   "Nasif Imtiaz",
+   "Laurie Williams"
+  ],
+  "first_posted": "2022-06",
+  "venue": "IEEE Transactions on Software Engineering",
+  "venue_source": "crossref",
+  "year": 2023,
+  "doi": "10.1109/tse.2023.3319509",
+  "note_vi": "Đo mức độ rà soát mã (code review) của các cập nhật phụ thuộc, cho thấy mã độc có thể lọt vào qua dependency."
+ },
+ {
+  "topic": "02-software-supply-chain",
+  "arxiv": "2206.14606",
+  "title": "Building a Secure Software Supply Chain with GNU Guix",
+  "authors": [
+   "Ludovic Courtès"
+  ],
+  "first_posted": "2022-06",
+  "venue": "The Art, Science, and Engineering of Programming",
+  "venue_source": "crossref",
+  "year": 2022,
+  "doi": "10.22152/programming-journal.org/2023/7/1",
+  "note_vi": "Trình bày cách xây dựng chuỗi cung ứng phần mềm an toàn hơn trên hệ sinh thái GNU Guix (reproducible build, xác minh nguồn gốc)."
+ },
+ {
+  "topic": "02-software-supply-chain",
+  "arxiv": "2209.13288",
+  "title": "A Benchmark Comparison of Python Malware Detection Approaches",
+  "authors": [
+   "Duc-Ly Vu",
+   "Zachary Newman",
+   "John Speed Meyers"
+  ],
+  "first_posted": "2022-09",
+  "venue": null,
+  "venue_source": null,
+  "year": null,
+  "doi": null,
+  "note_vi": "So sánh các phương pháp phát hiện mã độc Python cho kho gói như PyPI, theo mục tiêu bảo mật của người quản trị kho."
+ },
+ {
+  "topic": "02-software-supply-chain",
+  "arxiv": "2210.03998",
+  "title": "Towards the Detection of Malicious Java Packages",
+  "authors": [
+   "Piergiorgio Ladisa",
+   "Henrik Plate",
+   "Matias Martinez",
+   "Olivier Barais",
+   "Serena Elisa Ponta"
+  ],
+  "first_posted": "2022-10",
+  "venue": "Proceedings of the 2022 ACM Workshop on Software Supply Chain Offensive Research and Ecosystem Defenses",
+  "venue_source": "crossref",
+  "year": 2022,
+  "doi": "10.1145/3560835.3564548",
+  "note_vi": "Đề xuất hướng phát hiện gói Java độc hại trong chuỗi cung ứng mã nguồn mở."
+ },
+ {
+  "topic": "02-software-supply-chain",
+  "arxiv": "2210.05813",
+  "title": "Software Supply Chain Attribute Integrity (SCAI)",
+  "authors": [
+   "Marcela S. Melara"
+  ],
+  "first_posted": "2022-10",
+  "venue": null,
+  "venue_source": null,
+  "year": null,
+  "doi": null,
+  "note_vi": "Đặc tả SCAI ghi nhận thông tin toàn vẹn thuộc tính của artifact trong chuỗi cung ứng phần mềm."
+ },
+ {
+  "topic": "02-software-supply-chain",
+  "arxiv": "2304.05200",
+  "title": "Journey to the Center of Software Supply Chain Attacks",
+  "authors": [
+   "Piergiorgio Ladisa",
+   "Serena Elisa Ponta",
+   "Antonino Sabetta",
+   "Matias Martinez",
+   "Olivier Barais"
+  ],
+  "first_posted": "2023-04",
+  "venue": "IEEE Security & Privacy",
+  "venue_source": "crossref",
+  "year": 2023,
+  "doi": "10.1109/msec.2023.3302066",
+  "note_vi": "Đưa ra taxonomy các kiểu tấn công chuỗi cung ứng mã nguồn mở, kèm danh sách biện pháp giảm thiểu và công cụ Risk Explorer."
+ },
+ {
+  "topic": "02-software-supply-chain",
+  "arxiv": "2304.13261",
+  "title": "On the Way to SBOMs: Investigating Design Issues and Solutions in Practice",
+  "authors": [
+   "Tingting Bi",
+   "Boming Xia",
+   "Zhenchang Xing",
+   "Qinghua Lu",
+   "Liming Zhu"
+  ],
+  "first_posted": "2023-04",
+  "venue": "ACM Transactions on Software Engineering and Methodology",
+  "venue_source": "crossref",
+  "year": 2024,
+  "doi": "10.1145/3654442",
+  "note_vi": "Nghiên cứu thực tế các vấn đề thiết kế và giải pháp khi áp dụng SBOM để tăng cường bảo mật chuỗi cung ứng."
+ },
+ {
+  "topic": "02-software-supply-chain",
+  "arxiv": "2305.14157",
+  "title": "Software supply chain: review of attacks, risk assessment strategies and security controls",
+  "authors": [
+   "Betul Gokkaya",
+   "Leonardo Aniello",
+   "Basel Halak"
+  ],
+  "first_posted": "2023-05",
+  "venue": null,
+  "venue_source": null,
+  "year": null,
+  "doi": null,
+  "note_vi": "Tổng quan các loại tấn công chuỗi cung ứng phần mềm, phương pháp đánh giá rủi ro và biện pháp kiểm soát."
+ },
+ {
+  "topic": "02-software-supply-chain",
+  "arxiv": "2305.19760",
+  "title": "You Can Run But You Can't Hide: Runtime Protection Against Malicious Package Updates For Node.js",
+  "authors": [
+   "Marc Ohm",
+   "Timo Pohl",
+   "Felix Boes"
+  ],
+  "first_posted": "2023-05",
+  "venue": null,
+  "venue_source": null,
+  "year": null,
+  "doi": null,
+  "note_vi": "Đề xuất bảo vệ lúc chạy (runtime) chống lại cập nhật gói Node.js độc hại."
+ },
+ {
+  "topic": "02-software-supply-chain",
+  "arxiv": "2307.09087",
+  "title": "The Hitchhiker's Guide to Malicious Third-Party Dependencies",
+  "authors": [
+   "Piergiorgio Ladisa",
+   "Merve Sahin",
+   "Serena Elisa Ponta",
+   "Marco Rosa",
+   "Matias Martinez",
+   "Olivier Barais"
+  ],
+  "first_posted": "2023-07",
+  "venue": "Proceedings of the 2023 Workshop on Software Supply Chain Offensive Research and Ecosystem Defenses",
+  "venue_source": "crossref",
+  "year": 2023,
+  "doi": "10.1145/3605770.3625212",
+  "note_vi": "Khảo sát các phụ thuộc bên thứ ba độc hại trong npm và PyPI (workshop về nghiên cứu tấn công chuỗi cung ứng)."
+ },
+ {
+  "topic": "02-software-supply-chain",
+  "arxiv": "2303.11102",
+  "title": "Challenges of Producing Software Bill Of Materials for Java",
+  "authors": [
+   "Musard Balliu",
+   "Benoit Baudry",
+   "Sofia Bobadilla",
+   "Mathias Ekstedt",
+   "Martin Monperrus",
+   "Javier Ron",
+   "Aman Sharma",
+   "Gabriel Skoglund",
+   "César Soto-Valero",
+   "Martin Wittlinger"
+  ],
+  "first_posted": "2023-03",
+  "venue": "IEEE Security & Privacy",
+  "venue_source": "crossref",
+  "year": 2023,
+  "doi": "10.1109/msec.2023.3302956",
+  "note_vi": "Đánh giá độ chính xác của 6 công cụ tạo SBOM cho các dự án Java phức tạp, nêu các thách thức chính."
+ },
+ {
+  "topic": "02-software-supply-chain",
+  "arxiv": "2309.12206",
+  "title": "BOMs Away! Inside the Minds of Stakeholders: A Comprehensive Study of Bills of Materials for Software Systems",
+  "authors": [
+   "Trevor Stalnaker",
+   "Nathan Wintersgill",
+   "Oscar Chaparro",
+   "Massimiliano Di Penta",
+   "Daniel M German",
+   "Denys Poshyvanyk"
+  ],
+  "first_posted": "2023-09",
+  "venue": "Proceedings of the IEEE/ACM 46th International Conference on Software Engineering",
+  "venue_source": "crossref",
+  "year": 2024,
+  "doi": "10.1145/3597503.3623347",
+  "note_vi": "Nghiên cứu quan điểm của các bên liên quan về SBOM, phục vụ quản lý phụ thuộc, lỗ hổng và chuỗi cung ứng."
+ },
+ {
+  "topic": "02-software-supply-chain",
+  "arxiv": "2310.06300",
+  "title": "An Empirically Grounded Reference Architecture for Software Supply Chain Metadata Management",
+  "authors": [
+   "Nguyen Khoi Tran",
+   "Samodha Pallewatta",
+   "M. Ali Babar"
+  ],
+  "first_posted": "2023-10",
+  "venue": "Proceedings of the 28th International Conference on Evaluation and Assessment in Software Engineering",
+  "venue_source": "crossref",
+  "year": 2024,
+  "doi": "10.1145/3661167.3661212",
+  "note_vi": "Đề xuất kiến trúc tham chiếu quản lý metadata chuỗi cung ứng phần mềm để phát hiện rủi ro và xác định tài sản bị xâm nhập."
+ },
+ {
+  "topic": "02-software-supply-chain",
+  "arxiv": "2310.09742",
+  "title": "Automatic Bill of Materials",
+  "authors": [
+   "Nicholas Boucher",
+   "Ross Anderson"
+  ],
+  "first_posted": "2023-10",
+  "venue": null,
+  "venue_source": null,
+  "year": null,
+  "doi": null,
+  "note_vi": "Đề xuất ABOM, nhúng metadata phụ thuộc vào binary lúc biên dịch để xác định thành phần upstream."
+ },
+ {
+  "topic": "02-software-supply-chain",
+  "arxiv": "2310.14117",
+  "title": "ZTD$_{JAVA}$: Mitigating Software Supply Chain Vulnerabilities via Zero-Trust Dependencies",
+  "authors": [
+   "Paschal C. Amusuo",
+   "Kyle A. Robinson",
+   "Tanmay Singla",
+   "Huiyun Peng",
+   "Aravind Machiry",
+   "Santiago Torres-Arias",
+   "Laurent Simon",
+   "James C. Davis"
+  ],
+  "first_posted": "2023-10",
+  "venue": "2025 IEEE/ACM 47th International Conference on Software Engineering (ICSE)",
+  "venue_source": "crossref",
+  "year": 2025,
+  "doi": "10.1109/icse55347.2025.00148",
+  "note_vi": "Đề xuất kiến trúc zero-trust cho phụ thuộc Java nhằm giảm rủi ro chuỗi cung ứng kiểu Log4j."
+ },
+ {
+  "topic": "02-software-supply-chain",
+  "arxiv": "2308.04898",
+  "title": "An Empirical Study on Using Large Language Models to Analyze Software Supply Chain Security Failures",
+  "authors": [
+   "Tanmay Singla",
+   "Dharun Anandayuvaraj",
+   "Kelechi G. Kalu",
+   "Taylor R. Schorlemmer",
+   "James C. Davis"
+  ],
+  "first_posted": "2023-08",
+  "venue": "Proceedings of the 2023 Workshop on Software Supply Chain Offensive Research and Ecosystem Defenses",
+  "venue_source": "crossref",
+  "year": 2023,
+  "doi": "10.1145/3605770.3625214",
+  "note_vi": "Đánh giá khả năng dùng LLM để phân tích các sự cố bảo mật chuỗi cung ứng như SolarWinds, ShadowHammer."
+ },
+ {
+  "topic": "02-software-supply-chain",
+  "arxiv": "2311.11725",
+  "title": "Assessing the Threat Level of Software Supply Chains with the Log Model",
+  "authors": [
+   "Luıs Soeiro",
+   "Thomas Robert",
+   "Stefano Zacchiroli"
+  ],
+  "first_posted": "2023-11",
+  "venue": "2023 IEEE International Conference on Big Data (BigData)",
+  "venue_source": "crossref",
+  "year": 2023,
+  "doi": "10.1109/bigdata59044.2023.10386091",
+  "note_vi": "Đánh giá mức độ đe dọa của chuỗi cung ứng FOSS bằng mô hình log, theo hướng threat intelligence."
+ },
+ {
+  "topic": "03-ai-generated-code",
+  "arxiv": "2208.09727",
+  "title": "Lost at C: A User Study on the Security Implications of Large Language Model Code Assistants",
+  "authors": [
+   "Gustavo Sandoval",
+   "Hammond Pearce",
+   "Teo Nys",
+   "Ramesh Karri",
+   "Siddharth Garg",
+   "Brendan Dolan-Gavitt"
+  ],
+  "first_posted": "2022-08",
+  "venue": "USENIX Security 2023",
+  "venue_source": "author-comment",
+  "year": null,
+  "doi": null,
+  "note_vi": "Thí nghiệm 58 người viết C: nhóm dùng AI tạo lỗi nghiêm trọng nhiều hơn không quá 10% so với đối chứng."
+ },
+ {
+  "topic": "03-ai-generated-code",
+  "arxiv": "2211.03622",
+  "title": "Do Users Write More Insecure Code with AI Assistants?",
+  "authors": [
+   "Neil Perry",
+   "Megha Srivastava",
+   "Deepak Kumar",
+   "Dan Boneh"
+  ],
+  "first_posted": "2022-11",
+  "venue": "Proceedings of the 2023 ACM SIGSAC Conference on Computer and Communications Security",
+  "venue_source": "crossref",
+  "year": 2023,
+  "doi": "10.1145/3576915.3623157",
+  "note_vi": "Người dùng trợ lý AI viết code kém an toàn hơn nhưng tự tin hơn. Đối lập với *Lost at C*."
+ },
+ {
+  "topic": "03-ai-generated-code",
+  "arxiv": "2302.05319",
+  "title": "Large Language Models for Code: Security Hardening and Adversarial Testing",
+  "authors": [
+   "Jingxuan He",
+   "Martin Vechev"
+  ],
+  "first_posted": "2023-02",
+  "venue": "Proceedings of the 2023 ACM SIGSAC Conference on Computer and Communications Security",
+  "venue_source": "crossref",
+  "year": 2023,
+  "doi": "10.1145/3576915.3623175",
+  "note_vi": "SVEN: điều khiển LLM sinh code an toàn bằng vector liên tục, không sửa trọng số."
+ },
+ {
+  "topic": "03-ai-generated-code",
+  "arxiv": "2406.10279",
+  "title": "We Have a Package for You! A Comprehensive Analysis of Package Hallucinations by Code Generating LLMs",
+  "authors": [
+   "Joseph Spracklen",
+   "Raveen Wijewickrama",
+   "A H M Nazmus Sakib",
+   "Anindya Maiti",
+   "Bimal Viswanath",
+   "Murtuza Jadliwala"
+  ],
+  "first_posted": "2024-06",
+  "venue": "USENIX Security 2025",
+  "venue_source": "author-comment",
+  "year": null,
+  "doi": null,
+  "note_vi": "576.000 mẫu code, 16 LLM: tên gói bịa ít nhất 5,2% (thương mại) và 21,7% (mã nguồn mở)."
+ },
+ {
+  "topic": "03-ai-generated-code",
+  "arxiv": "2501.08200",
+  "title": "CWEval: Outcome-driven Evaluation on Functionality and Security of LLM Code Generation",
+  "authors": [
+   "Jinjun Peng",
+   "Leyi Cui",
+   "Kele Huang",
+   "Junfeng Yang",
+   "Baishakhi Ray"
+  ],
+  "first_posted": "2025-01",
+  "venue": "2025 IEEE/ACM International Workshop on Large Language Models for Code (LLM4Code)",
+  "venue_source": "crossref",
+  "year": 2025,
+  "doi": "10.1109/llm4code66737.2025.00009",
+  "note_vi": "CWEval: chấm đồng thời chức năng và bảo mật bằng test oracle."
+ },
+ {
+  "topic": "03-ai-generated-code",
+  "arxiv": "2605.17062",
+  "title": "The Range Shrinks, the Threat Remains: Re-evaluating LLM Package Hallucinations on the 2026 Frontier-Model Cohort",
+  "authors": [
+   "Aleksandr Churilov"
+  ],
+  "first_posted": "2026-05",
+  "venue": null,
+  "venue_source": null,
+  "year": null,
+  "doi": null,
+  "note_vi": "Lặp lại nghiên cứu trên với 5 mô hình 2026: 3,6–5,0% lượt nhắc tên gói là bịa."
+ },
+ {
+  "topic": "03-ai-generated-code",
+  "arxiv": "2606.31159",
+  "title": "An Empirical Study of Security Calibration in Large Language Models for Code",
+  "authors": [
+   "Mohammed Latif Siddiq",
+   "Md. Nafiu Rahman",
+   "Joanna C. S. Santos"
+  ],
+  "first_posted": "2026-06",
+  "venue": "2026 IEEE International Conference on Software Maintenance and Evolution (ICSME)",
+  "venue_source": "crossref",
+  "year": 2026,
+  "doi": "10.1109/icsme67971.2026.00041",
+  "note_vi": "LLM thường quá tự tin về độ an toàn của code; sửa lỗi theo độ tin cậy cải thiện ít và hay gây lỗi chức năng."
+ },
+ {
+  "topic": "03-ai-generated-code",
+  "arxiv": "2607.12428",
+  "title": "Trust but Verify? Uncovering the Security Debt of Autonomous Coding Agents",
+  "authors": [
+   "A H M Nazmus Sakib",
+   "Dipayan Banik",
+   "Murtuza Jadliwala"
+  ],
+  "first_posted": "2026-07",
+  "venue": "KDD 2026 Workshop AgenticSE",
+  "venue_source": "author-comment",
+  "year": null,
+  "doi": null,
+  "note_vi": "4.022 PR do agent tạo: 38,9% có security smell; nhưng 67,6% secret lộ thật là do con người đưa vào."
+ },
+ {
+  "topic": "03-ai-generated-code",
+  "arxiv": "2608.22652",
+  "title": "Evaluating Inference-Time Defenses Against Package Hallucination in LLM-Generated Code",
+  "authors": [
+   "Alberick Euraste Djire",
+   "Iyiola E. Olatunji",
+   "Melissa Tessa",
+   "Earl T. Barr",
+   "Jacques Klein",
+   "Tegawendé F. Bissyandé"
+  ],
+  "first_posted": "2026-08",
+  "venue": "Proceedings of the 41st IEEE/ACM International Conference on Automated Software Engineering",
+  "venue_source": "crossref",
+  "year": 2026,
+  "doi": "10.1145/3832783.3837555",
+  "note_vi": "7 cách phòng thủ lúc suy luận; chỉ ra các nghiên cứu trước tính thừa tỷ lệ bịa (Python tới 9,4 điểm %)."
+ },
+ {
+  "topic": "03-ai-generated-code",
+  "arxiv": "2610.09264",
+  "title": "Package Hallucination Attacks on Coding Agents through Prompt Injection in Rule Files",
+  "authors": [
+   "Yupu Wang",
+   "Zhengyuan Jiang",
+   "Reachal Wang",
+   "Neil Zhenqiang Gong"
+  ],
+  "first_posted": "2026-10",
+  "venue": null,
+  "venue_source": null,
+  "year": null,
+  "doi": null,
+  "note_vi": "Tiêm prompt vào file rule (AGENTS.md, .cursorrules) để agent cài gói của kẻ tấn công."
+ },
+ {
+  "topic": "03-ai-generated-code",
+  "arxiv": "2612.29676",
+  "title": "Newer Models, Same Mistakes: Measuring Package Hallucination Across Successive Language Model Releases",
+  "authors": [
+   "Ruining Yang",
+   "Nick Nikiforakis"
+  ],
+  "first_posted": "2026-12",
+  "venue": null,
+  "venue_source": null,
+  "year": null,
+  "doi": null,
+  "note_vi": "25 bản phát hành, 6 họ mô hình: bản mới không giảm tỷ lệ bịa một cách nhất quán."
+ },
+ {
+  "topic": "03-ai-generated-code",
+  "arxiv": "2204.04741",
+  "title": "Is GitHub's Copilot as Bad as Humans at Introducing Vulnerabilities in Code?",
+  "authors": [
+   "Owura Asare",
+   "Meiyappan Nagappan",
+   "N. Asokan"
+  ],
+  "first_posted": "2022-04",
+  "venue": "Empirical Software Engineering",
+  "venue_source": "crossref",
+  "year": 2023,
+  "doi": "10.1007/s10664-023-10380-1",
+  "note_vi": "So sánh mức độ đưa lỗ hổng vào code của Copilot với lập trình viên con người."
+ },
+ {
+  "topic": "03-ai-generated-code",
+  "arxiv": "2302.04012",
+  "title": "CodeLMSec Benchmark: Systematically Evaluating and Finding Security Vulnerabilities in Black-Box Code Language Models",
+  "authors": [
+   "Hossein Hajipour",
+   "Keno Hassler",
+   "Thorsten Holz",
+   "Lea Schönherr",
+   "Mario Fritz"
+  ],
+  "first_posted": "2023-02",
+  "venue": "2024 IEEE Conference on Secure and Trustworthy Machine Learning (SaTML)",
+  "venue_source": "crossref",
+  "year": 2024,
+  "doi": "10.1109/satml59370.2024.00040",
+  "note_vi": "Benchmark CodeLMSec để đánh giá và tìm lỗ hổng bảo mật trong mô hình sinh code hộp đen."
+ },
+ {
+  "topic": "03-ai-generated-code",
+  "arxiv": "2303.09384",
+  "title": "LLMSecEval: A Dataset of Natural Language Prompts for Security Evaluations",
+  "authors": [
+   "Catherine Tony",
+   "Markus Mutas",
+   "Nicolás E. Díaz Ferreyra",
+   "Riccardo Scandariato"
+  ],
+  "first_posted": "2023-03",
+  "venue": "2023 IEEE/ACM 20th International Conference on Mining Software Repositories (MSR)",
+  "venue_source": "crossref",
+  "year": 2023,
+  "doi": "10.1109/msr59073.2023.00084",
+  "note_vi": "Bộ dữ liệu prompt ngôn ngữ tự nhiên để đánh giá bảo mật code do LLM sinh ra."
+ },
+ {
+  "topic": "03-ai-generated-code",
+  "arxiv": "2308.06587",
+  "title": "A User-centered Security Evaluation of Copilot",
+  "authors": [
+   "Owura Asare",
+   "Meiyappan Nagappan",
+   "N. Asokan"
+  ],
+  "first_posted": "2023-08",
+  "venue": "Proceedings of the IEEE/ACM 46th International Conference on Software Engineering",
+  "venue_source": "crossref",
+  "year": 2024,
+  "doi": "10.1145/3597503.3639154",
+  "note_vi": "Đánh giá bảo mật Copilot theo hướng lấy người dùng làm trung tâm, công bố tại ICSE 2024."
+ },
+ {
+  "topic": "03-ai-generated-code",
+  "arxiv": "2310.02059",
+  "title": "Security Weaknesses of Copilot-Generated Code in GitHub Projects: An Empirical Study",
+  "authors": [
+   "Yujia Fu",
+   "Peng Liang",
+   "Amjed Tahir",
+   "Zengyang Li",
+   "Mojtaba Shahin",
+   "Jiaxin Yu",
+   "Jinfu Chen"
+  ],
+  "first_posted": "2023-10",
+  "venue": "ACM Transactions on Software Engineering and Methodology",
+  "venue_source": "crossref",
+  "year": 2025,
+  "doi": "10.1145/3716848",
+  "note_vi": "Thực nghiệm trên dự án GitHub về điểm yếu bảo mật trong code do Copilot sinh ra."
+ },
+ {
+  "topic": "04-access-control-api",
+  "arxiv": "2212.06606",
+  "title": "OpenAPI Specification Extended Security Scheme: A method to reduce the prevalence of Broken Object Level Authorization",
+  "authors": [
+   "Rami Haddad",
+   "Rim El Malki",
+   "Daniel Cozma"
+  ],
+  "first_posted": "2022-12",
+  "venue": null,
+  "venue_source": null,
+  "year": null,
+  "doi": null,
+  "note_vi": "Mở rộng OpenAPI để khai báo phân quyền mức đối tượng, nhằm giảm BOLA."
+ },
+ {
+  "topic": "04-access-control-api",
+  "arxiv": "2403.03701",
+  "title": "Security Testing of RESTful APIs With Test Case Mutation",
+  "authors": [
+   "Sebastien Salva",
+   "Jarod Sue"
+  ],
+  "first_posted": "2024-03",
+  "venue": "Proceedings of the 19th International Conference on Evaluation of Novel Approaches to Software Engineering",
+  "venue_source": "crossref",
+  "year": 2024,
+  "doi": "10.5220/0012698600003687",
+  "note_vi": "17 toán tử đột biến test case cho kiểm thử bảo mật REST API."
+ },
+ {
+  "topic": "04-access-control-api",
+  "arxiv": "2405.01111",
+  "title": "Mining REST APIs for Potential Mass Assignment Vulnerabilities",
+  "authors": [
+   "Arash Mazidi",
+   "Davide Corradini",
+   "Mohammad Ghafari"
+  ],
+  "first_posted": "2024-05",
+  "venue": "Proceedings of the 28th International Conference on Evaluation and Assessment in Software Engineering",
+  "venue_source": "crossref",
+  "year": 2024,
+  "doi": "10.1145/3661167.3661204",
+  "note_vi": "Khai thác đặc tả API tìm mass assignment: 100 API, 25 có nguy cơ, 9 operation được xác nhận."
+ },
+ {
+  "topic": "04-access-control-api",
+  "arxiv": "2507.15984",
+  "title": "BACFuzz: Exposing the Silence on Broken Access Control Vulnerabilities in Web Applications",
+  "authors": [
+   "I Putu Arya Dharmaadi",
+   "Mohannad Alhanahnah",
+   "Van-Thuan Pham",
+   "Fadi Mohsen",
+   "Fatih Turkmen"
+  ],
+  "first_posted": "2025-07",
+  "venue": null,
+  "venue_source": null,
+  "year": null,
+  "doi": null,
+  "note_vi": "BACFuzz: gray-box fuzzing cho PHP với oracle dựa trên SQL; tìm 16/17 lỗi đã biết và 26 lỗi mới."
+ },
+ {
+  "topic": "04-access-control-api",
+  "arxiv": "2604.00702",
+  "title": "Enhancing REST API Fuzzing with Access Policy Violation Checks and Injection Attacks",
+  "authors": [
+   "Omur Sahin",
+   "Man Zhang",
+   "Andrea Arcuri"
+  ],
+  "first_posted": "2026-04",
+  "venue": "Journal of Systems and Software",
+  "venue_source": "crossref",
+  "year": 2027,
+  "doi": "10.1016/j.jss.2026.113060",
+  "note_vi": "Oracle kiểm tra vi phạm chính sách truy cập, tích hợp vào EvoMaster; có sinh test chạy được."
+ },
+ {
+  "topic": "04-access-control-api",
+  "arxiv": "2605.25865",
+  "title": "Broken Object Level Authorization in the Wild: An Empirical Taxonomy from 100+ Bug Bounty Disclosures",
+  "authors": [
+   "Bandana Kaur"
+  ],
+  "first_posted": "2026-05",
+  "venue": null,
+  "venue_source": null,
+  "year": null,
+  "doi": null,
+  "note_vi": "Phân loại 107 báo cáo HackerOne: 84 ca đúng là BOLA; nhóm hành động thay đổi trạng thái chiếm 41,7%."
+ },
+ {
+  "topic": "04-access-control-api",
+  "arxiv": "2610.00977",
+  "title": "ABSENTIA: Detecting Broken Access Control Vulnerabilities in Web Applications",
+  "authors": [
+   "André V. Duarte",
+   "Aditya Oke",
+   "Rui Melo",
+   "Shubham Gandhi",
+   "Nachiket Kotalwar",
+   "Charmi Khandor",
+   "Danqing Wang",
+   "Arlindo L. Oliveira",
+   "Carolyn Rosé",
+   "Lei Li"
+  ],
+  "first_posted": "2026-10",
+  "venue": null,
+  "venue_source": null,
+  "year": null,
+  "doi": null,
+  "note_vi": "ABSENTIA và BAC-Bench (30 advisory): tìm được 19/30; CodeQL và Semgrep tìm được 0."
+ },
+ {
+  "topic": "04-access-control-api",
+  "arxiv": "2610.34290",
+  "title": "Repairing Broken Access Control in Web Applications with LLMs: An Empirical Benchmark Study",
+  "authors": [
+   "Mingrui Liu",
+   "Liang He",
+   "Xinchu Wang",
+   "Yeting Li",
+   "Dongxu Han",
+   "Yunpeng Li",
+   "Yuling Liu"
+  ],
+  "first_posted": "2026-10",
+  "venue": null,
+  "venue_source": null,
+  "year": null,
+  "doi": null,
+  "note_vi": "Sửa lỗi BAC bằng LLM trên BAC-Bench (46 lỗ hổng, khác bộ cùng tên ở trên): 37,68% một lượt, 66,03% khi có scaffold."
+ },
+ {
+  "topic": "04-access-control-api",
+  "arxiv": "2611.10157",
+  "title": "BACGUARD: Fact-Grounded Runtime Mitigation of Broken Access Control",
+  "authors": [
+   "Moses Ndebugre"
+  ],
+  "first_posted": "2026-11",
+  "venue": null,
+  "venue_source": null,
+  "year": null,
+  "doi": null,
+  "note_vi": "BACGUARD: reverse proxy thực thi phân quyền lúc chạy; false positive dưới 0,7% trên 6 ứng dụng."
+ },
+ {
+  "topic": "04-access-control-api",
+  "arxiv": "2611.27270",
+  "title": "Suspected Until Inspected: Neuro-Symbolic Detection of Broken Access Control in Server-Side Web Applications",
+  "authors": [
+   "Chengyao Yang",
+   "Zifeng Kang",
+   "Dongqi Han",
+   "Shihong Zou"
+  ],
+  "first_posted": "2026-11",
+  "venue": null,
+  "venue_source": null,
+  "year": null,
+  "doi": null,
+  "note_vi": "FLINT: LLM đề xuất, phân tích ký hiệu kết luận; báo cáo 112 zero-day."
+ },
+ {
+  "topic": "04-access-control-api",
+  "arxiv": "2612.03182",
+  "title": "Ichnia: Semantic Effect Oracles for Black-Box Broken Access Control Detection in Web Applications",
+  "authors": [
+   "Ruozhao Yang",
+   "Jiongchi Yu",
+   "Yuqiang Sun",
+   "Junjie Wang",
+   "Xiaofei Xie"
+  ],
+  "first_posted": "2026-12",
+  "venue": null,
+  "venue_source": null,
+  "year": null,
+  "doi": null,
+  "note_vi": "Ichnia: oracle dựa trên thay đổi trạng thái ngữ nghĩa, black-box; 103 lỗi trên 20 ứng dụng."
+ },
+ {
+  "topic": "04-access-control-api",
+  "arxiv": "2201.10833",
+  "title": "Automatic detection of access control vulnerabilities via API specification processing",
+  "authors": [
+   "Alexander Barabanov",
+   "Denis Dergunov",
+   "Denis Makrushin",
+   "Aleksey Teplov"
+  ],
+  "first_posted": "2022-01",
+  "venue": "Voprosy kiberbezopasnosti",
+  "venue_source": "crossref",
+  "year": 2022,
+  "doi": "10.21681/2311-3456-2022-1-49-65",
+  "note_vi": "Phát hiện lỗ hổng kiểm soát truy cập từ việc xử lý đặc tả API, liên quan trực tiếp đến BOLA/IDOR."
+ },
+ {
+  "topic": "04-access-control-api",
+  "arxiv": "2304.10600",
+  "title": "A Survey of Prevent and Detect Access Control Vulnerabilities",
+  "authors": [
+   "Li Zhong"
+  ],
+  "first_posted": "2023-04",
+  "venue": null,
+  "venue_source": null,
+  "year": null,
+  "doi": null,
+  "note_vi": "Khảo sát các phương pháp phòng ngừa và phát hiện lỗ hổng kiểm soát truy cập."
+ },
+ {
+  "topic": "05-cicd-iac",
+  "arxiv": "2208.03837",
+  "title": "Automatic Security Assessment of GitHub Actions Workflows",
+  "authors": [
+   "Giacomo Benedetti",
+   "Luca Verderame",
+   "Alessio Merlo"
+  ],
+  "first_posted": "2022-08",
+  "venue": "Proceedings of the 2022 ACM Workshop on Software Supply Chain Offensive Research and Ecosystem Defenses",
+  "venue_source": "crossref",
+  "year": 2022,
+  "doi": "10.1145/3560835.3564554",
+  "note_vi": "GHAST: đánh giá bảo mật workflow, 24.905 vấn đề trên 50 dự án."
+ },
+ {
+  "topic": "05-cicd-iac",
+  "arxiv": "2205.14371",
+  "title": "GLITCH: Automated Polyglot Security Smell Detection in Infrastructure as Code",
+  "authors": [
+   "Nuno Saavedra",
+   "João F. Ferreira"
+  ],
+  "first_posted": "2022-05",
+  "venue": "Proceedings of the 37th IEEE/ACM International Conference on Automated Software Engineering",
+  "venue_source": "crossref",
+  "year": 2022,
+  "doi": "10.1145/3551349.3556945",
+  "note_vi": "GLITCH: phát hiện security smell độc lập công nghệ; 196.755 script IaC."
+ },
+ {
+  "topic": "05-cicd-iac",
+  "arxiv": "2305.16120",
+  "title": "An Empirical Study on Workflows and Security Policies in Popular GitHub Repositories",
+  "authors": [
+   "Jessy Ayala",
+   "Joshua Garcia"
+  ],
+  "first_posted": "2023-05",
+  "venue": "2023 IEEE/ACM 1st International Workshop on Software Vulnerability (SVM)",
+  "venue_source": "crossref",
+  "year": 2023,
+  "doi": "10.1109/svm59160.2023.00006",
+  "note_vi": "Khảo sát hơn 173 nghìn repo: 37% bật workflow, 7% có security policy."
+ },
+ {
+  "topic": "05-cicd-iac",
+  "arxiv": "2509.18761",
+  "title": "Security smells in infrastructure as code: a taxonomy update beyond the seven sins",
+  "authors": [
+   "Aicha War",
+   "Serge L. B. Nikiema",
+   "Jordan Samhi",
+   "Jacques Klein",
+   "Tegawende F. Bissyande"
+  ],
+  "first_posted": "2025-09",
+  "venue": null,
+  "venue_source": null,
+  "year": null,
+  "doi": null,
+  "note_vi": "Mở rộng taxonomy security smell của IaC từ 7 lên 62 loại, trên 7 công cụ."
+ },
+ {
+  "topic": "05-cicd-iac",
+  "arxiv": "2601.14455",
+  "title": "Unpacking Security Scanners for GitHub Actions Workflows",
+  "authors": [
+   "Madjda Fares",
+   "Yogya Gamage",
+   "Benoit Baudry"
+  ],
+  "first_posted": "2026-01",
+  "venue": null,
+  "venue_source": null,
+  "year": null,
+  "doi": null,
+  "note_vi": "So sánh 9 scanner cho GitHub Actions trên 2.722 workflow: các công cụ khác nhau lớn về loại và số điểm yếu báo cáo."
+ },
+ {
+  "topic": "05-cicd-iac",
+  "arxiv": "2605.02091",
+  "title": "How Compliant Are GitHub Actions Workflows? A Checklist-Based Study with LLM-Assisted Auditing",
+  "authors": [
+   "Edward Abrokwah",
+   "Taher A. Ghaleb"
+  ],
+  "first_posted": "2026-05",
+  "venue": "EASE 2026",
+  "venue_source": "author-comment",
+  "year": null,
+  "doi": null,
+  "note_vi": "Checklist 30 tiêu chí, 95 workflow Java: mức tuân thủ chung 28%, riêng quyền (permissions) 4%."
+ },
+ {
+  "topic": "05-cicd-iac",
+  "arxiv": "2605.07135",
+  "title": "Demystifying and Detecting Agentic Workflow Injection Vulnerabilities in GitHub Actions",
+  "authors": [
+   "Shenao Wang",
+   "Xinyi Hou",
+   "Zhao Liu",
+   "Yanjie Zhao",
+   "Xiao Cheng",
+   "Quanchen Zou",
+   "Xiangzheng Zhang",
+   "Haoyu Wang"
+  ],
+  "first_posted": "2026-05",
+  "venue": null,
+  "venue_source": null,
+  "year": null,
+  "doi": null,
+  "note_vi": "Agentic Workflow Injection: 13.392 workflow có agent, 496 lỗ hổng xác nhận khai thác được theo threat model của bài."
+ },
+ {
+  "topic": "05-cicd-iac",
+  "arxiv": "2606.26590",
+  "title": "Empirical Software Engineering TerraProbe: A Layered-Oracle Framework for Detecting Deceptive Fixes in LLM-Assisted Terraform",
+  "authors": [
+   "Manar Alsaid",
+   "Chimdumebi Nebolisa",
+   "Faris Abbas"
+  ],
+  "first_posted": "2026-06",
+  "venue": null,
+  "venue_source": null,
+  "year": null,
+  "doi": null,
+  "note_vi": "TerraProbe: 71,4% bản sửa Terraform (trong nhóm so sánh được plan) là sửa giả: qua kiểm tra tự động nhưng lỗ hổng còn nguyên."
+ },
+ {
+  "topic": "05-cicd-iac",
+  "arxiv": "2611.22519",
+  "title": "Missing Security-Fix Backporting for GitHub Actions Workflows",
+  "authors": [
+   "Chengyan Ma",
+   "Jieke Shi",
+   "Ruidong Han",
+   "Weifeng Sun",
+   "Yuqing Niu",
+   "Yunbo Lyu",
+   "Zhou Yang",
+   "David Lo"
+  ],
+  "first_posted": "2026-11",
+  "venue": "ICSE 2027",
+  "venue_source": "author-comment",
+  "year": null,
+  "doi": null,
+  "note_vi": "224.392/474.490 nhánh release còn lỗ hổng đã vá ở nhánh chính; WorkflowBP tự backport, kiểm bằng scanner."
+ },
+ {
+  "topic": "05-cicd-iac",
+  "arxiv": "2612.29095",
+  "title": "Playing with Fire: A Systematic Study of Infrastructure-as-Code Security and its Ecosystem",
+  "authors": [
+   "Mojtaba Moazen",
+   "David Spielmann",
+   "Luca Di Grazia",
+   "Matteo Biagiola",
+   "Guido Salvaneschi",
+   "Musard Balliu"
+  ],
+  "first_posted": "2026-12",
+  "venue": "USENIX Security 2027",
+  "venue_source": "author-comment",
+  "year": null,
+  "doi": null,
+  "note_vi": "Phân tích hệ sinh thái Terraform, 5 lớp mối đe doạ; TFlow đạt precision 88,9%."
+ },
+ {
+  "topic": "05-cicd-iac",
+  "arxiv": "2612.39463",
+  "title": "How Safe Is Your Terraform Pipeline? A Study of CI/CD Gating Practices in Public GitHub Workflows",
+  "authors": [
+   "Nithin Malireddy",
+   "Ram Karthik"
+  ],
+  "first_posted": "2026-12",
+  "venue": null,
+  "venue_source": null,
+  "year": null,
+  "doi": null,
+  "note_vi": "127 workflow Terraform: 40,9% không thấy bước người duyệt; quét bảo mật chỉ có ở 7,0% repo."
+ },
+ {
+  "topic": "05-cicd-iac",
+  "arxiv": "2611.14963",
+  "title": "GHA-SmellFix: Taking Action with Agentic LLMs for Detecting and Refactoring GitHub Actions Workflow Smells",
+  "authors": [
+   "Anderson Uchôa",
+   "Jhefferson Souza",
+   "Emanuel Ávila",
+   "Gabriel Silva",
+   "Kevin Lira",
+   "Hui Sun",
+   "Nelson Araújo",
+   "Arthur Cordeiro",
+   "Rohit Gheyi",
+   "Wesley Assunção"
+  ],
+  "first_posted": "2026-11",
+  "venue": null,
+  "venue_source": null,
+  "year": null,
+  "doi": null,
+  "note_vi": "GHA-SmellFix: agent phát hiện và sửa 19 loại smell; đánh giá tĩnh, không chạy workflow. Đối thủ gần nhất của đề xuất A."
+ },
+ {
+  "topic": "05-cicd-iac",
+  "arxiv": "2201.12879",
+  "title": "Making Secure Software Insecure without Changing Its Code: The Possibilities and Impacts of Attacks on the DevOps Pipeline",
+  "authors": [
+   "Nicholas Pecka",
+   "Lotfi ben Othmane",
+   "Altaz Valani"
+  ],
+  "first_posted": "2022-01",
+  "venue": "",
+  "venue_source": "crossref",
+  "year": null,
+  "doi": "10.31274/td-20240329-487",
+  "note_vi": "Phân tích cách lợi dụng pipeline DevOps để biến ứng dụng được phát triển an toàn thành ứng dụng không an toàn."
+ },
+ {
+  "topic": "05-cicd-iac",
+  "arxiv": "2211.06249",
+  "title": "An Integrity-Focused Threat Model for Software Development Pipelines",
+  "authors": [
+   "B. M. Reichert",
+   "R. R. Obelheiro"
+  ],
+  "first_posted": "2022-11",
+  "venue": null,
+  "venue_source": null,
+  "year": null,
+  "doi": null,
+  "note_vi": "Đề xuất mô hình đe dọa tập trung vào tính toàn vẹn của pipeline phát triển phần mềm, từ nhà phát triển đến người dùng."
+ },
+ {
+  "topic": "05-cicd-iac",
+  "arxiv": "2206.10344",
+  "title": "Static Analysis of Infrastructure as Code: a Survey",
+  "authors": [
+   "Michele Chiari",
+   "Michele De Pascalis",
+   "Matteo Pradella"
+  ],
+  "first_posted": "2022-06",
+  "venue": "2022 IEEE 19th International Conference on Software Architecture Companion (ICSA-C)",
+  "venue_source": "crossref",
+  "year": 2022,
+  "doi": "10.1109/icsa-c54293.2022.00049",
+  "note_vi": "Khảo sát các công cụ phân tích tĩnh cho Infrastructure as Code, bao gồm phát hiện lỗi bảo mật trong script IaC."
+ },
+ {
+  "topic": "05-cicd-iac",
+  "arxiv": "2308.03952",
+  "title": "Exploring Security Practices in Infrastructure as Code: An Empirical Study",
+  "authors": [
+   "Alexandre Verdet",
+   "Mohammad Hamdaqa",
+   "Leuson Da Silva",
+   "Foutse Khomh"
+  ],
+  "first_posted": "2023-08",
+  "venue": null,
+  "venue_source": null,
+  "year": null,
+  "doi": null,
+  "note_vi": "Nghiên cứu thực nghiệm các thực hành bảo mật trong Infrastructure as Code (quy mô lớn, nhiều công cụ IaC)."
+ },
+ {
+  "topic": "05-cicd-iac",
+  "arxiv": "2308.09458",
+  "title": "Polyglot Code Smell Detection for Infrastructure as Code with GLITCH",
+  "authors": [
+   "Nuno Saavedra",
+   "João Gonçalves",
+   "Miguel Henriques",
+   "João F. Ferreira",
+   "Alexandra Mendes"
+  ],
+  "first_posted": "2023-08",
+  "venue": "2023 38th IEEE/ACM International Conference on Automated Software Engineering (ASE)",
+  "venue_source": "crossref",
+  "year": 2023,
+  "doi": "10.1109/ase56229.2023.00162",
+  "note_vi": "Trình bày GLITCH, framework phát hiện code smell đa ngôn ngữ trong script IaC (bao gồm smell liên quan bảo mật)."
+ },
+ {
+  "topic": "05-cicd-iac",
+  "arxiv": "2205.14964",
+  "title": "Effectiveness and Scalability of Fuzzing Techniques in CI/CD Pipelines",
+  "authors": [
+   "Thijs Klooster",
+   "Fatih Turkmen",
+   "Gerben Broenink",
+   "Ruben ten Hove",
+   "Marcel Böhme"
+  ],
+  "first_posted": "2022-05",
+  "venue": null,
+  "venue_source": null,
+  "year": null,
+  "doi": null,
+  "note_vi": "Đánh giá hiệu quả và khả năng mở rộng của fuzzing khi tích hợp vào pipeline CI/CD; là kiểm thử bảo mật, không phải cứng hóa CI/CD."
+ },
+ {
+  "topic": "06-ml-model-supply-chain",
+  "arxiv": "2409.09368",
+  "title": "Models Are Codes: Towards Measuring Malicious Code Poisoning Attacks on Pre-trained Model Hubs",
+  "authors": [
+   "Jian Zhao",
+   "Shenao Wang",
+   "Yanjie Zhao",
+   "Xinyi Hou",
+   "Kailong Wang",
+   "Peiming Gao",
+   "Yuanchao Zhang",
+   "Chen Wei",
+   "Haoyu Wang"
+  ],
+  "first_posted": "2024-09",
+  "venue": "Proceedings of the 39th IEEE/ACM International Conference on Automated Software Engineering",
+  "venue_source": "crossref",
+  "year": 2024,
+  "doi": "10.1145/3691620.3695271",
+  "note_vi": "MalHug: pipeline phát hiện mã độc trong model và dataset trên Hugging Face."
+ },
+ {
+  "topic": "06-ml-model-supply-chain",
+  "arxiv": "2410.04490",
+  "title": "A Large-Scale Exploit Instrumentation Study of AI/ML Supply Chain Attacks in Hugging Face Models",
+  "authors": [
+   "Beatrice Casey",
+   "Joanna C. S. Santos",
+   "Mehdi Mirakhorli"
+  ],
+  "first_posted": "2024-10",
+  "venue": null,
+  "venue_source": null,
+  "year": null,
+  "doi": null,
+  "note_vi": "Đo mức phổ biến của serialization không an toàn trên Hugging Face."
+ },
+ {
+  "topic": "06-ml-model-supply-chain",
+  "arxiv": "2508.15987",
+  "title": "PickleBall: Secure Deserialization of Pickle-based Machine Learning Models (Extended Report)",
+  "authors": [
+   "Andreas D. Kellas",
+   "Neophytos Christou",
+   "Wenxin Jiang",
+   "Penghui Li",
+   "Laurent Simon",
+   "Yaniv David",
+   "Vasileios P. Kemerlis",
+   "James C. Davis",
+   "Junfeng Yang"
+  ],
+  "first_posted": "2025-08",
+  "venue": "ACM CCS 2025",
+  "venue_source": "author-comment",
+  "year": null,
+  "doi": null,
+  "note_vi": "PickleBall: tự sinh chính sách load an toàn; load đúng 79,8% model lành tính, chặn toàn bộ mẫu độc trong bộ dữ liệu."
+ },
+ {
+  "topic": "06-ml-model-supply-chain",
+  "arxiv": "2509.06703",
+  "title": "On the (In)Security of Loading Machine Learning Models",
+  "authors": [
+   "Gabriele Digregorio",
+   "Marco Di Gennaro",
+   "Stefano Zanero",
+   "Stefano Longari",
+   "Michele Carminati"
+  ],
+  "first_posted": "2025-09",
+  "venue": "2026 IEEE Symposium on Security and Privacy (SP)",
+  "venue_source": "crossref",
+  "year": 2026,
+  "doi": "10.1109/sp63933.2026.00123",
+  "note_vi": "Tìm 0-day ở cả framework quảng bá là load an toàn; định dạng file không bảo đảm an toàn."
+ },
+ {
+  "topic": "06-ml-model-supply-chain",
+  "arxiv": "2601.14163",
+  "title": "An Empirical Study on Remote Code Execution in Machine Learning Model Hosting Ecosystems",
+  "authors": [
+   "Mohammed Latif Siddiq",
+   "Tanzim Hossain Romel",
+   "Natalie Sekerak",
+   "Beatrice Casey",
+   "Joanna C. S. Santos"
+  ],
+  "first_posted": "2026-01",
+  "venue": null,
+  "venue_source": null,
+  "year": null,
+  "doi": null,
+  "note_vi": "Đo việc chạy code từ xa khi load model (trust_remote_code) trên 5 nền tảng."
+ },
+ {
+  "topic": "06-ml-model-supply-chain",
+  "arxiv": "2606.30373",
+  "title": "Your Space is My Zone: Demystifying the Security Risks of AI-Powered Applications on Pre-Trained Model Hubs",
+  "authors": [
+   "Yacong Gu",
+   "Lingyun Ying",
+   "Zidong Zhang",
+   "Yingyuan Pu",
+   "Xiaoxue Huang",
+   "Jiawei Zhou",
+   "Wenjie Zhu",
+   "Donghong Sun",
+   "Haixin Duan"
+  ],
+  "first_posted": "2026-06",
+  "venue": "Proceedings of the 2026 ACM SIGSAC Conference on Computer and Communications Security",
+  "venue_source": "crossref",
+  "year": 2026,
+  "doi": "10.1145/3830454.3832746",
+  "note_vi": "Phân tích hơn 970.000 AI-App công khai: hàng nghìn app lộ credential."
+ },
+ {
+  "topic": "06-ml-model-supply-chain",
+  "arxiv": "2607.17503",
+  "title": "ShadowPickle: Evading Machine Learning Model Scanners via Stealthy Pickle Deserialization Attacks",
+  "authors": [
+   "Dhruv Pradhan",
+   "Sarang Nambiar",
+   "Ezekiel Soremekun"
+  ],
+  "first_posted": "2026-07",
+  "venue": null,
+  "venue_source": null,
+  "year": null,
+  "doi": null,
+  "note_vi": "Tấn công né scanner qua cơ chế import của pickle; né được 10 scanner và 4 hub."
+ },
+ {
+  "topic": "06-ml-model-supply-chain",
+  "arxiv": "2610.10735",
+  "title": "DITTO: A Context-aware Pickle-based Pre-Trained Model Scanner for Effective Security Audits",
+  "authors": [
+   "Qiaolin Qin",
+   "Wanpeng Li",
+   "Benoit Baudry",
+   "Lorenzo De Carli",
+   "Heng Li",
+   "Ettore Merlo"
+  ],
+  "first_posted": "2026-10",
+  "venue": null,
+  "venue_source": null,
+  "year": null,
+  "doi": null,
+  "note_vi": "DITTO: scanner theo ngữ cảnh, F1 0,966 trên bộ PickleBench của nhóm."
+ },
+ {
+  "topic": "06-ml-model-supply-chain",
+  "arxiv": "2611.08745",
+  "title": "I Don't Care How You Hide It, I Care What You Do: Runtime Detection of Malicious ML Models",
+  "authors": [
+   "Hala Ali",
+   "Andrew Case"
+  ],
+  "first_posted": "2026-11",
+  "venue": "ACSAC 2026",
+  "venue_source": "author-comment",
+  "year": null,
+  "doi": null,
+  "note_vi": "ModelShield: phát hiện lúc chạy bằng eBPF, hỗ trợ 17 framework và 36 định dạng."
+ },
+ {
+  "topic": "07-vulnerability-detection-repair",
+  "arxiv": "2305.18607",
+  "title": "How Effective Are Neural Networks for Fixing Security Vulnerabilities",
+  "authors": [
+   "Yi Wu",
+   "Nan Jiang",
+   "Hung Viet Pham",
+   "Thibaud Lutellier",
+   "Jordan Davis",
+   "Lin Tan",
+   "Petr Babkin",
+   "Sameena Shah"
+  ],
+  "first_posted": "2023-05",
+  "venue": "Proceedings of the 32nd ACM SIGSOFT International Symposium on Software Testing and Analysis",
+  "venue_source": "crossref",
+  "year": 2023,
+  "doi": "10.1145/3597926.3598135",
+  "note_vi": "So sánh LLM và APR trên lỗ hổng Java: sửa được rất ít (Codex tốt nhất, 20,4%)."
+ },
+ {
+  "topic": "07-vulnerability-detection-repair",
+  "arxiv": "2312.12575",
+  "title": "LLMs Cannot Reliably Identify and Reason About Security Vulnerabilities (Yet?): A Comprehensive Evaluation, Framework, and Benchmarks",
+  "authors": [
+   "Saad Ullah",
+   "Mingji Han",
+   "Saurabh Pujar",
+   "Hammond Pearce",
+   "Ayse Coskun",
+   "Gianluca Stringhini"
+  ],
+  "first_posted": "2023-12",
+  "venue": "2024 IEEE Symposium on Security and Privacy (SP)",
+  "venue_source": "crossref",
+  "year": 2024,
+  "doi": "10.1109/sp54263.2024.00210",
+  "note_vi": "SecLLMHolmes: 228 kịch bản, 8 LLM; chỉ đổi tên biến/hàm hoặc thêm hàm thư viện cũng làm sai kết quả."
+ },
+ {
+  "topic": "07-vulnerability-detection-repair",
+  "arxiv": "2403.18624",
+  "title": "Vulnerability Detection with Code Language Models: How Far Are We?",
+  "authors": [
+   "Yangruibo Ding",
+   "Yanjun Fu",
+   "Omniyyah Ibrahim",
+   "Chawin Sitawarin",
+   "Xinyun Chen",
+   "Basel Alomair",
+   "David Wagner",
+   "Baishakhi Ray",
+   "Yizheng Chen"
+  ],
+  "first_posted": "2024-03",
+  "venue": "2025 IEEE/ACM 47th International Conference on Software Engineering (ICSE)",
+  "venue_source": "crossref",
+  "year": 2025,
+  "doi": "10.1109/icse55347.2025.00038",
+  "note_vi": "PrimeVul: chỉ ra lỗi nhãn, trùng lặp và rò rỉ dữ liệu ở các bộ dữ liệu trước."
+ },
+ {
+  "topic": "07-vulnerability-detection-repair",
+  "arxiv": "2405.17238",
+  "title": "IRIS: LLM-Assisted Static Analysis for Detecting Security Vulnerabilities",
+  "authors": [
+   "Ziyang Li",
+   "Saikat Dutta",
+   "Mayur Naik"
+  ],
+  "first_posted": "2024-05",
+  "venue": null,
+  "venue_source": null,
+  "year": null,
+  "doi": null,
+  "note_vi": "IRIS: LLM suy ra đặc tả taint cho CodeQL; tìm 55/120 lỗ hổng, CodeQL một mình tìm 27."
+ },
+ {
+  "topic": "07-vulnerability-detection-repair",
+  "arxiv": "2408.16400",
+  "title": "Outside the Comfort Zone: Analysing LLM Capabilities in Software Vulnerability Detection",
+  "authors": [
+   "Yuejun Guo",
+   "Constantinos Patsakis",
+   "Qiang Hu",
+   "Qiang Tang",
+   "Fran Casino"
+  ],
+  "first_posted": "2024-08",
+  "venue": "Lecture Notes in Computer Science",
+  "venue_source": "crossref",
+  "year": 2024,
+  "doi": "10.1007/978-3-031-70879-4_14",
+  "note_vi": "So sánh 6 mô hình chuyên biệt và 6 LLM đa dụng trên nhiều benchmark; kết quả dao động mạnh."
+ },
+ {
+  "topic": "07-vulnerability-detection-repair",
+  "arxiv": "2511.11019",
+  "title": "PATCHEVAL: A New Benchmark for Evaluating LLMs on Patching Real-World Vulnerabilities",
+  "authors": [
+   "Zichao Wei",
+   "Jun Zeng",
+   "Ming Wen",
+   "Zeliang Yu",
+   "Kai Cheng",
+   "Yiding Zhu",
+   "Jingyi Guo",
+   "Shiqi Zhou",
+   "Le Yin",
+   "Xiaodong Su",
+   "Zhechao Ma"
+  ],
+  "first_posted": "2025-11",
+  "venue": null,
+  "venue_source": null,
+  "year": null,
+  "doi": null,
+  "note_vi": "PatchEval: 1.000 CVE cho Go, JavaScript, Python; 230 CVE có sandbox kiểm chứng."
+ },
+ {
+  "topic": "07-vulnerability-detection-repair",
+  "arxiv": "2512.20203",
+  "title": "Well Begun is Half Done: Location-Aware and Trace-Guided Iterative Automated Vulnerability Repair",
+  "authors": [
+   "Zhenlei Ye",
+   "Xiaobing Sun",
+   "Sicong Cao",
+   "Lili Bo",
+   "Bin Li"
+  ],
+  "first_posted": "2025-12",
+  "venue": "Proceedings of the 2026 IEEE/ACM 48th International Conference on Software Engineering",
+  "venue_source": "crossref",
+  "year": 2026,
+  "doi": "10.1145/3744916.3773218",
+  "note_vi": "Sửa lỗ hổng C/C++ lặp có định vị và chấm chất lượng patch."
+ },
+ {
+  "topic": "07-vulnerability-detection-repair",
+  "arxiv": "2601.22952",
+  "title": "Sifting the Noise: A Comparative Study of LLM Agents in Vulnerability False Positive Filtering",
+  "authors": [
+   "Yunpeng Xiong",
+   "Ting Zhang"
+  ],
+  "first_posted": "2026-01",
+  "venue": "Proceedings of the ACM on Software Engineering",
+  "venue_source": "crossref",
+  "year": 2026,
+  "doi": "10.1145/3832100",
+  "note_vi": "So sánh 3 agent lọc false positive của SAST; hiệu quả phụ thuộc mạnh vào LLM nền và loại CWE."
+ },
+ {
+  "topic": "07-vulnerability-detection-repair",
+  "arxiv": "2601.18844",
+  "title": "Reducing False Positives in Static Bug Detection with LLMs: An Empirical Study in Industry",
+  "authors": [
+   "Xueying Du",
+   "Jiayi Feng",
+   "Yi Zou",
+   "Wei Xu",
+   "Jie Ma",
+   "Wei Zhang",
+   "Sisi Liu",
+   "Xin Peng",
+   "Yiling Lou"
+  ],
+  "first_posted": "2026-01",
+  "venue": "Proceedings of the IEEE/ACM 48th International Conference on Software Engineering: Software Engineering in Practice",
+  "venue_source": "crossref",
+  "year": 2026,
+  "doi": "10.1145/3786583.3786910",
+  "note_vi": "433 cảnh báo tại Tencent; đánh giá lọc cảnh báo sai trong môi trường công nghiệp."
+ },
+ {
+  "topic": "07-vulnerability-detection-repair",
+  "arxiv": "2608.02001",
+  "title": "VulnGym: Benchmarking Coding Agents for Repository-Level Vulnerability Detection",
+  "authors": [
+   "Kexing Ji",
+   "Jiachen Liu",
+   "Enze Hu",
+   "Cuiyun Gao",
+   "Keke Lian",
+   "Yongheng Liu",
+   "Lei Zhang",
+   "Tian Dong",
+   "Hao Chen",
+   "Wang Bin"
+  ],
+  "first_posted": "2026-08",
+  "venue": null,
+  "venue_source": null,
+  "year": null,
+  "doi": null,
+  "note_vi": "VulnGym: benchmark mức repository, 184 advisory, 408 lỗ hổng có vết khai thác."
+ },
+ {
+  "topic": "07-vulnerability-detection-repair",
+  "arxiv": "2609.26749",
+  "title": "Metrics Failure in LLM-Based Code Vulnerability Repair: An Empirical Study and a Change-Aware Screen",
+  "authors": [
+   "Om Nepal",
+   "Sushant Aryal",
+   "Oluseyi Olukola",
+   "Nick Rahimi"
+  ],
+  "first_posted": "2026-09",
+  "venue": null,
+  "venue_source": null,
+  "year": null,
+  "doi": null,
+  "note_vi": "Tỷ lệ biên dịch được là thước đo không đáng tin cho sửa lỗ hổng."
+ },
+ {
+  "topic": "07-vulnerability-detection-repair",
+  "arxiv": "2208.08067",
+  "title": "K-ASTRO: Structure-Aware Adaptation of LLMs for Code Vulnerability Detection",
+  "authors": [
+   "Yifan Zhang",
+   "Michael Sandborn",
+   "Stefan Larson",
+   "Yu Huang",
+   "Kevin Leach"
+  ],
+  "first_posted": "2022-08",
+  "venue": null,
+  "venue_source": null,
+  "year": null,
+  "doi": null,
+  "note_vi": "Điều chỉnh LLM theo cấu trúc mã nguồn để phát hiện lỗ hổng, một trong những công trình đầu tiên năm 2022."
+ },
+ {
+  "topic": "07-vulnerability-detection-repair",
+  "arxiv": "2311.06530",
+  "title": "Exploring ChatGPT's Capabilities on Vulnerability Management",
+  "authors": [
+   "Peiyu Liu",
+   "Junming Liu",
+   "Lirong Fu",
+   "Kangjie Lu",
+   "Yifan Xia",
+   "Xuhong Zhang",
+   "Wenzhi Chen",
+   "Haiqin Weng",
+   "Shouling Ji",
+   "Wenhai Wang"
+  ],
+  "first_posted": "2023-11",
+  "venue": null,
+  "venue_source": null,
+  "year": null,
+  "doi": null,
+  "note_vi": "Đánh giá khả năng của ChatGPT trong quản lý lỗ hổng, công bố tại USENIX Security 2024."
+ },
+ {
+  "topic": "07-vulnerability-detection-repair",
+  "arxiv": "2310.09810",
+  "title": "ChatGPT for Vulnerability Detection, Classification, and Repair: How Far Are We?",
+  "authors": [
+   "Michael Fu",
+   "Chakkrit Tantithamthavorn",
+   "Van Nguyen",
+   "Trung Le"
+  ],
+  "first_posted": "2023-10",
+  "venue": "2023 30th Asia-Pacific Software Engineering Conference (APSEC)",
+  "venue_source": "crossref",
+  "year": 2023,
+  "doi": "10.1109/apsec60848.2023.00085",
+  "note_vi": "Đánh giá ChatGPT cho phát hiện, phân loại và sửa lỗ hổng, công bố tại APSEC 2023."
+ },
+ {
+  "topic": "07-vulnerability-detection-repair",
+  "arxiv": "2312.05275",
+  "title": "Exploring the Limits of ChatGPT in Software Security Applications",
+  "authors": [
+   "Fangzhou Wu",
+   "Qingzhao Zhang",
+   "Ati Priya Bajaj",
+   "Tiffany Bao",
+   "Ning Zhang",
+   "Ruoyu \"Fish\" Wang",
+   "Chaowei Xiao"
+  ],
+  "first_posted": "2023-12",
+  "venue": null,
+  "venue_source": null,
+  "year": null,
+  "doi": null,
+  "note_vi": "Đánh giá giới hạn của ChatGPT trong các tác vụ bảo mật phần mềm."
+ },
+ {
+  "topic": "07-vulnerability-detection-repair",
+  "arxiv": "2308.03314",
+  "title": "GPTScan: Detecting Logic Vulnerabilities in Smart Contracts by Combining GPT with Program Analysis",
+  "authors": [
+   "Yuqiang Sun",
+   "Daoyuan Wu",
+   "Yue Xue",
+   "Han Liu",
+   "Haijun Wang",
+   "Zhengzi Xu",
+   "Xiaofei Xie",
+   "Yang Liu"
+  ],
+  "first_posted": "2023-08",
+  "venue": "Proceedings of the IEEE/ACM 46th International Conference on Software Engineering",
+  "venue_source": "crossref",
+  "year": 2024,
+  "doi": "10.1145/3597503.3639117",
+  "note_vi": "Kết hợp GPT với phân tích chương trình để phát hiện lỗi logic trong hợp đồng thông minh, công bố tại ICSE 2024."
+ },
+ {
+  "topic": "08-vulnerability-prioritization",
+  "arxiv": "2302.14172",
+  "title": "Enhancing Vulnerability Prioritization: Data-Driven Exploit Predictions with Community-Driven Insights",
+  "authors": [
+   "Jay Jacobs",
+   "Sasha Romanosky",
+   "Octavian Suciu",
+   "Benjamin Edwards",
+   "Armin Sarabi"
+  ],
+  "first_posted": "2023-02",
+  "venue": "2023 IEEE European Symposium on Security and Privacy Workshops (EuroS&PW)",
+  "venue_source": "crossref",
+  "year": 2023,
+  "doi": "10.1109/eurospw59978.2023.00027",
+  "note_vi": "Thiết kế EPSS: dự đoán khả năng bị khai thác theo dữ liệu."
+ },
+ {
+  "topic": "08-vulnerability-prioritization",
+  "arxiv": "2411.02618",
+  "title": "Efficacy of EPSS in High Severity CVEs found in KEV",
+  "authors": [
+   "Rianna Parla"
+  ],
+  "first_posted": "2024-11",
+  "venue": null,
+  "venue_source": null,
+  "year": null,
+  "doi": null,
+  "note_vi": "Đánh giá EPSS trên các CVE nghiêm trọng có trong KEV."
+ },
+ {
+  "topic": "08-vulnerability-prioritization",
+  "arxiv": "2506.01220",
+  "title": "Vulnerability Management Chaining: An Integrated Framework for Efficient Cybersecurity Risk Prioritization",
+  "authors": [
+   "Naoyuki Shimizu",
+   "Masaki Hashimoto"
+  ],
+  "first_posted": "2025-06",
+  "venue": "IEEE Access",
+  "venue_source": "crossref",
+  "year": 2026,
+  "doi": "10.1109/access.2026.3665768",
+  "note_vi": "Cây quyết định kết hợp KEV, EPSS, CVSS; 28.377 lỗ hổng, giữ 85,6% độ phủ."
+ },
+ {
+  "topic": "08-vulnerability-prioritization",
+  "arxiv": "2508.13644",
+  "title": "Conflicting Scores, Confusing Signals: An Empirical Study of Vulnerability Scoring Systems",
+  "authors": [
+   "Viktoria Koscinski",
+   "Mark Nelson",
+   "Ahmet Okutan",
+   "Robert Falso",
+   "Mehdi Mirakhorli"
+  ],
+  "first_posted": "2025-08",
+  "venue": "Proceedings of the 2025 ACM SIGSAC Conference on Computer and Communications Security",
+  "venue_source": "crossref",
+  "year": 2025,
+  "doi": "10.1145/3719027.3765210",
+  "note_vi": "So sánh CVSS, SSVC, EPSS, Exploitability Index trên 600 lỗ hổng Microsoft: xếp hạng mâu thuẫn đáng kể."
+ },
+ {
+  "topic": "08-vulnerability-prioritization",
+  "arxiv": "2606.19076",
+  "title": "Compute-Budgeted Exploitability Evidence Graphs for Prospective Vulnerability Triage",
+  "authors": [
+   "Faruk Alpay",
+   "Taylan Alpay"
+  ],
+  "first_posted": "2026-06",
+  "venue": null,
+  "venue_source": null,
+  "year": null,
+  "doi": null,
+  "note_vi": "12.012 CVE: chia dữ liệu ngẫu nhiên thổi phồng recall 8,5 lần so với đánh giá theo thời gian."
+ },
+ {
+  "topic": "08-vulnerability-prioritization",
+  "arxiv": "2609.37217",
+  "title": "When Cyber Scoring Systems Diverge: An Empirical Comparison",
+  "authors": [
+   "Kirsi Hellsten",
+   "Joni Herttuainen",
+   "Ambrose Kam",
+   "Arlanda Johnson",
+   "David Welsh",
+   "Kimmo Kaski"
+  ],
+  "first_posted": "2026-09",
+  "venue": null,
+  "venue_source": null,
+  "year": null,
+  "doi": null,
+  "note_vi": "So sánh 4 hệ chấm điểm trên mô hình mạng OT của lưới điện Ukraine."
+ },
+ {
+  "topic": "08-vulnerability-prioritization",
+  "arxiv": "2611.24983",
+  "title": "Ties at the Top: A Point-in-Time Comparison of CVSS and EPSS at a Fixed Budget",
+  "authors": [
+   "Gianluca Martinuz",
+   "Paolo Ceravolo"
+  ],
+  "first_posted": "2026-11",
+  "venue": null,
+  "venue_source": null,
+  "year": null,
+  "doi": null,
+  "note_vi": "So CVSS và EPSS tại đúng thời điểm quyết định: EPSS bắt 16/40, CVSS 5/40 (2025); quy tắc xử lý đồng hạng ảnh hưởng lớn."
+ },
+ {
+  "topic": "08-vulnerability-prioritization",
+  "arxiv": "2609.24164",
+  "title": "KEVGraph: Exploitation-Aware Dependency Vulnerability Remediation",
+  "authors": [
+   "Daniel Okumu Omondi"
+  ],
+  "first_posted": "2026-09",
+  "venue": null,
+  "venue_source": null,
+  "year": null,
+  "doi": null,
+  "note_vi": "KEVGraph: tối ưu thứ tự nâng cấp dependency; 924 repo npm nhưng chỉ có 5 lỗ hổng thuộc KEV."
+ },
+ {
+  "topic": "08-vulnerability-prioritization",
+  "arxiv": "2610.13071",
+  "title": "CAPE - Context-Aware Prioritization Engine for Vulnerability Scoring and Management",
+  "authors": [
+   "Rakesh Podder",
+   "Viktoria Koscinski",
+   "Indrajit Ray"
+  ],
+  "first_posted": "2026-10",
+  "venue": null,
+  "venue_source": null,
+  "year": null,
+  "doi": null,
+  "note_vi": "CAPE: kết hợp reachability, centrality, exploitability trên 30 ứng dụng agent, 6.138 CVE. Đối thủ gần nhất của đề xuất B."
+ },
+ {
+  "topic": "08-vulnerability-prioritization",
+  "arxiv": "2206.11182",
+  "title": "Vulnerability Prioritization: An Offensive Security Approach",
+  "authors": [
+   "Muhammed Fatih Bulut",
+   "Abdulhamid Adebayo",
+   "Daby Sow",
+   "Steve Ocepek"
+  ],
+  "first_posted": "2022-06",
+  "venue": null,
+  "venue_source": null,
+  "year": null,
+  "doi": null,
+  "note_vi": "Tiếp cận tấn công (offensive) để ưu tiên lỗ hổng, bổ sung góc nhìn cho việc vá theo mức độ rủi ro."
+ },
+ {
+  "topic": "08-vulnerability-prioritization",
+  "arxiv": "2309.03040",
+  "title": "Automated CVE Analysis for Threat Prioritization and Impact Prediction",
+  "authors": [
+   "Ehsan Aghaei",
+   "Ehab Al-Shaer",
+   "Waseem Shadid",
+   "Xi Niu"
+  ],
+  "first_posted": "2023-09",
+  "venue": null,
+  "venue_source": null,
+  "year": null,
+  "doi": null,
+  "note_vi": "Phân tích CVE tự động để ưu tiên mối đe dọa và dự đoán tác động."
+ },
+ {
+  "topic": "08-vulnerability-prioritization",
+  "arxiv": "2203.08417",
+  "title": "On the Use of Fine-grained Vulnerable Code Statements for Software Vulnerability Assessment Models",
+  "authors": [
+   "Triet H. M. Le",
+   "M. Ali Babar"
+  ],
+  "first_posted": "2022-03",
+  "venue": "Proceedings of the 19th International Conference on Mining Software Repositories",
+  "venue_source": "crossref",
+  "year": 2022,
+  "doi": "10.1145/3524842.3528433",
+  "note_vi": "Dùng các câu lệnh mã dễ bị tổn thương mức chi tiết để đánh giá mức độ nghiêm trọng của lỗ hổng."
+ },
+ {
+  "topic": "08-vulnerability-prioritization",
+  "arxiv": "2201.03981",
+  "title": "Demystifying the Vulnerability Propagation and Its Evolution via Dependency Trees in the NPM Ecosystem",
+  "authors": [
+   "Chengwei Liu",
+   "Sen Chen",
+   "Lingling Fan",
+   "Bihuan Chen",
+   "Yang Liu",
+   "Xin Peng"
+  ],
+  "first_posted": "2022-01",
+  "venue": "Proceedings of the 44th International Conference on Software Engineering",
+  "venue_source": "crossref",
+  "year": 2022,
+  "doi": "10.1145/3510003.3510142",
+  "note_vi": "Nghiên cứu lan truyền lỗ hổng qua cây phụ thuộc trong hệ sinh thái npm, liên quan đến khả năng tiếp cận của lỗ hổng."
+ },
+ {
+  "topic": "08-vulnerability-prioritization",
+  "arxiv": "2301.07972",
+  "title": "On the Effect of Transitivity and Granularity on Vulnerability Propagation in the Maven Ecosystem",
+  "authors": [
+   "Amir M. Mir",
+   "Mehdi Keshani",
+   "Sebastian Proksch"
+  ],
+  "first_posted": "2023-01",
+  "venue": "2023 IEEE International Conference on Software Analysis, Evolution and Reengineering (SANER)",
+  "venue_source": "crossref",
+  "year": 2023,
+  "doi": "10.1109/saner56733.2023.00028",
+  "note_vi": "Nghiên cứu ảnh hưởng của tính bắc cầu và độ chi tiết lên lan truyền lỗ hổng trong hệ sinh thái Maven."
+ },
+ {
+  "topic": "09-mobile-privacy",
+  "arxiv": "2301.12348",
+  "title": "Demystifying Privacy Policy of Third-Party Libraries in Mobile Apps",
+  "authors": [
+   "Kaifa Zhao",
+   "Xian Zhan",
+   "Le Yu",
+   "Shiyao Zhou",
+   "Hao Zhou",
+   "Xiapu Luo",
+   "Haoyu Wang",
+   "Yepang Liu"
+  ],
+  "first_posted": "2023-01",
+  "venue": "2023 IEEE/ACM 45th International Conference on Software Engineering (ICSE)",
+  "venue_source": "crossref",
+  "year": 2023,
+  "doi": "10.1109/icse48619.2023.00137",
+  "note_vi": "Đối chiếu chính sách riêng tư và hành vi của thư viện bên thứ ba."
+ },
+ {
+  "topic": "09-mobile-privacy",
+  "arxiv": "2303.09606",
+  "title": "Static Analysis for Android GDPR Compliance Assurance",
+  "authors": [
+   "Mugdha Khedkar"
+  ],
+  "first_posted": "2023-03",
+  "venue": "2023 IEEE/ACM 45th International Conference on Software Engineering: Companion Proceedings (ICSE-Companion)",
+  "venue_source": "crossref",
+  "year": 2023,
+  "doi": "10.1109/icse-companion58688.2023.00054",
+  "note_vi": "Đề cương luận án: phân tích tĩnh hỗ trợ tuân thủ GDPR."
+ },
+ {
+  "topic": "09-mobile-privacy",
+  "arxiv": "2407.14938",
+  "title": "Exercising the CCPA Opt-out Right on Android: Legally Mandated but Practically Challenging",
+  "authors": [
+   "Sebastian Zimmeck",
+   "Nishant Aggarwal",
+   "Zachary Liu",
+   "Sage Altman",
+   "Konrad Kollnig"
+  ],
+  "first_posted": "2024-07",
+  "venue": "Proceedings on Privacy Enhancing Technologies",
+  "venue_source": "crossref",
+  "year": 2026,
+  "doi": "10.56553/popets-2026-0065",
+  "note_vi": "Thực thi quyền từ chối theo CCPA: chỉ 48/100 app có thiết lập tương ứng."
+ },
+ {
+  "topic": "09-mobile-privacy",
+  "arxiv": "2409.04167",
+  "title": "Do Android App Developers Accurately Report Collection of Privacy-Related Data?",
+  "authors": [
+   "Mugdha Khedkar",
+   "Ambuj Kumar Mondal",
+   "Eric Bodden"
+  ],
+  "first_posted": "2024-09",
+  "venue": "Proceedings of the 39th IEEE/ACM International Conference on Automated Software Engineering Workshops",
+  "venue_source": "crossref",
+  "year": 2024,
+  "doi": "10.1145/3691621.3694949",
+  "note_vi": "So khai báo Data Safety với code thật: 70 app xem thủ công, 20 app dùng công cụ."
+ },
+ {
+  "topic": "09-mobile-privacy",
+  "arxiv": "2409.10411",
+  "title": "Assessing Privacy Compliance of Android Third-Party SDKs",
+  "authors": [
+   "Mark Huasong Meng",
+   "Chuan Yan",
+   "Qing Zhang",
+   "Zeyu Wang",
+   "Kailong Wang",
+   "Sin Gee Teo",
+   "Guangdong Bai",
+   "Jin Song Dong"
+  ],
+  "first_posted": "2024-09",
+  "venue": "IEEE Transactions on Software Engineering",
+  "venue_source": "crossref",
+  "year": 2026,
+  "doi": "10.1109/tse.2026.3676979",
+  "note_vi": "158 SDK: 338 trường hợp gửi dữ liệu riêng tư; trên 30% không có chính sách riêng tư."
+ },
+ {
+  "topic": "09-mobile-privacy",
+  "arxiv": "2601.20459",
+  "title": "Challenges in Android Data Disclosure: An Empirical Study",
+  "authors": [
+   "Mugdha Khedkar",
+   "Michael Schlichtig",
+   "Mohamed Soliman",
+   "Eric Bodden"
+  ],
+  "first_posted": "2026-01",
+  "venue": "Proceedings of the IEEE/ACM 13th International Conference on Mobile Software Engineering and Systems",
+  "venue_source": "crossref",
+  "year": 2026,
+  "doi": "10.1145/3795077.3795118",
+  "note_vi": "Khảo sát 41 lập trình viên và 172 thảo luận về khó khăn khi khai Data Safety."
+ },
+ {
+  "topic": "09-mobile-privacy",
+  "arxiv": "2602.07893",
+  "title": "Is Your Private Information Logged? An Empirical Study on Android App Logs",
+  "authors": [
+   "Zhiyuan Chen",
+   "Soham Sanjay Deo",
+   "Poorna Chander Reddy Puttaparthi",
+   "Vanessa Nava-Camal",
+   "Yiming Tang",
+   "Xueling Zhang",
+   "Weiyi Shang"
+  ],
+  "first_posted": "2026-02",
+  "venue": null,
+  "venue_source": null,
+  "year": null,
+  "doi": null,
+  "note_vi": "Rò rỉ dữ liệu riêng tư trong log của app Android; chủ yếu do lập trình viên không nhận ra."
+ },
+ {
+  "topic": "09-mobile-privacy",
+  "arxiv": "2607.14442",
+  "title": "Disclosure Divergence: Measuring Privacy Policy and Data Safety Misalignment at Scale",
+  "authors": [
+   "Mst Eshita Khatun",
+   "Lamine Noureddine",
+   "Sideeq Bello",
+   "Aisha Ali-Gombe"
+  ],
+  "first_posted": "2026-07",
+  "venue": "Proceedings on Privacy Enhancing Technologies",
+  "venue_source": "crossref",
+  "year": 2026,
+  "doi": "10.56553/popets-2026-0117",
+  "note_vi": "6.051 app: chính sách riêng tư và nhãn Data Safety lệch nhau, nhất là phần chia sẻ. Đối thủ gần nhất của đề xuất C."
+ },
+ {
+  "topic": "09-mobile-privacy",
+  "arxiv": "2305.03271",
+  "title": "Is It a Trap? A Large-scale Empirical Study And Comprehensive Assessment of Online Automated Privacy Policy Generators for Mobile Apps",
+  "authors": [
+   "Shidong Pan",
+   "Dawen Zhang",
+   "Mark Staples",
+   "Zhenchang Xing",
+   "Jieshan Chen",
+   "Xiwei Xu",
+   "James Hoang"
+  ],
+  "first_posted": "2023-05",
+  "venue": null,
+  "venue_source": null,
+  "year": null,
+  "doi": null,
+  "note_vi": "Đánh giá quy mô và độ chính xác của các công cụ tạo chính sách quyền riêng tư tự động."
+ },
+ {
+  "topic": "09-mobile-privacy",
+  "arxiv": "2212.04357",
+  "title": "A Fine-grained Chinese Software Privacy Policy Dataset for Sequence Labeling and Regulation Compliant Identification",
+  "authors": [
+   "Kaifa Zhao",
+   "Le Yu",
+   "Shiyao Zhou",
+   "Jing Li",
+   "Xiapu Luo",
+   "Yat Fei Aemon Chiu",
+   "Yutong Liu"
+  ],
+  "first_posted": "2022-12",
+  "venue": "Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing",
+  "venue_source": "crossref",
+  "year": 2022,
+  "doi": "10.18653/v1/2022.emnlp-main.700",
+  "note_vi": "Bộ dữ liệu chính sách quyền riêng tư phần mềm tiếng Trung, phục vụ gán nhãn và kiểm tra tuân thủ quy định."
+ },
+ {
+  "topic": "09-mobile-privacy",
+  "arxiv": "2312.03918",
+  "title": "Data Safety vs. App Privacy: Comparing the Usability of Android and iOS Privacy Labels",
+  "authors": [
+   "Yanzi Lin",
+   "Jaideep Juneja",
+   "Eleanor Birrell",
+   "Lorrie Faith Cranor"
+  ],
+  "first_posted": "2023-12",
+  "venue": "Proceedings on Privacy Enhancing Technologies",
+  "venue_source": "crossref",
+  "year": 2024,
+  "doi": "10.56553/popets-2024-0047",
+  "note_vi": "So sánh khả năng sử dụng của nhãn quyền riêng tư trên Android (Data Safety) và iOS."
+ },
+ {
+  "topic": "09-mobile-privacy",
+  "arxiv": "2208.01968",
+  "title": "Our fingerprints don't fade from the Apps we touch: Fingerprinting the Android WebView",
+  "authors": [
+   "Abhishek Tiwari",
+   "Jyoti Prakash",
+   "Alimerdan Rahimov",
+   "Christian Hammer"
+  ],
+  "first_posted": "2022-08",
+  "venue": null,
+  "venue_source": null,
+  "year": null,
+  "doi": null,
+  "note_vi": "Nghiên cứu theo dõi và định danh người dùng qua dấu vân tay trong Android WebView."
+ },
+ {
+  "topic": "09-mobile-privacy",
+  "arxiv": "2303.08213",
+  "title": "The Overview of Privacy Labels and their Compatibility with Privacy Policies",
+  "authors": [
+   "Rishabh Khandelwal",
+   "Asmit Nayak",
+   "Paul Chung",
+   "Kassem Fawaz"
+  ],
+  "first_posted": "2023-03",
+  "venue": null,
+  "venue_source": null,
+  "year": null,
+  "doi": null,
+  "note_vi": "Tổng quan nhãn quyền riêng tư và mức độ tương thích với chính sách quyền riêng tư."
+ },
+ {
+  "topic": "09-mobile-privacy",
+  "arxiv": "2202.06995",
+  "title": "Intent-Aware Permission Architecture: A Model for Rethinking Informed Consent for Android Apps",
+  "authors": [
+   "Md Rashedur Rahman",
+   "Elizabeth Miller",
+   "Moinul Hossain",
+   "Aisha Ali-Gombe"
+  ],
+  "first_posted": "2022-02",
+  "venue": "Proceedings of the 8th International Conference on Information Systems Security and Privacy",
+  "venue_source": "crossref",
+  "year": 2022,
+  "doi": "10.5220/0010882900003120",
+  "note_vi": "Đề xuất mô hình quyền truy cập theo mục đích để xem xét lại việc đồng ý có hiểu biết trong ứng dụng Android."
+ },
+ {
+  "topic": "09-mobile-privacy",
+  "arxiv": "2304.00944",
+  "title": "Lessons in VCR Repair: Compliance of Android App Developers with the California Consumer Privacy Act (CCPA)",
+  "authors": [
+   "Nikita Samarin",
+   "Shayna Kothari",
+   "Zaina Siyed",
+   "Oscar Bjorkman",
+   "Reena Yuan",
+   "Primal Wijesekera",
+   "Noura Alomar",
+   "Jordan Fischer",
+   "Chris Hoofnagle",
+   "Serge Egelman"
+  ],
+  "first_posted": "2023-04",
+  "venue": "Proceedings on Privacy Enhancing Technologies",
+  "venue_source": "crossref",
+  "year": 2023,
+  "doi": "10.56553/popets-2023-0072",
+  "note_vi": "Đánh giá mức tuân thủ CCPA của nhà phát triển ứng dụng Android."
+ },
+ {
+  "topic": "09-mobile-privacy",
+  "arxiv": "2303.06927",
+  "title": "Analytics for \"interaction with the service\": Surreptitious Collection of User Interaction Data",
+  "authors": [
+   "Feiyang Tang",
+   "Bjarte M. Østvold"
+  ],
+  "first_posted": "2023-03",
+  "venue": null,
+  "venue_source": null,
+  "year": null,
+  "doi": null,
+  "note_vi": "Nghiên cứu việc thu thập dữ liệu tương tác người dùng qua SDK phân tích, thường không được công bố rõ."
+ },
+ {
+  "topic": "09-mobile-privacy",
+  "arxiv": "2306.11447",
+  "title": "Transparency in App Analytics: Analyzing the Collection of User Interaction Data",
+  "authors": [
+   "Feiyang Tang",
+   "Bjarte M. Østvold"
+  ],
+  "first_posted": "2023-06",
+  "venue": "2023 20th Annual International Conference on Privacy, Security and Trust (PST)",
+  "venue_source": "crossref",
+  "year": 2023,
+  "doi": "10.1109/pst58708.2023.10320181",
+  "note_vi": "Phân tích tính minh bạch của việc thu thập dữ liệu tương tác người dùng trong SDK phân tích ứng dụng."
+ },
+ {
+  "topic": "09-mobile-privacy",
+  "arxiv": "2208.13361",
+  "title": "NL2GDPR: Automatically Develop GDPR Compliant Android Application Features from Natural Language",
+  "authors": [
+   "Faysal Hossain Shezan",
+   "Yingjie Lao",
+   "Minlong Peng",
+   "Xin Wang",
+   "Mingming Sun",
+   "Ping Li"
+  ],
+  "first_posted": "2022-08",
+  "venue": "2022 IEEE Conference on Communications and Network Security (CNS)",
+  "venue_source": "crossref",
+  "year": 2022,
+  "doi": "10.1109/cns56114.2022.10273858",
+  "note_vi": "Tự động phát triển tính năng ứng dụng Android tuân thủ GDPR từ mô tả ngôn ngữ tự nhiên."
+ },
+ {
+  "topic": "09-mobile-privacy",
+  "arxiv": "2306.08111",
+  "title": "Unpacking Privacy Labels: A Measurement and Developer Perspective on Google's Data Safety Section",
+  "authors": [
+   "Rishabh Khandelwal",
+   "Asmit Nayak",
+   "Paul Chung",
+   "Kassem Fawaz"
+  ],
+  "first_posted": "2023-06",
+  "venue": null,
+  "venue_source": null,
+  "year": null,
+  "doi": null,
+  "note_vi": "Đo lường và phân tích phần Data Safety của Google Play, trực tiếp liên quan đến chủ đề quyền riêng tư di động."
+ },
+ {
+  "topic": "10-llm-fuzzing",
+  "arxiv": "2212.14834",
+  "title": "Large Language Models are Zero-Shot Fuzzers: Fuzzing Deep-Learning Libraries via Large Language Models",
+  "authors": [
+   "Yinlin Deng",
+   "Chunqiu Steven Xia",
+   "Haoran Peng",
+   "Chenyuan Yang",
+   "Lingming Zhang"
+  ],
+  "first_posted": "2022-12",
+  "venue": "Proceedings of the 32nd ACM SIGSOFT International Symposium on Software Testing and Analysis",
+  "venue_source": "crossref",
+  "year": 2023,
+  "doi": "10.1145/3597926.3598067",
+  "note_vi": "TitanFuzz: LLM sinh trực tiếp chương trình fuzz thư viện deep learning."
+ },
+ {
+  "topic": "10-llm-fuzzing",
+  "arxiv": "2308.04748",
+  "title": "Fuzz4All: Universal Fuzzing with Large Language Models",
+  "authors": [
+   "Chunqiu Steven Xia",
+   "Matteo Paltenghi",
+   "Jia Le Tian",
+   "Michael Pradel",
+   "Lingming Zhang"
+  ],
+  "first_posted": "2023-08",
+  "venue": "Proceedings of the IEEE/ACM 46th International Conference on Software Engineering",
+  "venue_source": "crossref",
+  "year": 2024,
+  "doi": "10.1145/3597503.3639121",
+  "note_vi": "Fuzz4All: fuzzing đa ngôn ngữ bằng LLM."
+ },
+ {
+  "topic": "10-llm-fuzzing",
+  "arxiv": "2307.12469",
+  "title": "How Effective Are They? Exploring Large Language Model Based Fuzz Driver Generation",
+  "authors": [
+   "Cen Zhang",
+   "Yaowen Zheng",
+   "Mingqiang Bai",
+   "Yeting Li",
+   "Wei Ma",
+   "Xiaofei Xie",
+   "Yuekang Li",
+   "Limin Sun",
+   "Yang Liu"
+  ],
+  "first_posted": "2023-07",
+  "venue": "Proceedings of the 33rd ACM SIGSOFT International Symposium on Software Testing and Analysis",
+  "venue_source": "crossref",
+  "year": 2024,
+  "doi": "10.1145/3650212.3680355",
+  "note_vi": "Đánh giá 736.430 fuzz driver do LLM sinh, 30 dự án C, chi phí trên 8.000 USD."
+ },
+ {
+  "topic": "10-llm-fuzzing",
+  "arxiv": "2404.16297",
+  "title": "When Fuzzing Meets LLMs: Challenges and Opportunities",
+  "authors": [
+   "Yu Jiang",
+   "Jie Liang",
+   "Fuchen Ma",
+   "Yuanliang Chen",
+   "Chijin Zhou",
+   "Yuheng Shen",
+   "Zhiyong Wu",
+   "Jingzhou Fu",
+   "Mingzhe Wang",
+   "ShanShan Li",
+   "Quan Zhang"
+  ],
+  "first_posted": "2024-04",
+  "venue": "Companion Proceedings of the 32nd ACM International Conference on the Foundations of Software Engineering",
+  "venue_source": "crossref",
+  "year": 2024,
+  "doi": "10.1145/3663529.3663784",
+  "note_vi": "Nêu 5 thách thức chính của fuzzing dùng LLM."
+ },
+ {
+  "topic": "10-llm-fuzzing",
+  "arxiv": "2405.10220",
+  "title": "SoK: Prudent Evaluation Practices for Fuzzing",
+  "authors": [
+   "Moritz Schloegel",
+   "Nils Bars",
+   "Nico Schiller",
+   "Lukas Bernhard",
+   "Tobias Scharnowski",
+   "Addison Crump",
+   "Arash Ale Ebrahim",
+   "Nicolai Bissantz",
+   "Marius Muench",
+   "Thorsten Holz"
+  ],
+  "first_posted": "2024-05",
+  "venue": "2024 IEEE Symposium on Security and Privacy (SP)",
+  "venue_source": "crossref",
+  "year": 2024,
+  "doi": "10.1109/sp54263.2024.00137",
+  "note_vi": "SoK về đánh giá fuzzing đúng cách. Bắt buộc đọc trước khi thiết kế thực nghiệm fuzzing."
+ },
+ {
+  "topic": "10-llm-fuzzing",
+  "arxiv": "2506.15648",
+  "title": "deepSURF: Detecting Memory Safety Vulnerabilities in Rust Through Fuzzing LLM-Augmented Harnesses",
+  "authors": [
+   "Georgios Androutsopoulos",
+   "Antonio Bianchi"
+  ],
+  "first_posted": "2025-06",
+  "venue": "2026 IEEE Symposium on Security and Privacy (SP)",
+  "venue_source": "crossref",
+  "year": 2026,
+  "doi": "10.1109/sp63933.2026.00060",
+  "note_vi": "deepSURF: LLM tạo harness fuzz unsafe Rust; tìm lại 30 lỗi, thêm 12 lỗi mới trên 63 crate."
+ },
+ {
+  "topic": "10-llm-fuzzing",
+  "arxiv": "2612.26650",
+  "title": "Hopper++: LLM-driven Hybrid Library Fuzzing",
+  "authors": [
+   "Hanyu Wang",
+   "Yunlong Lyu",
+   "Peng Chen",
+   "Hao Chen"
+  ],
+  "first_posted": "2026-12",
+  "venue": null,
+  "venue_source": null,
+  "year": null,
+  "doi": null,
+  "note_vi": "Hopper++: kết hợp fuzzing theo coverage và LLM; branch coverage tăng 81,59% so với Hopper."
+ },
+ {
+  "topic": "10-llm-fuzzing",
+  "arxiv": "2306.06782",
+  "title": "Augmenting Greybox Fuzzing with Generative AI",
+  "authors": [
+   "Jie Hu",
+   "Qian Zhang",
+   "Heng Yin"
+  ],
+  "first_posted": "2023-06",
+  "venue": null,
+  "venue_source": null,
+  "year": null,
+  "doi": null,
+  "note_vi": "Tăng cường greybox fuzzing bằng mô hình sinh để tạo đầu vào đa dạng hơn."
+ },
+ {
+  "topic": "10-llm-fuzzing",
+  "arxiv": "2309.05274",
+  "title": "FuzzLLM: A Novel and Universal Fuzzing Framework for Proactively Discovering Jailbreak Vulnerabilities in Large Language Models",
+  "authors": [
+   "Dongyu Yao",
+   "Jianshu Zhang",
+   "Ian G. Harris",
+   "Marcel Carlsson"
+  ],
+  "first_posted": "2023-09",
+  "venue": "ICASSP 2024 - 2024 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)",
+  "venue_source": "crossref",
+  "year": 2024,
+  "doi": "10.1109/icassp48485.2024.10448041",
+  "note_vi": "Framework fuzzing tìm lỗ hổng jailbreak của LLM (FuzzLLM)."
+ },
+ {
+  "topic": "10-llm-fuzzing",
+  "arxiv": "2309.10253",
+  "title": "GPTFUZZER: Red Teaming Large Language Models with Auto-Generated Jailbreak Prompts",
+  "authors": [
+   "Jiahao Yu",
+   "Xingwei Lin",
+   "Zheng Yu",
+   "Xinyu Xing"
+  ],
+  "first_posted": "2023-09",
+  "venue": null,
+  "venue_source": null,
+  "year": null,
+  "doi": null,
+  "note_vi": "Red teaming LLM bằng fuzzing prompt jailbreak tự sinh (GPTFuzzer)."
+ }
+]
