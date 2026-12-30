@@ -1,7 +1,7 @@
 # SSDLC – Giai đoạn Lập trình (Implementation) và Kiểm thử bảo mật (Security Testing)
 
 > Môn: An toàn ứng dụng và hệ thống (NT2201), cao học UIT.
-> Tài liệu chi tiết cho mục 2.3 và 2.4 của `research/ssdlc-theory.md`.
+> Tài liệu chi tiết cho mục 2.3 và 2.4 của `buoi-1/ssdlc-theory.md`.
 > Ngày kiểm chứng nguồn: 23/12/2026. Mọi số liệu, phiên bản đều có link nguồn. Chỗ nào không kiểm chứng được thì ghi "(chưa xác minh)".
 
 ---

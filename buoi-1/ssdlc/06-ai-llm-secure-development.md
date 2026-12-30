@@ -207,7 +207,7 @@ Nguyên tắc cốt lõi: **mọi thứ đi vào context của LLM từ nguồn 
 
 ## 5. Red-teaming, đánh giá và benchmark (dẫn nghiên cứu)
 
-Các nghiên cứu dưới đây được trích từ `research/infosec-papers-2023-2026.md`. Venue đã được **xác minh lại**:
+Các nghiên cứu dưới đây được trích từ `buoi-1/infosec-papers-2023-2026.md`. Venue đã được **xác minh lại**:
 
 | Nghiên cứu | Venue (đã xác minh) | Vai trò trong SSDLC |
 |---|---|---|
