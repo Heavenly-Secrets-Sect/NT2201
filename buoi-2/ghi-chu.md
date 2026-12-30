@@ -105,6 +105,23 @@ Mẫu và quy tắc _(nhóm tự đề xuất)_:
 - **Bản arXiv và bản hội nghị của cùng một bài:** gộp một dòng, ghi cả hai mã, trích dẫn bản chính thức.
 - **Bài bị loại vẫn giữ trong bảng** kèm lý do, để không ai phải đọc lại.
 
+### Đọc bài báo
+
+| Bước | Việc chính | Câu hỏi cần trả lời _(nhóm tự đề xuất)_ |
+|---|---|---|
+| 1 | **Xác định tuyên bố chính** | Bài khẳng định điều gì, trong phạm vi nào? Tuyên bố nằm ở tóm tắt, cuối phần giới thiệu và kết luận có khớp nhau không? |
+| 2 | **Kiểm tra cách làm** | Phương pháp có trả lời đúng câu hỏi nghiên cứu không? Dữ liệu có đại diện, có rò rỉ hoặc nhãn sai không? Phương pháp nền có đủ mạnh và được so công bằng không? |
+| 3 | **Kiểm tra sức nặng của kết quả** | Mức cải thiện lớn hay nhỏ so với độ dao động? Chạy mấy lần, có kiểm định thống kê không? Có ablation, có phân tích ca thất bại không? Kết quả có đủ để đỡ tuyên bố ở bước 1 không? |
+| 4 | **Đánh giá tính đóng góp** | Điểm mới là gì so với bài gần nhất (bài toán, phương pháp, dữ liệu hay phát hiện)? Có mã nguồn, dữ liệu để người khác dùng lại không? Xếp mức cao, trung bình hay thấp, vì sao? |
+
+**Phiếu đọc** (mỗi bài một dòng, chỉ lập cho bài có quyết định "giữ" trong [nhật ký](#nhật-ký-tìm-kiếm))
+
+| Bài báo | Tuyên bố chính | Bằng chứng (bảng, hình, mục) | Điểm yếu trong cách làm | Sức nặng kết quả | Đóng góp (cao / trung bình / thấp) | Dùng cho đề tài thế nào |
+|---|---|---|---|---|---|---|
+| | | | | | | |
+
+Track 1 lấy tuyên bố chính ở bước 1 làm kết quả cần tái lập. Track 2 lấy điểm yếu ở bước 2 và 3 làm gợi ý tìm ngách và đặt giả thuyết.
+
 ### Cập nhật tài liệu tham khảo liên tục
 
 **Yêu cầu:** cập nhật liên tục tài liệu tham khảo về bài toán đang làm, không chỉ tìm một lần lúc viết đề cương.
