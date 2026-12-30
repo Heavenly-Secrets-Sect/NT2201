@@ -1,0 +1,78 @@
+# Ghi chú buổi 2
+
+> Môn: An toàn ứng dụng và hệ thống – NT2201.26.2.CH.01
+> Ngày học: _(điền)_
+> Tài liệu: [Danh mục đồ án (127 đề tài)](danh-sach-de-tai.md) · [CSV gốc của giảng viên](official-NT2201_DanhMuc_DoAn_HK2_2026-2027_v2.csv) · [Bài báo buổi 1](../buoi-1/papers/README.md)
+
+## 1. Nội dung bài giảng
+
+_(ghi trong lúc học)_
+
+-
+
+## 2. Đồ án môn học
+
+### Mục tiêu đồ án
+
+1. **Xác định vấn đề an toàn:** nêu rõ lỗ hổng, mối đe dọa hoặc khoảng trống cần giải quyết.
+2. **Thiết kế thực nghiệm:** đặt câu hỏi nghiên cứu, chọn dữ liệu, cách đo và đối chứng.
+3. **Đề xuất và bảo vệ:** đưa ra giải pháp hoặc kết luận, rồi bảo vệ trước giảng viên.
+
+### Hướng đề tài
+
+Danh mục có **19 nhóm** chủ đề (đã xác nhận), tổng 127 đề tài. Chi tiết từng nhóm xem [danh-sach-de-tai.md](danh-sach-de-tai.md#tổng-quan).
+
+### Hai track
+
+| Track | Tên | Yêu cầu / phạm vi | Đề tài phù hợp |
+|---|---|---|---|
+| 1 | Nghiên cứu cơ bản | _(điền)_ | |
+| 2 | Nghiên cứu nâng cao | _(điền)_ | |
+
+- [ ] Danh mục 127 đề tài thuộc track nào, hay mỗi track có tiêu chí riêng:
+- [ ] Khác nhau giữa hai track về sản phẩm nộp, khối lượng và cách chấm:
+- [ ] Có được chọn track tùy ý không, hay theo nhóm/điều kiện:
+
+### Đã biết từ danh mục v2.7
+
+- Có 127 đề tài (P001–P127), chia 19 nhóm. Mỗi đề tài gắn với một bài báo, kèm gợi ý mở rộng và cách đánh giá.
+- Nhóm nhiều đề tài nhất: đánh giá và định vị lỗi bảo mật (21), nhị phân và dịch ngược (18), tái hiện sự cố và đánh giá năng lực (13).
+
+### Nhóm đề tài gần với bài báo đã thu thập ở buổi 1
+
+| Nhóm đề tài | Mã | Bài báo buổi 1 |
+|---|---|---|
+| Sinh mã an toàn | P001–P008 | [03](../buoi-1/papers/03-ai-generated-code/README.md) |
+| Đánh giá và định vị lỗi; sửa lỗi bảo mật | P009–P037 | [07](../buoi-1/papers/07-vulnerability-detection-repair/README.md) |
+| An toàn tác tử; kiểm soát quyền thực thi | P074–P084, P104–P107 | [01](../buoi-1/papers/01-llm-agent-security/README.md) |
+| Chuỗi cung ứng mô hình AI | P098–P100 | [06](../buoi-1/papers/06-ml-model-supply-chain/README.md) |
+| Chuỗi cung ứng phần mềm và SBOM | P111–P113 | [02](../buoi-1/papers/02-software-supply-chain/README.md) |
+| Hạ tầng dưới dạng mã (IaC) | P117–P119 | [05](../buoi-1/papers/05-cicd-iac/README.md) |
+| Quyền riêng tư ứng dụng di động | P122–P124 | [09](../buoi-1/papers/09-mobile-privacy/README.md) |
+
+### Cần hỏi hoặc xác nhận với giảng viên
+
+- [ ] Hạn và cách đăng ký đề tài:
+- [ ] Số người mỗi nhóm; hai nhóm có được trùng đề tài không:
+- [ ] Yêu cầu: tái hiện bài báo, mở rộng, hay cả hai:
+- [ ] Sản phẩm phải nộp (báo cáo, mã nguồn, slide, demo) và các mốc:
+- [ ] Cách chấm điểm:
+- [ ] Có được đề xuất đề tài ngoài danh mục không:
+
+### Đề tài đang cân nhắc
+
+| Mã | Lý do chọn | Mã nguồn / dữ liệu có sẵn? | Rủi ro |
+|---|---|---|---|
+| | | | |
+
+**Đề tài chốt:**
+
+## 3. Việc cần làm
+
+| Việc | Người phụ trách | Hạn |
+|---|---|---|
+| | | |
+
+## 4. Chưa hiểu, cần xem lại
+
+-
