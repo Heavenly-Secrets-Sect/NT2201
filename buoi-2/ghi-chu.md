@@ -217,6 +217,36 @@ Với bài toán phân loại, coi "có lỗ hổng" là lớp dương: **TP** b
 3. Track 1 giữ đúng chỉ số của bài gốc để so được, thêm chỉ số khác nếu chỉ số gốc có hạn chế.
 4. Báo kèm chi phí (thời gian, token, tiền), số lần chạy và độ dao động hoặc khoảng tin cậy.
 
+### Thiết kế thực nghiệm
+
+**Yêu cầu:** xác định xong thiết kế thực nghiệm **trước khi** đánh giá, để không chỉnh cách đo theo kết quả đã thấy.
+
+Các mục cần chốt _(nhóm tự đề xuất; cột ví dụ lấy từ [đề tài P006](de-tai-P006.md), chưa phải thiết kế chính thức)_:
+
+| Mục | Cần xác định | Ví dụ với P006, câu hỏi 2 |
+|---|---|---|
+| Câu hỏi và giả thuyết | Kiểm chứng điều gì, kết quả nào sẽ bác bỏ | LPO an toàn hơn SFT ngay cả khi dùng cùng prompt; bác bỏ nếu không còn khoảng cách |
+| Yếu tố thay đổi | Biến được chủ động thay đổi | Mô hình (gốc / SFT / LPO) và kiểu prompt |
+| Yếu tố giữ nguyên | Những gì phải giống nhau giữa các nhóm so sánh | Tập prompt, temperature, số mẫu mỗi prompt, phiên bản Bandit và CodeQL |
+| Đối chứng | Phương pháp nền, cấu hình bóc tách | Mô hình gốc và SFT |
+| Dữ liệu | Tập dùng, cách chia, tiêu chí loại mẫu | SecurityEval, LLMSecEval; quy định trước cách tính mẫu lỗi cú pháp |
+| Chỉ số | Một chỉ số chính, vài chỉ số phụ | Chính: % mã không an toàn; phụ: số lỗi trên 100 mẫu, tỷ lệ mã lỗi cú pháp và mã rỗng |
+| Số lần chạy | Số mẫu, số seed, cách tính độ dao động | 5 mẫu mỗi prompt; khoảng tin cậy bootstrap theo prompt |
+| Cách so sánh | Kiểm định thống kê, mức chênh lệch coi là có ý nghĩa | So theo cặp trên cùng prompt |
+| Môi trường | Phần cứng, phiên bản, ngân sách | Kaggle T4×2, fp16 |
+
+**Trình tự:**
+
+1. Viết thiết kế theo bảng trên, cả nhóm thống nhất.
+2. Chạy thử trên vài mẫu để kiểm tra quy trình và chi phí. Mẫu chạy thử không dùng để kết luận.
+3. Sửa thiết kế nếu cần, rồi **chốt và commit** trước khi chạy đánh giá chính.
+4. Chạy đánh giá đúng theo thiết kế, lưu cấu hình và kết quả thô.
+5. Nếu buộc phải đổi sau khi đã chạy, ghi ngày, nội dung và lý do vào bảng dưới. Phân tích thêm ngoài thiết kế thì ghi rõ là **phân tích khám phá**.
+
+| Ngày | Thay đổi so với thiết kế đã chốt | Lý do | Đã thấy kết quả chưa |
+|---|---|---|---|
+| | | | |
+
 ### Đóng góp và cách kiểm chứng
 
 **Yêu cầu:** mỗi đóng góp phải gắn với một cách kiểm chứng. Đóng góp chia theo ba loại: phương pháp, đánh giá, khả năng áp dụng.
@@ -250,7 +280,7 @@ Track 1 thường đóng góp ở loại đánh giá. Track 2 nên có đóng g�
 4. **Phương pháp:** quy trình thực hiện, phương pháp nền để đối chứng
    - Track 1: cách thu nhỏ phạm vi, cách so với bài gốc
    - Track 2: phương pháp đề xuất, các thành phần sẽ bóc tách
-5. **Thiết kế thực nghiệm:** [dữ liệu (nguồn, đơn vị, nhãn)](#xác-định-dữ-liệu), môi trường, [chỉ số](#lựa-chọn-chỉ-số), số lần chạy
+5. **[Thiết kế thực nghiệm](#thiết-kế-thực-nghiệm):** [dữ liệu (nguồn, đơn vị, nhãn)](#xác-định-dữ-liệu), môi trường, [chỉ số](#lựa-chọn-chỉ-số), số lần chạy
 6. **Kết quả dự kiến và đóng góp:** mỗi đóng góp kèm [cách kiểm chứng](#đóng-góp-và-cách-kiểm-chứng)
 7. **Rủi ro và phương án dự phòng:** thiếu mã nguồn hoặc dữ liệu, chi phí, đạo đức
 8. **Kế hoạch:** các mốc thời gian, phân công
