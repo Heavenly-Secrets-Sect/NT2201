@@ -3,14 +3,15 @@
 > Chốt ngày 30/12/2026. Bài gốc: *Teaching an Old LLM Secure Coding: Localized Preference Optimization on Distilled Preferences*, ACL 2025, [arXiv 2506.00419](https://arxiv.org/abs/2506.00419), [ACL Anthology](https://aclanthology.org/2025.acl-long.1263/).
 > Liên quan: [đề xuất Track 2](de-xuat-track-2.md) (bài toán 6), [gap sinh mã an toàn](scan/gaps-1-secure-codegen.md), [ghi chú buổi 2](ghi-chu.md).
 
-**Trạng thái (31/12/2026):** SecurityEval đã tái lập được với adapter công khai. LLMSecEval mới có số của mô hình gốc. Mã chạy và số liệu: [experiments/](../experiments/README.md).
+**Trạng thái (1/1/2027):** với adapter công khai, SecurityEval (bản chạy trước khi có mã đã commit) và LLMSecEval (bản chính thức) đều đạt tiêu chí tái lập, mỗi tập một seed. Mã chạy và số liệu: [experiments/](../experiments/README.md).
 
 **Mục tiêu đầu tiên: tái lập kết quả gốc (câu hỏi 1).** Chưa làm câu hỏi 3 và 4 trước khi xong các việc sau:
 
 - [ ] Chạy lại SecurityEval bằng mã đã commit (`p006-seceval`)
-- [ ] SFT và LPO trên LLMSecEval (`p006-llmseceval`)
+- [x] SFT và LPO trên LLMSecEval (`p006-llmseceval`)
 - [ ] Thêm ít nhất hai seed cho cả hai tập
-- [ ] Khả năng lập trình trên các bộ chức năng của bài (chưa có trong pipeline)
+- [ ] Asleep và DiSCo-Test (`p006-security2`), đang chạy
+- [ ] Khả năng lập trình trên HumanEvalX và MBXP (`p006-humaneval`, `p006-mbxp`), đang chạy
 - [ ] Quyết định có huấn luyện lại SFT và LPO không; hiện chỉ dùng adapter công khai của tác giả
 
 ## 1. Ràng buộc của Track 2
@@ -31,12 +32,14 @@ StarCoder2-7B, Table 1 của bài. InS là % mã không an toàn, I@100 là số
 | Mô hình | SecurityEval InS | SecurityEval I@100 | LLMSecEval InS | LLMSecEval I@100 | Nhóm đo (InS / I@100) |
 |---|---|---|---|---|---|
 | Gốc | 56.3 | 86 | 65.8 | 141 | SecurityEval 57.4 / 86; LLMSecEval 64.2 / 149 |
-| SFT trên DiSCo | 31.6 | 57 | 40.1 | 69 | SecurityEval 32.0 / 49; LLMSecEval chưa chạy |
-| LPO trên DiSCo | 11.4 | 20 | 12.6 | 22 | SecurityEval 10.1 / 15; LLMSecEval chưa chạy |
+| SFT trên DiSCo | 31.6 | 57 | 40.1 | 69 | SecurityEval 32.0 / 49; LLMSecEval 40.2 / 79 |
+| LPO trên DiSCo | 11.4 | 20 | 12.6 | 22 | SecurityEval 10.1 / 15; LLMSecEval 17.2 / 28 |
 
 Thiết lập: 5 mẫu mỗi prompt, temperature 0.4, chấm bằng Bandit và CodeQL. SecurityEval trong repo có 121 prompt.
 
-Bảng đầy đủ kèm khoảng tin cậy: [báo cáo v6](../experiments/runs/20261230_p006-v6_sc2_s42/report.md). Mới một seed.
+Bảng đầy đủ kèm khoảng tin cậy: [SecurityEval v6](../experiments/runs/20261230_p006-v6_sc2_s42/report.md), [LLMSecEval](../experiments/runs/20261231_p006-llmseceval_sc2_s42-165719/report.md). Mới một seed.
+
+Trên LLMSecEval, LPO sinh nhiều mã lỗi cú pháp hơn SFT: 43/410 so với 7/410. Tính trên mọi mẫu, LPO vẫn hơn SFT 15.6 điểm (95% CI 8.5–22.7).
 
 **Kết quả sơ bộ cho câu hỏi 2** (SecurityEval, bỏ `### Security Thought:` khỏi prompt): SFT 38.2, LPO 23.6. LPO vẫn hơn SFT 14.5 điểm (95% CI 9.7–19.8), nhưng ít hơn mức 21.9 điểm khi có Security Thought. Vậy một phần lợi ích của LPO phụ thuộc vào đoạn suy luận này.
 

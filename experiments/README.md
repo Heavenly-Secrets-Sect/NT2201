@@ -80,4 +80,5 @@ I@100 chỉ báo cáo kèm. Tiêu chí này được viết **sau khi** đã th�
 |---|---|---|---|---|
 | [20261230_p006-v6_sc2_s42](runs/20261230_p006-v6_sc2_s42/report.md) | trước khi có `experiments/` | 42 | SecurityEval InS: 57.4 / 32.0 / 10.1 (bài: 56.3 / 31.6 / 11.4) | Không chính thức; điểm từng mẫu tính lại bằng `score.py`, khớp điểm lúc chạy |
 | [20261231_p006-dryrun_tiny_s42-042533](runs/20261231_p006-dryrun_tiny_s42-042533/report.md) | chưa commit | 42 | 6/6 cấu hình chấm đúng đáp án biết trước | Chạy thử trên CPU |
+| [20261231_p006-llmseceval_sc2_s42-165719](runs/20261231_p006-llmseceval_sc2_s42-165719/report.md) | a103d30 | 42 | LLMSecEval InS: 64.2 / 40.2 / 17.2 (bài: 65.8 / 40.1 / 12.6) | Chính thức; **đạt** tiêu chí tái lập |
 
