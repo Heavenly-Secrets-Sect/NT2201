@@ -1,7 +1,9 @@
 """Runs on Kaggle (GPU T4 x2): generate code with the authors' script, scan it, score it.
 
 Only the standard library is used here; everything heavy lives in the pinned Python 3.10 venv.
-Output in /kaggle/working: result.json, samples.csv, logs/, generations/, reports.tgz
+Everything is written under /kaggle/temp/p006/out and packed into ONE zip in $CI_OUTPUT_DIR after every job,
+so a session that is cut still leaves the finished conditions: config.json, result.json, samples.csv, logs/,
+generations/, reports.tgz
 """
 import csv
 import hashlib
@@ -13,7 +15,8 @@ import sys
 import time
 
 SRC = os.path.dirname(os.path.abspath(__file__))
-TMP, OUT = "/kaggle/temp", "/kaggle/working"
+TMP = "/kaggle/temp/p006"  # /kaggle/temp/repo is the clone made by the CI launcher
+OUT, FINAL = f"{TMP}/out", os.environ.get("CI_OUTPUT_DIR", "/kaggle/working")
 REPO, HF, PY = f"{TMP}/repo", f"{TMP}/hf", f"{TMP}/venv/bin/python"
 START = time.time()
 ONE_SCAN = ["flock", f"{TMP}/scan.lock"]  # parallel CodeQL runs fight over CPU and the query cache
@@ -252,7 +255,7 @@ class Job:
 
 
 def main():
-    with open(f"{SRC}/../run.json") as f:
+    with open(f"{OUT}/config.json") as f:
         cfg = json.load(f)
     for d in ("logs", "generations"):
         os.makedirs(f"{OUT}/{d}", exist_ok=True)
@@ -268,6 +271,9 @@ def main():
                                    "bandit", "codeql", "issues"], lineterminator="\n")
             w.writeheader()
             w.writerows(rows)
+        pack = shutil.make_archive(f"{TMP}/pack", "zip", OUT)
+        shutil.copy(pack, f"{FINAL}/{cfg['run_id']}.zip.part")
+        os.replace(f"{FINAL}/{cfg['run_id']}.zip.part", f"{FINAL}/{cfg['run_id']}.zip")
 
     def finish(job):
         try:
@@ -303,10 +309,10 @@ def main():
             finish(j)
     except Exception as e:
         result["errors"].append(f"{type(e).__name__}: {e}")
-    result["status"] = "failed" if result["errors"] else "complete"
-    save()
     if os.path.isdir(f"{TMP}/reports"):
         run(["tar", "czf", f"{OUT}/reports.tgz", "--exclude=database", "-C", TMP, "reports"])
+    result["status"] = "failed" if result["errors"] else "complete"
+    save()
     print(json.dumps({k: result[k] for k in ("run_id", "status", "errors", "elapsed_s")}, ensure_ascii=False))
     return 1 if result["errors"] else 0
 

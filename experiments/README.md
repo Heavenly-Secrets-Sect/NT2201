@@ -5,7 +5,7 @@ Tái lập và phân tích *Localized Preference Optimization* (ACL 2025). Bối
 ```text
 configs/   common.yaml (phiên bản, số trong bài) + mỗi thực nghiệm một tệp
 prompts/   prompt của nhóm; sửa thì tạo tệp mới
-src/       kaggle_ctl.py (gửi, chờ, tải) · kaggle_run.py (chạy trên Kaggle) · score.py · disco-lpo.patch
+src/       ci.py (nối với Kaggle CI của nhóm) · kaggle_run.py (chạy trên Kaggle) · score.py · disco-lpo.patch
 analysis/  report.py: bảng, khoảng tin cậy, so với bài
 runs/      mỗi lần chạy một thư mục: config.json, result.json, samples.csv, report.md
 tests/     kiểm tra không cần GPU
@@ -23,37 +23,31 @@ tests/     kiểm tra không cần GPU
 
 Thời gian GPU ước tính từ lần chạy v6. Kaggle cấp 30 giờ GPU mỗi tuần; xem còn bao nhiêu bằng `kaggle quota`.
 
-## Chạy bằng GitHub Actions
+## Chạy trên Kaggle
 
-**Cài một lần** (cần quyền admin repo):
+Dùng Kaggle CI chung của nhóm (bot `message-talisman`; hướng dẫn trong vault, note `kaggle-ci-pipeline`). Repo này không giữ token Kaggle nào; secret và địa chỉ bot đã đặt ở cấp org.
 
-1. *Settings → Environments* → tạo `kaggle`. Nên giới hạn *Deployment branches* là `main`.
-2. Trong environment đó, thêm secret `KAGGLE_API_TOKEN` (token dạng `KGAT_...`, tạo ở trang Settings của Kaggle).
+1. Sửa `PLAN` và `sessions` trong [`kaggle-run.yml`](../kaggle-run.yml): mỗi mục `cấu hình:seed` là một session. Commit và push.
+2. Xem bot sẽ chọn tài khoản nào, chưa chạy gì:
+   ```bash
+   gh workflow run kaggle-run.yml -f dry_run=true
+   ```
+3. Chạy thật, một trong hai cách:
+   ```bash
+   gh release create q1-r1 --title "Q1 r1: ..." --notes "..."              # bot chọn trong mọi tài khoản
+   gh workflow run kaggle-run.yml -f dry_run=false -f accounts=KIRZEA      # chỉ dùng tài khoản được nêu
+   ```
+4. Bot báo xong thì tải zip bằng `fetch-results.mjs` (note `kaggle-tai-ket-qua`) vào `runs_inbox/`, rồi:
+   ```bash
+   cd experiments
+   python3 -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt   # lần đầu, Python 3.12
+   python src/ci.py ingest ../runs_inbox/<...>.zip                       # tạo runs/<mã lần chạy>/
+   python analysis/report.py runs/<mã> --out runs/<mã>/report.md --check
+   ```
 
-**Mỗi lần chạy:** *Actions → P006 - tái lập trên Kaggle → Run workflow* → chọn cấu hình và seed.
+Bot nhận diện một round bằng commit: **muốn chạy lại thì phải có commit mới**. Mỗi session tự chạy thử 2 prompt trước, lỗi thì dừng sớm, và đóng gói lại zip sau mỗi cấu hình. Lần chạy lỗi vẫn ghi vào nhật ký.
 
-```text
-kiểm tra mã → gửi kernel lên Kaggle → chờ, tải kết quả → so với bài gốc → bảng trong Summary + artifact
-```
-
-- Job đỏ ở bước *So với bài gốc* nghĩa là chạy xong nhưng số không tái lập được; đỏ ở bước khác là lỗi kỹ thuật.
-- Job `collect` hết giờ khi Kaggle vẫn chạy: bấm **Re-run failed jobs**, kernel không bị gửi lại.
-- Artifact được giữ 90 ngày. Muốn giữ lâu dài thì tải về, bỏ thư mục `raw/`, đưa phần còn lại vào `runs/<mã lần chạy>/` rồi commit.
-
-## Chạy từ máy cá nhân
-
-```bash
-cd experiments
-python3 -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt   # Python 3.12
-export KAGGLE_API_TOKEN=...          # hoặc để sẵn trong ~/.kaggle/kaggle.json
-
-pytest -q tests
-python src/kaggle_ctl.py submit p006-dryrun            # in ra run_id và kernel
-python src/kaggle_ctl.py collect <run_id> <kernel>     # chờ và tải về runs/<run_id>/
-python analysis/report.py runs/<run_id> --out runs/<run_id>/report.md --check
-```
-
-Thực nghiệm chính thức bị từ chối nếu `configs/`, `prompts/` hoặc `src/` còn thay đổi chưa commit.
+`pytest -q tests` chạy tự động trên GitHub mỗi khi mã thay đổi.
 
 ## Tiêu chí "tái lập được"
 

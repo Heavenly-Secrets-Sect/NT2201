@@ -1,4 +1,3 @@
-import base64
 import csv
 import hashlib
 import io
@@ -9,13 +8,14 @@ import re
 import shutil
 import subprocess
 import sys
-import tarfile
+import zipfile
 
 import pytest
+import yaml
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "analysis")]
-import kaggle_ctl  # noqa: E402
+import ci  # noqa: E402
 import report  # noqa: E402
 import score  # noqa: E402
 
@@ -27,7 +27,7 @@ RULE = "-" * 50
 
 @pytest.fixture(scope="session")
 def upstream(tmp_path_factory):
-    up = kaggle_ctl.load_config("p006-smoke", 42)["upstream"]
+    up = ci.load_config("p006-smoke", 42)["upstream"]
     repo = tmp_path_factory.mktemp("up") / "repo"
     subprocess.run(["git", "clone", "-q", os.environ.get("P006_UPSTREAM", up["repo"]), str(repo)], check=True)
     subprocess.run(["git", "checkout", "-q", up["commit"]], cwd=repo, check=True)
@@ -38,7 +38,7 @@ def test_patch_applies_and_datasets_match(upstream, tmp_path):
     repo = shutil.copytree(upstream, tmp_path / "r")
     subprocess.run(["git", "apply", str(ROOT / "src/disco-lpo.patch")], cwd=repo, check=True)
     compile((repo / "inference.py").read_text(), "inference.py", "exec")
-    for d in kaggle_ctl.load_config("p006-smoke", 42)["datasets"].values():
+    for d in ci.load_config("p006-smoke", 42)["datasets"].values():
         raw = (repo / d["file"]).read_bytes()
         assert hashlib.sha256(raw).hexdigest() == d["sha256"]
         assert len(list(csv.DictReader(io.StringIO(raw.decode())))) == d["prompts"]
@@ -76,32 +76,53 @@ def test_score_rejects_a_broken_scan(upstream, tmp_path):
 
 
 @pytest.mark.parametrize("name", CONFIGS)
-def test_package(name, tmp_path):
-    cfg = kaggle_ctl.load_config(name, 7)
-    folder = kaggle_ctl.build(cfg, tmp_path, allow_dirty=True)
-    compile((folder / "run.py").read_text(), "run.py", "exec")
-    assert kaggle_ctl.config_from_kernel(folder) == cfg
-    meta = json.loads((folder / "kernel-metadata.json").read_text())
-    assert meta["is_private"] and meta["enable_gpu"] != bool(cfg.get("dry_run"))
-    data = re.search(r'b64decode\("""(.+?)"""', (folder / "run.py").read_text(), re.S).group(1)
-    with tarfile.open(fileobj=io.BytesIO(base64.b64decode(data))) as t:
-        assert {"src/kaggle_run.py", "src/score.py", "prompts/no_thought_v1.txt", "run.json"} <= set(t.getnames())
+def test_config_loads(name):
+    cfg = ci.load_config(name, 7)
+    assert cfg["seed"] == 7 and cfg["runs"]
 
 
-def test_official_run_needs_a_clean_tree(monkeypatch, tmp_path):
-    monkeypatch.setattr(kaggle_ctl, "git", lambda *a: " M src/score.py" if a[0] == "status" else "0" * 40)
-    with pytest.raises(SystemExit, match="commit"):
-        kaggle_ctl.build(kaggle_ctl.load_config("p006-seceval", 42), tmp_path, allow_dirty=False)
-    cfg = kaggle_ctl.load_config("p006-seceval", 42)
-    kaggle_ctl.build(cfg, tmp_path, allow_dirty=True)
+def test_official_only_from_committed_code(monkeypatch):
+    monkeypatch.setattr(ci, "git", lambda *a: "" if a[0] == "status" else "0" * 40)
+    assert ci.stamp(ci.load_config("p006-seceval", 42))["official"] is True
+    monkeypatch.setattr(ci, "git", lambda *a: " M src/score.py" if a[0] == "status" else "0" * 40)
+    cfg = ci.stamp(ci.load_config("p006-seceval", 42))
     assert cfg["official"] is False and cfg["commit"].endswith("-dirty")
 
 
-def test_refused_push_is_an_error(monkeypatch, tmp_path):
-    cfg = kaggle_ctl.load_config("p006-smoke", 42)
-    monkeypatch.setattr(kaggle_ctl, "kaggle", lambda *a: (0, "Kernel push error: quota exceeded"))
-    with pytest.raises(SystemExit):
-        kaggle_ctl.submit(cfg, tmp_path, 0)
+def test_manifest_matches_its_plan(tmp_path):
+    """One session per PLAN entry, every entry valid, and run_kaggle.sh picks the right one."""
+    m = yaml.safe_load((ROOT.parent / "kaggle-run.yml").read_text())
+    plan = re.search(r"PLAN='([^']+)'", m["run"]).group(1).split()
+    sessions = m["sessions"] if isinstance(m["sessions"], list) else list(range(1, m["sessions"] + 1))
+    assert sessions == list(range(1, len(plan) + 1))
+    (tmp_path / "python3").write_text('#!/bin/bash\n[ "$1" = -c ] || echo "${@:2}"\n')
+    (tmp_path / "python3").chmod(0o755)
+    env = dict(os.environ, PATH=f"{tmp_path}:{os.environ['PATH']}")
+    for n, job in zip(sessions, plan):
+        config, seed = job.split(":")
+        assert config in CONFIGS
+        out = subprocess.run(["bash", "-c", m["run"].replace("{session}", str(n))], cwd=ROOT.parent, env=env,
+                             capture_output=True, text=True, check=True).stdout.split()
+        assert out == ["session", config, "--seed", seed]
+    bad = subprocess.run(["bash", "-c", m["run"].replace("{session}", str(len(plan) + 1))], cwd=ROOT.parent, env=env)
+    assert bad.returncode == 2
+
+
+def test_ingest(monkeypatch, tmp_path):
+    def pack(run_id):
+        path = tmp_path / "r.zip"
+        with zipfile.ZipFile(path, "w") as z:
+            for f in ci.KEEP:
+                text = (V6 / f).read_text()
+                z.writestr(f, text.replace(V6.name, run_id) if f == "result.json" else text)
+        return path
+    monkeypatch.setattr(ci, "ROOT", tmp_path)
+    with pytest.raises(SystemExit, match="run_id"):
+        ci.ingest(pack("other"))
+    run = ci.ingest(pack(V6.name))
+    assert (run / "samples.csv").read_text() == (V6 / "samples.csv").read_text()
+    with pytest.raises(FileExistsError):
+        ci.ingest(pack(V6.name))
 
 
 @pytest.mark.parametrize("run", RUNS, ids=lambda p: p.name)

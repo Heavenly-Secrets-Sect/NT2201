@@ -2,9 +2,9 @@ name: P006 - kiểm tra mã
 
 on:
   push:
-    paths: ["experiments/**", ".github/workflows/p006-*.yml"]
+    paths: ["experiments/**", "kaggle-run.yml", ".github/workflows/**"]
   pull_request:
-    paths: ["experiments/**", ".github/workflows/p006-*.yml"]
+    paths: ["experiments/**", "kaggle-run.yml", ".github/workflows/**"]
 
 permissions:
   contents: read

@@ -5,7 +5,6 @@ model: tiny
 official: false
 dry_run: true
 limit_prompts: 3
-kaggle_timeout_s: 5400
 generation: {samples_per_prompt: 3, temperature: 0.4, max_new_tokens: 16, batch_size: 4, dtype: float16}
 runs:
   seceval: [lpo, sft, base, lpo_no_thought]

@@ -2,5 +2,4 @@
 experiment: p006-llmseceval
 model: sc2
 official: true
-kaggle_timeout_s: 14400
 runs: {llmseceval: [lpo, sft, base]}

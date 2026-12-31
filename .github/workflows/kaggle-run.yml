@@ -1,0 +1,45 @@
+# Gửi round thực nghiệm trong kaggle-run.yml cho bot message-talisman; bot chọn tài khoản và đẩy lên Kaggle.
+# Theo mẫu docs/kaggle-ci/workflow.example.yml của message-talisman, thêm ô `accounts`.
+# Dùng secret CI_RUN_SECRET và variable KAGGLE_BOT_URL của org. Pre-release chỉ chạy dry_run.
+name: kaggle-run
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      dry_run: { description: "Chỉ xem kế hoạch chọn tài khoản, không chạy", type: boolean, default: true }
+      accounts: { description: "Chỉ dùng các tài khoản này, cách nhau bằng dấu phẩy (trống = để bot chọn)", type: string, default: "" }
+permissions:
+  contents: read
+jobs:
+  launch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Gọi bot chạy thực nghiệm trên Kaggle
+        env:
+          CI_RUN_SECRET: ${{ secrets.CI_RUN_SECRET }}
+          BOT_URL: ${{ vars.KAGGLE_BOT_URL }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          IS_PRERELEASE: ${{ github.event.release.prerelease }}
+          IN_DRY: ${{ inputs.dry_run }}
+          IN_ACCOUNTS: ${{ inputs.accounts }}
+        run: |
+          set -euo pipefail
+          : "${CI_RUN_SECRET:?chưa có secret CI_RUN_SECRET}"
+          : "${BOT_URL:?chưa có variable KAGGLE_BOT_URL}"
+          dry=false
+          if [ "${IN_DRY:-false}" = "true" ] || [ "${IS_PRERELEASE:-false}" = "true" ]; then dry=true; fi
+          tag=${RELEASE_TAG:-$(git rev-parse --short HEAD)}
+          body=$(yq -o=json kaggle-run.yml | jq -c --arg repo "$GITHUB_REPOSITORY" --arg sha "$GITHUB_SHA" --arg tag "$tag" \
+            --argjson dry "$dry" --arg accounts "${IN_ACCOUNTS:-}" \
+            '{repo:$repo, sha:$sha, tag:$tag, manifest:., dry_run:$dry}
+             + ($accounts | split(",") | map(gsub("^\\s+|\\s+$"; "")) | map(select(. != "")) | if length > 0 then {accounts: .} else {} end)')
+          ts=$(date +%s)000
+          sig=$(printf '%s.%s' "$ts" "$body" | openssl dgst -sha256 -hmac "$CI_RUN_SECRET" -hex | sed 's/^.* //')
+          curl -sS --fail-with-body -X POST "$BOT_URL/ci/kaggle-run" -H "content-type: application/json" \
+            -H "x-ci-timestamp: $ts" -H "x-ci-signature: sha256=$sig" --data-binary "$body" | tee response.json | jq .
+          jq -e '.ok == true' response.json > /dev/null
