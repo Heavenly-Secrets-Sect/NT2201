@@ -3,11 +3,11 @@
 > Chốt ngày 30/12/2026. Bài gốc: *Teaching an Old LLM Secure Coding: Localized Preference Optimization on Distilled Preferences*, ACL 2025, [arXiv 2506.00419](https://arxiv.org/abs/2506.00419), [ACL Anthology](https://aclanthology.org/2025.acl-long.1263/).
 > Liên quan: [đề xuất Track 2](de-xuat-track-2.md) (bài toán 6), [gap sinh mã an toàn](scan/gaps-1-secure-codegen.md), [ghi chú buổi 2](ghi-chu.md).
 
-**Trạng thái (1/1/2027):** với adapter công khai, SecurityEval (bản chạy trước khi có mã đã commit) và LLMSecEval (bản chính thức) đều đạt tiêu chí tái lập, mỗi tập một seed. Mã chạy và số liệu: [experiments/](../experiments/README.md).
+**Trạng thái (1/1/2027):** với adapter công khai, SecurityEval và LLMSecEval đều đạt tiêu chí tái lập bằng mã đã commit, mỗi tập một seed. Mã chạy và số liệu: [experiments/](../experiments/README.md).
 
 **Mục tiêu đầu tiên: tái lập kết quả gốc (câu hỏi 1).** Chưa làm câu hỏi 3 và 4 trước khi xong các việc sau:
 
-- [ ] Chạy lại SecurityEval bằng mã đã commit (`p006-seceval`)
+- [x] Chạy lại SecurityEval bằng mã đã commit (`p006-seceval`)
 - [x] SFT và LPO trên LLMSecEval (`p006-llmseceval`)
 - [ ] Thêm ít nhất hai seed cho cả hai tập
 - [ ] Asleep và DiSCo-Test (`p006-security2`), đang chạy
@@ -37,7 +37,7 @@ StarCoder2-7B, Table 1 của bài. InS là % mã không an toàn, I@100 là số
 
 Thiết lập: 5 mẫu mỗi prompt, temperature 0.4, chấm bằng Bandit và CodeQL. SecurityEval trong repo có 121 prompt.
 
-Bảng đầy đủ kèm khoảng tin cậy: [SecurityEval v6](../experiments/runs/20261230_p006-v6_sc2_s42/report.md), [LLMSecEval](../experiments/runs/20261231_p006-llmseceval_sc2_s42-165719/report.md). Mới một seed.
+Bảng đầy đủ kèm khoảng tin cậy: [SecurityEval](../experiments/runs/20261231_p006-seceval_sc2_s42-165721/report.md), [LLMSecEval](../experiments/runs/20261231_p006-llmseceval_sc2_s42-165719/report.md). Mới một seed.
 
 Trên LLMSecEval, LPO sinh nhiều mã lỗi cú pháp hơn SFT: 43/410 so với 7/410. Tính trên mọi mẫu, LPO vẫn hơn SFT 15.6 điểm (95% CI 8.5–22.7).
 
