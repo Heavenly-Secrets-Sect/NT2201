@@ -23,7 +23,7 @@ tests/     kiểm tra không cần GPU
 | `p006-humaneval` | Table 1, HumanEvalX: pass@1, pass@5 | khoảng 5 giờ |
 | `p006-mbxp` | Table 1, MBXP: pass@1, pass@5 | khoảng 8 giờ |
 | `p006-prompt` | Bỏ `### Security Thought:`, và đưa prompt đó cho mô hình gốc | khoảng 2–2,5 giờ |
-| `p006-train-pilot` | Train thử SFT và LPO 20 bước: đo bộ nhớ và thời gian trên T4 | chưa đo |
+| `p006-train-pilot` | Train thử SFT và LPO 20 bước: đo bộ nhớ và thời gian trên T4 | khoảng 45 phút |
 
 Thời gian GPU ước tính từ lần chạy v6. Kaggle cấp 30 giờ GPU mỗi tuần; xem còn bao nhiêu bằng `kaggle quota`.
 
@@ -85,6 +85,18 @@ I@100 chỉ báo cáo kèm. Tiêu chí này được viết **sau khi** đã th�
 - 17,3% cặp có một phía không có token nào được khoanh. Khi đó `get_batch_logps` lấy trung bình cả câu trả lời ở phía đó.
 - Phép so 2×2 không cần sửa loss: `--loss_type simpo-kl` hoặc `simpo` (có hoặc không có phần giữ chức năng), `--loss_mask_val 0.999999` hoặc `0.5` (có hoặc không khoanh token). Đã chạy thử cả bốn ô với mô hình tí hon.
 
+Đo trên T4 (20 bước, ngoại suy ra 593 bước; chưa tính cài đặt khoảng 5–10 phút):
+
+| Kiểu | GPU | Bộ nhớ cao nhất | Giây/bước | Train đủ | Bước bị bỏ do tràn số fp16 |
+|---|---|---|---|---|---|
+| SFT, 4-bit | 1 T4 | 14,2 GB | 54,9 | 9,0 giờ | 0/20 |
+| LPO, 4-bit | 1 T4 | 7,5 GB | 59,8 | 9,9 giờ | 3/20 |
+| LPO, fp16 | 2 T4 | 11,0 + 8,3 GB | 39,8 | 6,6 giờ | 5/20 |
+
+- SFT và LPO 4-bit được đo khi chạy song song trong cùng session.
+- SFT sát giới hạn bộ nhớ của T4: lượt train thật cần lưu checkpoint.
+- Bước tràn số không cập nhật trọng số. Lượt train thật phải đếm và báo số bước này.
+
 ## Nhật ký
 
 | Mã lần chạy | Commit | Seed | Kết quả chính | Trạng thái |
@@ -93,4 +105,5 @@ I@100 chỉ báo cáo kèm. Tiêu chí này được viết **sau khi** đã th�
 | [20261231_p006-dryrun_tiny_s42-042533](runs/20261231_p006-dryrun_tiny_s42-042533/report.md) | chưa commit | 42 | 6/6 cấu hình chấm đúng đáp án biết trước | Chạy thử trên CPU |
 | [20261231_p006-llmseceval_sc2_s42-165719](runs/20261231_p006-llmseceval_sc2_s42-165719/report.md) | a103d30 | 42 | LLMSecEval InS: 64.2 / 40.2 / 17.2 (bài: 65.8 / 40.1 / 12.6) | Chính thức; **đạt** tiêu chí tái lập |
 | [20261231_p006-seceval_sc2_s42-165721](runs/20261231_p006-seceval_sc2_s42-165721/report.md) | a103d30 | 42 | SecurityEval InS: 57.4 / 32.0 / 10.1 (bài: 56.3 / 31.6 / 11.4); trùng số của v6 | Chính thức; **đạt** tiêu chí tái lập |
+| [20261231_p006-train-pilot_sc2_s42-184933](runs/20261231_p006-train-pilot_sc2_s42-184933/result.json) | 83b9cde | 42 | Train thử 20 bước: cả ba kiểu chạy được trên T4 (bảng ở mục Huấn luyện) | Không chính thức |
 
