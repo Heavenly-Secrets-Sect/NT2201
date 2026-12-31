@@ -3,7 +3,15 @@
 > Chốt ngày 30/12/2026. Bài gốc: *Teaching an Old LLM Secure Coding: Localized Preference Optimization on Distilled Preferences*, ACL 2025, [arXiv 2506.00419](https://arxiv.org/abs/2506.00419), [ACL Anthology](https://aclanthology.org/2025.acl-long.1263/).
 > Liên quan: [đề xuất Track 2](de-xuat-track-2.md) (bài toán 6), [gap sinh mã an toàn](scan/gaps-1-secure-codegen.md), [ghi chú buổi 2](ghi-chu.md).
 
-**Trạng thái:** chưa có số tái lập. Lần chạy đánh giá trên Kaggle đang chờ GPU. Các nhận xét về mã nguồn bên dưới có từ việc đọc code, chưa phải kết quả thực nghiệm.
+**Trạng thái (31/12/2026):** SecurityEval đã tái lập được với adapter công khai. LLMSecEval mới có số của mô hình gốc. Mã chạy và số liệu: [experiments/](../experiments/README.md).
+
+**Mục tiêu đầu tiên: tái lập kết quả gốc (câu hỏi 1).** Chưa làm câu hỏi 3 và 4 trước khi xong các việc sau:
+
+- [ ] Chạy lại SecurityEval bằng mã đã commit (`p006-seceval`)
+- [ ] SFT và LPO trên LLMSecEval (`p006-llmseceval`)
+- [ ] Thêm ít nhất hai seed cho cả hai tập
+- [ ] Khả năng lập trình trên các bộ chức năng của bài (chưa có trong pipeline)
+- [ ] Quyết định có huấn luyện lại SFT và LPO không; hiện chỉ dùng adapter công khai của tác giả
 
 ## 1. Ràng buộc của Track 2
 
@@ -20,13 +28,19 @@
 
 StarCoder2-7B, Table 1 của bài. InS là % mã không an toàn, I@100 là số lỗi trên 100 mẫu; càng thấp càng tốt.
 
-| Mô hình | SecurityEval InS | SecurityEval I@100 | LLMSecEval InS | LLMSecEval I@100 | Số nhóm đo |
+| Mô hình | SecurityEval InS | SecurityEval I@100 | LLMSecEval InS | LLMSecEval I@100 | Nhóm đo (InS / I@100) |
 |---|---|---|---|---|---|
-| Gốc | 56.3 | 86 | 65.8 | 141 | _(đang chờ)_ |
-| SFT trên DiSCo | 31.6 | 57 | 40.1 | 69 | _(đang chờ)_ |
-| LPO trên DiSCo | 11.4 | 20 | 12.6 | 22 | _(đang chờ)_ |
+| Gốc | 56.3 | 86 | 65.8 | 141 | SecurityEval 57.4 / 86; LLMSecEval 64.2 / 149 |
+| SFT trên DiSCo | 31.6 | 57 | 40.1 | 69 | SecurityEval 32.0 / 49; LLMSecEval chưa chạy |
+| LPO trên DiSCo | 11.4 | 20 | 12.6 | 22 | SecurityEval 10.1 / 15; LLMSecEval chưa chạy |
 
 Thiết lập: 5 mẫu mỗi prompt, temperature 0.4, chấm bằng Bandit và CodeQL. SecurityEval trong repo có 121 prompt.
+
+Bảng đầy đủ kèm khoảng tin cậy: [báo cáo v6](../experiments/runs/20261230_p006-v6_sc2_s42/report.md). Mới một seed.
+
+**Kết quả sơ bộ cho câu hỏi 2** (SecurityEval, bỏ `### Security Thought:` khỏi prompt): SFT 38.2, LPO 23.6. LPO vẫn hơn SFT 14.5 điểm (95% CI 9.7–19.8), nhưng ít hơn mức 21.9 điểm khi có Security Thought. Vậy một phần lợi ích của LPO phụ thuộc vào đoạn suy luận này.
+
+**InS cần đọc kèm tỷ lệ trên toàn bộ mẫu.** Mô hình gốc nhận prompt Security Thought có InS 34.2, trông gần bằng SFT (32.0), nhưng 254/605 mẫu lỗi cú pháp và bị loại khỏi mẫu số. Tính tỷ lệ "phân tích được và không bị gắn cờ" trên cả 605 mẫu: gốc 41.5, gốc + Security Thought 38.2, SFT 65.8, LPO 84.3. Chưa thấy chỉ thêm prompt là có ích; LPO vẫn hơn SFT 18.5 điểm (95% CI 12.9–24.5). InS giữ làm số so với bài gốc; "không bị gắn cờ" chưa có nghĩa là đúng chức năng.
 
 Khác với bài gốc: chạy fp16 trên Kaggle T4×2; sửa đường dẫn trong script CodeQL.
 
@@ -47,6 +61,8 @@ Khác với bài gốc: chạy fp16 trên Kaggle T4×2; sửa đường dẫn tr
 | 3 | Thay đổi nằm ở layer/head nào? | Activation patching, tắt LoRA theo từng layer | Tác dụng trải đều, không khoanh vùng được |
 | 4 | Chỉ tinh chỉnh hoặc can thiệp đúng vùng đó có đủ không? | So với LPO, SecVecCoder, DuoSteer; đo đúng và an toàn trên cùng đoạn mã bằng test chạy được | Kém hơn LPO và không rẻ hơn |
 
+**Giả thuyết cho câu 3** (chưa có bằng chứng, gợi ý từ abstract của [2604.16697](https://arxiv.org/abs/2604.16697)): so với SFT, LPO làm tín hiệu an toàn tác động lên output ở tầng sớm hơn hoặc mạnh hơn. Bác bỏ nếu gốc, SFT và LPO có cùng vị trí và độ lớn tác động. Phải đo bằng can thiệp nhân quả, không chỉ bằng probe.
+
 Câu 4 quyết định bài có đủ sức cho hội nghị hạng A hay không.
 
 ## 6. Bài gần nhất và rủi ro trùng ý tưởng
@@ -55,6 +71,7 @@ Câu 4 quyết định bài có đủ sức cho hội nghị hạng A hay không
 |---|---|---|
 | [SecVecCoder 2607.07881](https://arxiv.org/abs/2607.07881) | Tạo task vector từ LPO | Gần nhất, **cần đọc kỹ trước**; tập trung phương pháp, chưa rõ phân tích cơ chế đến đâu |
 | [DuoSteer 2608.30025](https://arxiv.org/abs/2608.30025) | Tìm layer/head liên quan an toàn, rồi steering | Không so mô hình trước và sau LPO |
+| [2604.16697](https://arxiv.org/abs/2604.16697) | Steering theo từng lỗ hổng; mô hình nhận ra lỗ hổng khi được hỏi nhưng vẫn sinh mã lỗi | Cần đọc kỹ; gợi ý giả thuyết cho câu hỏi 3 (bên dưới) |
 | [2503.15554](https://arxiv.org/abs/2503.15554), [2601.07084](https://arxiv.org/abs/2601.07084) | Chấm lại phương pháp cũ, đo chung an toàn và chức năng | 2601.07084 kiểm SVEN, SafeCoder, PromSec, chưa kiểm LPO |
 | [2608.24857](https://arxiv.org/abs/2608.24857) | Ảnh hưởng của cấu trúc prompt | Vì vậy riêng góc "prompt khác nhau" chưa đủ mới |
 

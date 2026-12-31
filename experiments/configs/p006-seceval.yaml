@@ -1,0 +1,6 @@
+# Câu hỏi 1: tái lập Table 1 trên SecurityEval.
+experiment: p006-seceval
+model: sc2
+official: true
+kaggle_timeout_s: 14400
+runs: {seceval: [lpo, sft, base]}

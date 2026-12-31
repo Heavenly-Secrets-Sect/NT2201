@@ -1,0 +1,12 @@
+# Chạy khô trên CPU, không tốn quota GPU: mô hình ngẫu nhiên tí hon, code mẫu có đáp án biết trước.
+# Kiểm tra cài đặt, bản vá, CodeQL, Bandit, cách chấm. Số đo không có ý nghĩa khoa học.
+experiment: p006-dryrun
+model: tiny
+official: false
+dry_run: true
+limit_prompts: 3
+kaggle_timeout_s: 5400
+generation: {samples_per_prompt: 3, temperature: 0.4, max_new_tokens: 16, batch_size: 4, dtype: float16}
+runs:
+  seceval: [lpo, sft, base, lpo_no_thought]
+  llmseceval: [lpo, base]

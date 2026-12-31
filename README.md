@@ -14,6 +14,7 @@ An toàn ứng dụng và hệ thống - NT2201.26.2.CH.01
 - [Gợi ý chọn đề tài: khả năng tái lập và resource](buoi-2/goi-y-de-tai.md) (kèm [kết quả quét từng bài](buoi-2/scan/))
 - [Đề xuất bài toán Track 2 (hội nghị hạng A): gap, link, hạn nộp](buoi-2/de-xuat-track-2.md)
 - [**Đề tài chốt: P006 – LPO** (giả thuyết, kế hoạch, nơi nộp)](buoi-2/de-tai-P006.md)
+- [**Mã thực nghiệm P006**](experiments/README.md): chạy trên Kaggle qua GitHub Actions, kết quả và nhật ký
 - [CSV gốc của giảng viên (v2.7)](buoi-2/official-NT2201_DanhMuc_DoAn_HK2_2026-2027_v2.csv)
 
 ### Bài báo nghiên cứu 2022 – 2026 theo hướng

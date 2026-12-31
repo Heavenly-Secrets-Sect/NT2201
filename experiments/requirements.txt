@@ -1,0 +1,5 @@
+# Máy chạy submit/collect/report và CI. Môi trường trên Kaggle: src/requirements-kaggle.txt
+kaggle==2.2.6
+numpy==2.3.5
+PyYAML==6.0.3
+pytest==9.0.2

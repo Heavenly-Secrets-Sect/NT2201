@@ -1,0 +1,7 @@
+# Chạy thử: 4 prompt, kiểm tra toàn bộ quy trình. Không dùng để kết luận.
+experiment: p006-smoke
+model: sc2
+official: false
+limit_prompts: 4
+kaggle_timeout_s: 5400
+runs: {seceval: [lpo, sft, base]}

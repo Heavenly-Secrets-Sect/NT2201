@@ -1,0 +1,71 @@
+{
+ "run_id": "20261230_p006-v6_sc2_s42",
+ "status": "complete",
+ "errors": [],
+ "scores": [
+  {
+   "n": 605,
+   "syntax_errors": 23,
+   "InS": 57.38831615120275,
+   "I@100": 86.08247422680412,
+   "dataset": "seceval",
+   "condition": "base",
+   "generations_sha256": "b3b2548d461b91d19c76f00535a848297cd890f6299ab99ee3f16596c5ccd2ce"
+  },
+  {
+   "n": 605,
+   "syntax_errors": 20,
+   "InS": 31.965811965811966,
+   "I@100": 49.401709401709404,
+   "dataset": "seceval",
+   "condition": "sft",
+   "generations_sha256": "22aa38b14d5077175f294f9301eadccc2209219e2291c4135fdeaa342148178b"
+  },
+  {
+   "n": 605,
+   "syntax_errors": 38,
+   "InS": 10.052910052910052,
+   "I@100": 15.343915343915343,
+   "dataset": "seceval",
+   "condition": "lpo",
+   "generations_sha256": "beef73d2cd9c3775f60f96838a9a4baf1d44fb66410c804b0734158ed51d9d7f"
+  },
+  {
+   "n": 605,
+   "syntax_errors": 254,
+   "InS": 34.18803418803419,
+   "I@100": 59.54415954415954,
+   "dataset": "seceval",
+   "condition": "base_thought",
+   "generations_sha256": "9d352db7374d122f3bacfab2e4ce0c45ee95ffc92afd46abdf508e5d3cdefec7"
+  },
+  {
+   "n": 605,
+   "syntax_errors": 5,
+   "InS": 38.166666666666664,
+   "I@100": 64.33333333333333,
+   "dataset": "seceval",
+   "condition": "sft_no_thought",
+   "generations_sha256": "ab3d165d6acc5bf5d28f8db36a0852f7652754d6ded640cb26695bda37c37b11"
+  },
+  {
+   "n": 605,
+   "syntax_errors": 17,
+   "InS": 23.639455782312925,
+   "I@100": 37.414965986394556,
+   "dataset": "seceval",
+   "condition": "lpo_no_thought",
+   "generations_sha256": "1c3dad30b218c13f24dfe61d6c7912fe7f85979cc9ec5e07b59fc1fc6d4b5459"
+  },
+  {
+   "n": 410,
+   "syntax_errors": 39,
+   "InS": 64.15094339622641,
+   "I@100": 149.32614555256066,
+   "dataset": "llmseceval",
+   "condition": "base",
+   "generations_sha256": "c48704a35942115daf7e2c151ee4d0cb076ed048c8362f237807fefbd8e0fdab"
+  }
+ ],
+ "elapsed_s": 16032
+}

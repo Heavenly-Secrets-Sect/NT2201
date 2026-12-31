@@ -1,0 +1,81 @@
+name: P006 - tái lập trên Kaggle
+run-name: "${{ inputs.config }} seed ${{ inputs.seed }}"
+
+# Chỉ chạy bằng tay vì mỗi lần chạy thật tốn quota GPU của Kaggle (30 giờ/tuần).
+on:
+  workflow_dispatch:
+    inputs:
+      config:
+        description: "Thực nghiệm (dryrun không tốn GPU)"
+        type: choice
+        default: p006-dryrun
+        options: [p006-dryrun, p006-smoke, p006-seceval, p006-llmseceval, p006-prompt]
+      seed:
+        description: "Seed"
+        type: string
+        default: "42"
+
+permissions:
+  contents: read
+
+jobs:
+  submit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    environment: kaggle
+    outputs:
+      kernel: ${{ steps.push.outputs.kernel }}
+      run_id: ${{ steps.push.outputs.run_id }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r experiments/requirements.txt
+      - run: python -m pytest -q -p no:cacheprovider experiments/tests
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+      - id: push
+        run: python experiments/src/kaggle_ctl.py submit "$CONFIG" --seed "$SEED"
+        env:
+          CONFIG: ${{ inputs.config }}
+          SEED: ${{ inputs.seed }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+
+  # Nếu job này hết giờ trong khi Kaggle vẫn chạy: bấm "Re-run failed jobs", kernel không bị gửi lại.
+  collect:
+    needs: submit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    environment: kaggle
+    env:
+      RUN_ID: ${{ needs.submit.outputs.run_id }}
+      KERNEL: ${{ needs.submit.outputs.kernel }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r experiments/requirements.txt
+      - name: Chờ Kaggle và tải kết quả
+        run: python experiments/src/kaggle_ctl.py collect "$RUN_ID" "$KERNEL" --max-wait 20400
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      - name: So với bài gốc
+        working-directory: experiments
+        run: |
+          rc=0
+          python analysis/report.py "runs/$RUN_ID" --out "runs/$RUN_ID/report.md" --check || rc=$?
+          cat "runs/$RUN_ID/report.md" >> "$GITHUB_STEP_SUMMARY"
+          exit "$rc"
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ needs.submit.outputs.run_id }}-${{ github.run_attempt }}
+          path: experiments/runs/${{ needs.submit.outputs.run_id }}/
+          if-no-files-found: warn
+          retention-days: 90
