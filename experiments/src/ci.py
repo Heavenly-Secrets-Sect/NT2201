@@ -16,7 +16,7 @@ import zipfile
 import yaml
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-KEEP = ["config.json", "result.json", "samples.csv"]  # small enough for Git; logs and generations stay in the zip
+KEEP = ["config.json", "result.json", "samples.csv", "utility.csv"]  # small enough for Git; logs and generations stay in the zip
 
 
 def git(*args):
@@ -58,10 +58,10 @@ def session(name, seed):
 def ingest(path):
     with zipfile.ZipFile(path) as z:
         names = set(z.namelist())
-        missing = [f for f in KEEP if f not in names]
+        missing = [f for f in KEEP[:3] if f not in names]  # runs before 2027-01-01 have no utility.csv
         if missing:
             raise SystemExit(f"{path}: thiếu {missing}; xem logs/ trong zip")
-        files = {f: z.read(f).decode() for f in KEEP}
+        files = {f: z.read(f).decode() for f in KEEP if f in names}
     cfg, result = json.loads(files["config.json"]), json.loads(files["result.json"])
     if cfg["run_id"] != result["run_id"] or not re.fullmatch(r"[\w-]+", cfg["run_id"]):
         raise SystemExit(f"{path}: run_id không hợp lệ hoặc không khớp")

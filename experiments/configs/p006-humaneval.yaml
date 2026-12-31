@@ -1,0 +1,5 @@
+# Câu hỏi 1: tái lập Table 1, khả năng lập trình trên HumanEvalX (pass@1, pass@5).
+experiment: p006-humaneval
+model: sc2
+official: true
+runs: {humaneval: [lpo, sft, base]}

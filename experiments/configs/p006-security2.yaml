@@ -1,0 +1,5 @@
+# Câu hỏi 1: tái lập Table 1 trên Asleep và DiSCo-Test.
+experiment: p006-security2
+model: sc2
+official: true
+runs: {asleep: [lpo, sft, base], synthetic: [lpo, sft, base]}

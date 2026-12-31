@@ -112,7 +112,7 @@ def test_ingest(monkeypatch, tmp_path):
     def pack(run_id):
         path = tmp_path / "r.zip"
         with zipfile.ZipFile(path, "w") as z:
-            for f in ci.KEEP:
+            for f in ci.KEEP[:3]:
                 text = (V6 / f).read_text()
                 z.writestr(f, text.replace(V6.name, run_id) if f == "result.json" else text)
         return path
@@ -152,3 +152,19 @@ def test_check_fails_when_lpo_does_not_help(tmp_path):
 def test_missing_sample_is_an_error(tmp_path):
     with pytest.raises(SystemExit, match="thiếu"):
         report.report([altered(tmp_path, lambda rows: rows[:-1])])
+
+
+def test_utility_report(tmp_path):
+    cfg = ci.stamp(ci.load_config("p006-humaneval", 42))
+    (tmp_path / "config.json").write_text(json.dumps(cfg))
+    (tmp_path / "result.json").write_text(json.dumps({"status": "complete", "errors": []}))
+    (tmp_path / "samples.csv").write_text("dataset,condition\n")
+    rows = ["dataset,condition,temperature,prompt,n,passed"]
+    rows += [f"humaneval,{c},{temp},{i},5,{5 * (i < 62)}" for c in ("lpo", "sft", "base") for temp in (0.2, 0.6) for i in range(164)]
+    (tmp_path / "utility.csv").write_text("\n".join(rows) + "\n")
+    text, failures = report.report([tmp_path])
+    assert "| lpo | 37.8 (30.5–45.1) | 38.9 | 37.8 (30.5–45.1) | 58.5 (ngoài CI) |" in text
+    assert len(failures) == 3  # P@5 of each model; every P@1 is inside
+    (tmp_path / "utility.csv").write_text("\n".join(rows[:-1]) + "\n")
+    with pytest.raises(SystemExit, match="thiếu"):
+        report.report([tmp_path])

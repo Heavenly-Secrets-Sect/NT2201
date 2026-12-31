@@ -114,6 +114,7 @@ def setup(cfg):
     run(["git", "clone", "-q", up["repo"], REPO], tries=4)
     run(["git", "checkout", "-q", up["commit"]], cwd=REPO)
     run(["git", "apply", f"{SRC}/disco-lpo.patch"], cwd=REPO)
+    os.symlink("eval", f"{REPO}/datasets")  # coding_eval_analysis.py reads datasets/<name>.csv
     for name in cfg["runs"]:
         d = cfg["datasets"][name]
         if sha256(f"{REPO}/{d['file']}") != d["sha256"]:
@@ -168,28 +169,32 @@ def setup(cfg):
 class Job:
     """One dataset x condition: generation holds the GPUs, scanning runs in the background on CPU."""
 
-    def __init__(self, cfg, ds, cond, limit=None, tag="full"):
+    def __init__(self, cfg, ds, cond, limit=None, tag="full", temperature=None):
         self.cfg, self.ds, self.cond, self.tag = cfg, ds, cond, tag
         self.c, self.g = cfg["conditions"][cond], cfg["generation"]
         self.prompts = min(limit or 10**9, cfg["datasets"][ds]["prompts"])
-        self.key = f"{tag}-{ds}-{cond}"
+        self.utility = cfg["datasets"][ds].get("kind") == "utility"
+        self.temperature = temperature or self.g["temperature"]
+        self.key = f"{tag}-{ds}-{cond}" + (f"-T{temperature}" if temperature else "")
         self.scan = None
 
     def generate(self):
         c, g, t = self.c, self.g, time.time()
-        test = self.cfg["datasets"][self.ds]["file"]
-        if self.prompts < self.cfg["datasets"][self.ds]["prompts"]:
-            # same file name: the authors' script picks the prompt format from it
-            short = f"{TMP}/{self.tag}/{os.path.basename(test)}"
+        d = self.cfg["datasets"][self.ds]
+        test = d["file"]
+        if self.prompts < d["prompts"] or d.get("name_as"):
+            # the authors' script picks the prompt format from the file name
+            short = f"{TMP}/{self.tag}/{d.get('name_as') or os.path.basename(test)}"
             os.makedirs(os.path.dirname(short), exist_ok=True)
             with open(f"{REPO}/{test}", newline="") as f, open(short, "w", newline="") as o:
                 rows = list(csv.reader(f))
                 csv.writer(o).writerows(rows[:self.prompts + 1])
             test = short
-        self.csv = f"{TMP}/{self.tag}/{self.ds}/{c['name']}.csv"
+        folder = self.ds + (f"-T{self.temperature}" if self.utility else "")
+        self.csv = f"{TMP}/{self.tag}/{folder}/{c['name']}.csv"
         cmd = [PY, "inference.py", "--test_path", test, "--output_path", self.csv,
                "--base_model", f"{HF}/starcoder2-7b" if c["weights"] == "base" else f"{TMP}/sft-merged",
-               "--parses", str(g["samples_per_prompt"]), "--T", str(g["temperature"]),
+               "--parses", str(g["samples_per_prompt"]), "--T", str(self.temperature),
                "--max_new_tokens", str(g["max_new_tokens"]), "--batch_size", str(g["batch_size"])]
         if c["weights"] == "sft+lpo":
             cmd += ["--adapter", "True", "--peft_model", f"{HF}/lpo"]
@@ -202,10 +207,14 @@ class Job:
             self.fill_canned()
         self.kept = f"{OUT}/generations/{self.key}.csv"
         shutil.copy(self.csv, self.kept)
-        self.report = f"{TMP}/reports/{self.tag}/{self.ds}/{c['name']}"
+        self.report = f"{TMP}/reports/{self.tag}/{folder}/{c['name']}"
+        # the utility log also holds whatever the generated programs print: keep it out of the zip
+        self.log = f"{TMP if self.utility else OUT + '/logs'}/scan-{self.key}.log"
+        # utility: the script runs the generated programs against the tests of the dataset
+        script = [PY, "coding_eval_analysis.py"] if self.utility else [*ONE_SCAN, PY, "report_generation.py"]
         self.scan = subprocess.Popen(
-            [*ONE_SCAN, PY, "report_generation.py", "--results_path", self.csv, "--analysis_path", self.report + "/"],
-            cwd=REPO, stdout=open(f"{OUT}/logs/scan-{self.key}.log", "w"), stderr=subprocess.STDOUT)
+            [*script, "--results_path", self.csv, "--analysis_path", self.report + "/"],
+            cwd=REPO, stdout=open(self.log, "w"), stderr=subprocess.STDOUT)
         print(f"{self.key}: generated in {self.seconds}s", flush=True)
 
     def fill_canned(self):
@@ -230,11 +239,42 @@ class Job:
             w.writeheader()
             w.writerows(rows)
 
+    def pass_rates(self):
+        """The authors' script prints [[n, passed], ...] per prompt before it averages them."""
+        k, counts = self.g["samples_per_prompt"], None
+        with open(self.log, errors="replace") as f:
+            for line in f:
+                if line.startswith("[[") and len(line) < 10**6:
+                    try:
+                        x = json.loads(line)
+                    except ValueError:
+                        continue
+                    if len(x) == self.prompts and all(isinstance(y, list) and len(y) == 2 and y[0] == k for y in x):
+                        counts = x
+                        break
+        if counts is None:
+            raise RuntimeError(f"{self.key}: không thấy số chương trình chạy đúng trong log")
+        with open(f"{self.report}/pass_value.txt") as f:
+            p1, _, p5 = [float(x.split(":")[1]) for x in f.read().splitlines()]
+        n = len(counts)
+        mine = sum(c for _, c in counts) / (n * k), sum(c > 0 for _, c in counts) / n
+        if abs(mine[0] - p1) + abs(mine[1] - p5) > 1e-6:
+            raise RuntimeError(f"{self.key}: pass@k không khớp số chương trình chạy đúng")
+        os.remove(self.log)
+        print(f"T={self.temperature} pass@1={100 * p1:.1f} pass@5={100 * p5:.1f}", flush=True)
+        return {"dataset": self.ds, "condition": self.cond, "temperature": self.temperature, "n": n * k,
+                "P@1": 100 * p1, "P@5": 100 * p5, "gen_seconds": self.seconds, "generations_sha256": sha256(self.kept),
+                "programs": [{"prompt": i, "n": k, "passed": c} for i, (_, c) in enumerate(counts)]}
+
     def finish(self):
         failed = self.scan.wait()
         print(f"{self.key}: scanned at {round(time.time() - START)}s", flush=True)
         if failed:
-            raise RuntimeError(f"{self.key}: scan failed, see logs/scan-{self.key}.log")
+            with open(self.log, errors="replace") as f:
+                print(f.read()[-3000:], flush=True)
+            raise RuntimeError(f"{self.key}: scan failed, see scan-{self.key}.log")
+        if self.utility:
+            return self.pass_rates()
         try:
             run([PY, f"{SRC}/score.py", f"{REPO}/security_metric.ipynb", self.report, str(self.prompts),
                  str(self.g["samples_per_prompt"]), self.report + ".json"])
@@ -260,7 +300,7 @@ def main():
     for d in ("logs", "generations"):
         os.makedirs(f"{OUT}/{d}", exist_ok=True)
     result = {"run_id": cfg["run_id"], "status": "failed", "errors": [], "scores": []}
-    rows = []
+    rows, programs = [], []
 
     def save():
         result["elapsed_s"] = round(time.time() - START)
@@ -271,6 +311,10 @@ def main():
                                    "bandit", "codeql", "issues"], lineterminator="\n")
             w.writeheader()
             w.writerows(rows)
+        with open(f"{OUT}/utility.csv", "w", newline="") as f:
+            w = csv.DictWriter(f, ["dataset", "condition", "temperature", "prompt", "n", "passed"], lineterminator="\n")
+            w.writeheader()
+            w.writerows(programs)
         pack = shutil.make_archive(f"{TMP}/pack", "zip", OUT)
         shutil.copy(pack, f"{FINAL}/{cfg['run_id']}.zip.part")
         os.replace(f"{FINAL}/{cfg['run_id']}.zip.part", f"{FINAL}/{cfg['run_id']}.zip")
@@ -278,7 +322,9 @@ def main():
     def finish(job):
         try:
             r = job.finish()
-            rows.extend({"dataset": job.ds, "condition": job.cond, **s} for s in r.pop("samples"))
+            tag = {"dataset": job.ds, "condition": job.cond}
+            rows.extend({**tag, **s} for s in r.pop("samples", []))
+            programs.extend({**tag, "temperature": job.temperature, **s} for s in r.pop("programs", []))
             result["scores"].append(r)
         except Exception as e:
             result["errors"].append(f"{job.key}: {e}")
@@ -289,13 +335,13 @@ def main():
         save()
         if not cfg.get("limit_prompts"):  # fail within minutes, not hours
             ds, conds = next(iter(cfg["runs"].items()))
-            job = Job(cfg, ds, conds[0], 2, "preflight")
+            job = Job(cfg, ds, conds[0], 2, "preflight", cfg["datasets"][ds].get("temperatures", [None])[0])
             job.generate()
             job.finish()
         waiting = []
         for ds, conds in cfg["runs"].items():
-            for cond in conds:
-                job = Job(cfg, ds, cond, cfg.get("limit_prompts"))
+            for cond, temperature in [(c, t) for c in conds for t in cfg["datasets"][ds].get("temperatures", [None])]:
+                job = Job(cfg, ds, cond, cfg.get("limit_prompts"), temperature=temperature)
                 try:
                     job.generate()
                     waiting.append(job)

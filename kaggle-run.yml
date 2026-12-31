@@ -1,9 +1,9 @@
 # Khai báo chạy trên Kaggle cho bot message-talisman (hướng dẫn: experiments/README.md).
 # Mỗi mục trong PLAN là "cấu hình:seed", ứng với một session. `sessions` phải bằng số mục (có test kiểm tra).
 notebook: nt2201-p006
-sessions: 2
+sessions: 7
 accelerator: gpu
 internet: true
-budget_hours: 4.5
+budget_hours: 11
 setup: ""
-run: "PLAN='p006-llmseceval:42 p006-seceval:42' bash experiments/run_kaggle.sh {session}"
+run: "PLAN='p006-humaneval:42 p006-mbxp:42 p006-security2:42 p006-seceval:43 p006-llmseceval:43 p006-seceval:44 p006-llmseceval:44' bash experiments/run_kaggle.sh {session}"

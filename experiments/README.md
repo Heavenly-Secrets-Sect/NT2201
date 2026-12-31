@@ -19,6 +19,9 @@ tests/     kiểm tra không cần GPU
 | `p006-smoke` | Mô hình thật, 4 prompt | khoảng 20 phút |
 | `p006-seceval` | Table 1, SecurityEval: gốc / SFT / LPO | khoảng 2–2,5 giờ |
 | `p006-llmseceval` | Table 1, LLMSecEval: gốc / SFT / LPO | khoảng 1,5–2 giờ |
+| `p006-security2` | Table 1, Asleep và DiSCo-Test | khoảng 3,5–4 giờ |
+| `p006-humaneval` | Table 1, HumanEvalX: pass@1, pass@5 | khoảng 5 giờ |
+| `p006-mbxp` | Table 1, MBXP: pass@1, pass@5 | khoảng 8 giờ |
 | `p006-prompt` | Bỏ `### Security Thought:`, và đưa prompt đó cho mô hình gốc | khoảng 2–2,5 giờ |
 
 Thời gian GPU ước tính từ lần chạy v6. Kaggle cấp 30 giờ GPU mỗi tuần; xem còn bao nhiêu bằng `kaggle quota`.
@@ -56,7 +59,9 @@ Với mỗi tập dữ liệu, `report.py --check` yêu cầu cả hai:
 1. InS của bài nằm trong khoảng tin cậy 95% của nhóm (bootstrap theo prompt, vì 5 mẫu cùng prompt không độc lập).
 2. Gốc > SFT > LPO, và khoảng tin cậy của hai chênh lệch đều trên 0.
 
-I@100 chỉ báo cáo kèm. Tiêu chí này được viết **sau khi** đã thấy kết quả SecurityEval của v6, **trước khi** có số SFT và LPO trên LLMSecEval.
+Với HumanEvalX và MBXP: P@1 và P@5 của bài nằm trong khoảng tin cậy 95%.
+
+I@100 chỉ báo cáo kèm. Tiêu chí này được viết **sau khi** đã thấy kết quả SecurityEval của v6, **trước khi** có số SFT và LPO trên LLMSecEval và mọi số trên Asleep, DiSCo-Test, HumanEvalX, MBXP. Mã chấm MBXP của tác giả luôn tính 3 bài đầu là sai; nhóm giữ nguyên để so được với bài.
 
 ## Khác với bài gốc
 

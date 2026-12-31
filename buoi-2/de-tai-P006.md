@@ -61,7 +61,12 @@ Khác với bài gốc: chạy fp16 trên Kaggle T4×2; sửa đường dẫn tr
 | 3 | Thay đổi nằm ở layer/head nào? | Activation patching, tắt LoRA theo từng layer | Tác dụng trải đều, không khoanh vùng được |
 | 4 | Chỉ tinh chỉnh hoặc can thiệp đúng vùng đó có đủ không? | So với LPO, SecVecCoder, DuoSteer; đo đúng và an toàn trên cùng đoạn mã bằng test chạy được | Kém hơn LPO và không rẻ hơn |
 
-**Giả thuyết cho câu 3** (chưa có bằng chứng, gợi ý từ abstract của [2604.16697](https://arxiv.org/abs/2604.16697)): so với SFT, LPO làm tín hiệu an toàn tác động lên output ở tầng sớm hơn hoặc mạnh hơn. Bác bỏ nếu gốc, SFT và LPO có cùng vị trí và độ lớn tác động. Phải đo bằng can thiệp nhân quả, không chỉ bằng probe.
+**Câu 3 để ở dạng câu hỏi mở** (sửa 1/1/2027): tác động của SFT và LPO lên việc chọn mã an toàn nằm ở những tầng nào, và có khác nhau không?
+
+- Bản trước nêu giả thuyết "LPO làm tín hiệu tác động sớm hơn", dựa trên kết luận của [2604.16697](https://arxiv.org/abs/2604.16697) rằng tín hiệu chỉ tác động ở tầng cuối. Bằng chứng đó yếu: họ thay activation ở token cuối của tầng cuối (Layer 31, Llama-3.1-8B), gần như chép luôn đầu ra. [DuoSteer](https://arxiv.org/abs/2608.30025) (Table 3) can thiệp có hiệu quả ở tầng 9–10 trên cùng mô hình, dù không phải với mọi CWE.
+- Cách đo: can thiệp nhân quả ở mọi tầng, không chỉ probe; phục hồi ở tầng cuối không được tính là khoanh vùng.
+- Trên StarCoder2-7B, task vector "an toàn" và "không an toàn" của LPO gần vuông góc (cosine −0.034), không ngược hướng như Qwen và DeepSeek ([SecVecCoder](https://arxiv.org/abs/2607.07881), Table I).
+- Chờ tìm xong các bài liên quan rồi mới đưa câu 3 vào đề cương.
 
 Câu 4 quyết định bài có đủ sức cho hội nghị hạng A hay không.
 
@@ -71,7 +76,7 @@ Câu 4 quyết định bài có đủ sức cho hội nghị hạng A hay không
 |---|---|---|
 | [SecVecCoder 2607.07881](https://arxiv.org/abs/2607.07881) | Tạo task vector từ LPO | Gần nhất, **cần đọc kỹ trước**; tập trung phương pháp, chưa rõ phân tích cơ chế đến đâu |
 | [DuoSteer 2608.30025](https://arxiv.org/abs/2608.30025) | Tìm layer/head liên quan an toàn, rồi steering | Không so mô hình trước và sau LPO |
-| [2604.16697](https://arxiv.org/abs/2604.16697) | Steering theo từng lỗ hổng; mô hình nhận ra lỗ hổng khi được hỏi nhưng vẫn sinh mã lỗi | Cần đọc kỹ; gợi ý giả thuyết cho câu hỏi 3 (bên dưới) |
+| [2604.16697](https://arxiv.org/abs/2604.16697) | Steering theo từng lỗ hổng; mô hình nhận ra lỗ hổng khi được hỏi nhưng vẫn sinh mã lỗi | Cần đọc kỹ; phần định vị tầng có bằng chứng yếu (xem câu 3) |
 | [2503.15554](https://arxiv.org/abs/2503.15554), [2601.07084](https://arxiv.org/abs/2601.07084) | Chấm lại phương pháp cũ, đo chung an toàn và chức năng | 2601.07084 kiểm SVEN, SafeCoder, PromSec, chưa kiểm LPO |
 | [2608.24857](https://arxiv.org/abs/2608.24857) | Ảnh hưởng của cấu trúc prompt | Vì vậy riêng góc "prompt khác nhau" chưa đủ mới |
 

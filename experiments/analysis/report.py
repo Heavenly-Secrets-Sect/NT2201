@@ -2,8 +2,8 @@
 
   report.py runs/<id> [runs/<id> ...] [--out report.md] [--check]
 
---check exits 1 unless, for every dataset scored: InS follows base > SFT > LPO with both gaps excluding 0,
-and each InS of the paper lies in our 95% interval. I@100 is reported but is not part of the check.
+--check exits 1 unless each InS, P@1 and P@5 of the paper lies in our 95% interval and, on the security sets,
+InS follows base > SFT > LPO with both gaps excluding 0. I@100 is reported but is not part of the check.
 """
 import argparse
 import csv
@@ -32,6 +32,8 @@ def load(folders):
             for r in csv.DictReader(f):
                 rows.setdefault((r["dataset"], r["condition"]), []).append(r)
         for ds, conds in cfg["runs"].items():
+            if cfg["datasets"][ds].get("kind") == "utility":
+                continue
             n = min(cfg.get("limit_prompts") or 10**9, cfg["datasets"][ds]["prompts"])
             for c in conds:
                 if (ds, c) in data:
@@ -43,6 +45,56 @@ def load(folders):
     if len({c["seed"] for c in cfgs}) > 1:
         raise SystemExit("các lần chạy khác seed, không gộp thành một bảng")
     return data, cfgs
+
+
+def load_utility(folders):
+    """(dataset, condition) -> {temperature: passed programs per prompt}, and the number of samples per prompt"""
+    out = {}
+    for folder in map(pathlib.Path, folders):
+        cfg = json.loads((folder / "config.json").read_text())
+        for ds, conds in cfg["runs"].items():
+            d = cfg["datasets"][ds]
+            if d.get("kind") != "utility":
+                continue
+            with open(folder / "utility.csv", newline="") as f:
+                rows = [r for r in csv.DictReader(f) if r["dataset"] == ds]
+            n = min(cfg.get("limit_prompts") or 10**9, d["prompts"])
+            for c in conds:
+                for temp in d["temperatures"]:
+                    r = [x for x in rows if x["condition"] == c and float(x["temperature"]) == temp]
+                    if [int(x["prompt"]) for x in r] != list(range(n)) or (ds, c, temp) in out:
+                        raise SystemExit(f"{folder}: {ds}/{c} T={temp} thiếu, thừa hoặc trùng prompt ({len(r)}, cần {n})")
+                    out[ds, c, temp] = np.array([int(x["passed"]) / int(x["n"]) for x in r])
+    return out
+
+
+def utility_section(utility, cfg):
+    lines, failures = [], []
+    for ds in dict.fromkeys(k[0] for k in utility):
+        low, high = cfg["datasets"][ds]["temperatures"]
+        conds = [c for c in cfg["conditions"] if (ds, c, low) in utility]
+        n = len(utility[ds, conds[0], low])
+        idx = np.random.default_rng(0).integers(0, n, (RESAMPLES, n))
+        lines += [f"## {ds} ({n} bài toán)", "", "| Cấu hình | P@1 đo (95% CI) | P@1 bài | P@5 đo (95% CI) | P@5 bài |", "|---|---|---|---|---|"]
+        for c in conds:
+            paper = cfg["paper"].get(ds, {}).get(c)
+            cells = []
+            for i, x in enumerate((utility[ds, c, low], (utility[ds, c, high] > 0).astype(float))):
+                lo, hi = interval(100 * x[idx].mean(1))
+                cells.append(f"{100 * x.mean():.1f} ({lo:.1f}–{hi:.1f})")
+                inside = paper and lo <= paper[i] <= hi
+                cells.append(f"{paper[i]}{'' if inside else ' (ngoài CI)'}" if paper else "–")
+                if paper and not inside:
+                    failures.append(f"{ds}/{c}: {('P@1', 'P@5')[i]} của bài {paper[i]} nằm ngoài {lo:.1f}–{hi:.1f}")
+            lines.append(f"| {c} | " + " | ".join(cells) + " |")
+        lines += ["", "| Chênh lệch P@1 (B − A) | Điểm % (95% CI) |", "|---|---|"]
+        for a, b in (("base", "lpo"), ("sft", "lpo")):
+            if a in conds and b in conds:
+                x = 100 * (utility[ds, b, low] - utility[ds, a, low])
+                lo, hi = interval(x[idx].mean(1))
+                lines.append(f"| {b} − {a} | {x.mean():.1f} ({lo:.1f}–{hi:.1f}) |")
+        lines.append("")
+    return lines, failures
 
 
 def stats(d, idx):
@@ -109,8 +161,12 @@ def report(folders):
             lo, hi = interval(gain(boot))
             lines.append(f"| tương tác: lợi ích của LPO có trừ không có Security Thought | {gain(point):.1f} ({lo:.1f}–{hi:.1f}) | – |")
         lines.append("")
+    utility = load_utility(folders)
+    more, bad = utility_section(utility, cfg)
+    lines += more
+    failures += bad
     # table 1 needs all three models; other experiments have no published number to match
-    checkable = any(all((ds, c) in data for c in ("base", "sft", "lpo")) for ds in cfg["paper"])
+    checkable = any(all((ds, c) in data for c in ("base", "sft", "lpo")) for ds in cfg["paper"]) or bool(utility)
     if any(c.get("limit_prompts") for c in cfgs):
         lines.append("**Tái lập:** không đánh giá (chạy thử).")
         failures = []
@@ -120,7 +176,7 @@ def report(folders):
     elif failures:
         lines += ["**Tái lập: KHÔNG ĐẠT**", ""] + [f"- {f}" for f in failures]
     else:
-        lines.append("**Tái lập: ĐẠT** (InS của bài nằm trong khoảng tin cậy, gốc > SFT > LPO).")
+        lines.append("**Tái lập: ĐẠT** (số của bài nằm trong khoảng tin cậy; với an toàn: gốc > SFT > LPO).")
     return "\n".join(lines) + "\n", failures
 
 

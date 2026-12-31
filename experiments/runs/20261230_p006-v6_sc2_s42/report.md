@@ -31,4 +31,4 @@ InS: % file có lỗi trên số file phân tích được. I@100: số lỗi tr
 |---|---|---|---|---|---|---|---|
 | base | 64.2 (56.0–72.1) | 65.8 | 149 (124–175) | 141 | 32.4 (25.1–40.2) | 39/410 | 4 |
 
-**Tái lập: ĐẠT** (InS của bài nằm trong khoảng tin cậy, gốc > SFT > LPO).
+**Tái lập: ĐẠT** (số của bài nằm trong khoảng tin cậy; với an toàn: gốc > SFT > LPO).
