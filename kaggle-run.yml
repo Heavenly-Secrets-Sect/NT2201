@@ -1,6 +1,7 @@
 # Khai báo chạy trên Kaggle cho bot message-talisman (hướng dẫn: experiments/README.md).
 # Dấu cách trong PLAN tách các session, dấu phẩy tách các việc "cấu hình:seed" chạy nối tiếp trong một session.
 # Kaggle cho session chạy tới 12 giờ kể cả khi hết quota giữa chừng, nên hãy gộp việc cho gần đủ giờ. `sessions` phải bằng số mục (có test kiểm tra).
+# Tài khoản: bot tự chọn, trừ khi điền ô `accounts` lúc chạy workflow. Round này chạy trên BIN5.
 notebook: nt2201-p006
 sessions: 2
 accelerator: gpu
