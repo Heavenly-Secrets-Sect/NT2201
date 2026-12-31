@@ -30,7 +30,7 @@ Thời gian GPU ước tính từ lần chạy v6. Kaggle cấp 30 giờ GPU m�
 
 Dùng Kaggle CI chung của nhóm (bot `message-talisman`; hướng dẫn trong vault, note `kaggle-ci-pipeline`). Repo này không giữ token Kaggle nào; secret và địa chỉ bot đã đặt ở cấp org.
 
-1. Sửa `PLAN` và `sessions` trong [`kaggle-run.yml`](../kaggle-run.yml): mỗi mục `cấu hình:seed` là một session. Commit và push.
+1. Sửa `PLAN` và `sessions` trong [`kaggle-run.yml`](../kaggle-run.yml): dấu cách tách session, dấu phẩy tách các việc `cấu hình:seed` chạy nối tiếp trong cùng session. Kaggle cho session chạy tới 12 giờ kể cả khi hết quota giữa chừng, nên gộp cho gần đủ giờ (tối đa khoảng 10 giờ việc). Commit và push.
 2. Xem bot sẽ chọn tài khoản nào, chưa chạy gì:
    ```bash
    gh workflow run kaggle-run.yml -f dry_run=true
@@ -48,7 +48,7 @@ Dùng Kaggle CI chung của nhóm (bot `message-talisman`; hướng dẫn trong 
    python analysis/report.py runs/<mã> --out runs/<mã>/report.md --check
    ```
 
-Bot nhận diện một round bằng commit: **muốn chạy lại thì phải có commit mới**. Mỗi session tự chạy thử 2 prompt trước, lỗi thì dừng sớm, và đóng gói lại zip sau mỗi cấu hình. Lần chạy lỗi vẫn ghi vào nhật ký.
+Bot nhận diện một round bằng commit: **muốn chạy lại thì phải có commit mới**. Mỗi session tự chạy thử 2 prompt trước, lỗi thì dừng sớm, và đóng gói lại zip sau mỗi cấu hình (mỗi việc một zip). Lần chạy lỗi vẫn ghi vào nhật ký.
 
 `pytest -q tests` chạy tự động trên GitHub mỗi khi mã thay đổi.
 

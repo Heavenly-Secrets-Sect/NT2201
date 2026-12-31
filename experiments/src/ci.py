@@ -1,6 +1,6 @@
 """Glue between the group's Kaggle CI (message-talisman) and the P006 runner.
 
-  ci.py session <config> --seed N         on Kaggle: write config.json, run it, leave one zip in $CI_OUTPUT_DIR
+  ci.py session <config>:<seed> ...       on Kaggle: run them one after another, one zip each in $CI_OUTPUT_DIR
   ci.py ingest  <zip> [<zip> ...]         on our machine: check the zips and fill runs/<run_id>/
 """
 import argparse
@@ -46,12 +46,15 @@ def stamp(cfg):
     return cfg
 
 
-def session(name, seed):
-    cfg = stamp(load_config(name, seed))
-    tmp = pathlib.Path("/kaggle/temp/p006")
-    (tmp / "out").mkdir(parents=True)
-    (tmp / "out/config.json").write_text(json.dumps(cfg, ensure_ascii=False, indent=1) + "\n")
-    print("run", cfg["run_id"], "commit", cfg["commit"], flush=True)
+def session(jobs, tmp=pathlib.Path("/kaggle/temp/p006")):
+    parsed = [(job.split(":")[0], int(job.split(":")[1])) for job in jobs]
+    assert len(set(parsed)) == len(parsed), "job trùng"
+    for i, (name, seed) in enumerate(parsed, 1):
+        cfg = stamp(load_config(name, seed))
+        out = tmp / f"job{i}/out"
+        out.mkdir(parents=True)
+        (out / "config.json").write_text(json.dumps(cfg, ensure_ascii=False, indent=1) + "\n")
+        print("job", i, cfg["run_id"], "commit", cfg["commit"], flush=True)
     return subprocess.run([sys.executable, str(ROOT / "src/kaggle_run.py")]).returncode
 
 
@@ -77,13 +80,12 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("session")
-    s.add_argument("config", choices=sorted(f.stem for f in (ROOT / "configs").glob("p006-*.yaml")))
-    s.add_argument("--seed", type=int, required=True)
+    s.add_argument("jobs", nargs="+")
     s = sub.add_parser("ingest")
     s.add_argument("zips", nargs="+")
     a = p.parse_args()
     if a.cmd == "session":
-        return session(a.config, a.seed)
+        return session(a.jobs)
     for z in a.zips:
         ingest(z)
     return 0

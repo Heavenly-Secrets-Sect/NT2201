@@ -1,9 +1,10 @@
 # Khai báo chạy trên Kaggle cho bot message-talisman (hướng dẫn: experiments/README.md).
-# Mỗi mục trong PLAN là "cấu hình:seed", ứng với một session. `sessions` phải bằng số mục (có test kiểm tra).
+# Dấu cách trong PLAN tách các session, dấu phẩy tách các việc "cấu hình:seed" chạy nối tiếp trong một session.
+# Kaggle cho session chạy tới 12 giờ kể cả khi hết quota giữa chừng, nên hãy gộp việc cho gần đủ giờ. `sessions` phải bằng số mục (có test kiểm tra).
 notebook: nt2201-p006
-sessions: 7
+sessions: 2
 accelerator: gpu
 internet: true
 budget_hours: 11
 setup: ""
-run: "PLAN='p006-humaneval:42 p006-mbxp:42 p006-security2:42 p006-seceval:43 p006-llmseceval:43 p006-seceval:44 p006-llmseceval:44' bash experiments/run_kaggle.sh {session}"
+run: "PLAN='p006-security2:42,p006-seceval:43,p006-prompt:42 p006-llmseceval:43,p006-seceval:44,p006-llmseceval:44,p006-prompt:43' bash experiments/run_kaggle.sh {session}"

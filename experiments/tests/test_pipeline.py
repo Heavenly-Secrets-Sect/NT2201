@@ -99,11 +99,11 @@ def test_manifest_matches_its_plan(tmp_path):
     (tmp_path / "python3").chmod(0o755)
     env = dict(os.environ, PATH=f"{tmp_path}:{os.environ['PATH']}")
     for n, job in zip(sessions, plan):
-        config, seed = job.split(":")
-        assert config in CONFIGS
+        for config, seed in (x.split(":") for x in job.split(",")):
+            assert config in CONFIGS and int(seed) >= 0
         out = subprocess.run(["bash", "-c", m["run"].replace("{session}", str(n))], cwd=ROOT.parent, env=env,
                              capture_output=True, text=True, check=True).stdout.split()
-        assert out == ["session", config, "--seed", seed]
+        assert out == ["session", *job.split(",")]
     bad = subprocess.run(["bash", "-c", m["run"].replace("{session}", str(len(plan) + 1))], cwd=ROOT.parent, env=env)
     assert bad.returncode == 2
 
@@ -168,3 +168,43 @@ def test_utility_report(tmp_path):
     (tmp_path / "utility.csv").write_text("\n".join(rows[:-1]) + "\n")
     with pytest.raises(SystemExit, match="thiếu"):
         report.report([tmp_path])
+
+
+def test_jobs_of_a_session(monkeypatch, tmp_path):
+    """Setup runs once; a failed condition does not stop later jobs; every job gets its own zip; a failed preflight stops all."""
+    import kaggle_run as k
+    calls = []
+
+    class FakeJob:
+        def __init__(self, cfg, ds, cond, limit=None, tag="full", temperature=None):
+            self.ds, self.cond, self.temperature, self.key = ds, cond, temperature, f"{tag}-{ds}-{cond}"
+            self.scan = self
+            calls.append((k.WORK[-4:], self.key))
+
+        def poll(self):
+            return 0
+
+        def generate(self):
+            if self.key == bad:
+                raise RuntimeError("boom")
+
+        def finish(self):
+            return {"dataset": self.ds, "condition": self.cond, "samples": []}
+
+    monkeypatch.setattr(k, "Job", FakeJob)
+    monkeypatch.setattr(k, "setup", lambda cfg: calls.append("setup") or {"gpu": []})
+    monkeypatch.setattr(subprocess, "run", lambda *a, **kw: subprocess.CompletedProcess(a, 0))
+    monkeypatch.setattr(ci, "git", lambda *a: "" if a[0] == "status" else "0" * 40)
+    for bad, zips, status in (("full-seceval-sft", 2, ["failed", "complete"]), ("preflight-seceval-lpo", 1, ["failed"])):
+        calls.clear()
+        root = tmp_path / bad
+        (root / "final").mkdir(parents=True)
+        ci.session(["p006-seceval:43", "p006-llmseceval:44"], root)
+        monkeypatch.setattr(k, "TMP", str(root))
+        monkeypatch.setattr(k, "FINAL", str(root / "final"))
+        assert k.main() == 1
+        assert calls.count("setup") == 1
+        done = sorted((root / "final").iterdir(), key=lambda p: "llms" in p.name)
+        assert len(done) == zips
+        assert [json.loads(zipfile.ZipFile(p).read("result.json"))["status"] for p in done] == status
+        assert sum(c[1].startswith("preflight") for c in calls if c != "setup") == 1

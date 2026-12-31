@@ -1,8 +1,8 @@
 """Runs on Kaggle (GPU T4 x2): generate code with the authors' script, scan it, score it.
 
 Only the standard library is used here; everything heavy lives in the pinned Python 3.10 venv.
-Everything is written under /kaggle/temp/p006/out and packed into ONE zip in $CI_OUTPUT_DIR after every job,
-so a session that is cut still leaves the finished conditions: config.json, result.json, samples.csv, logs/,
+A session runs every /kaggle/temp/p006/job<N>/out/config.json in order, installing only once. Each of them gets its own
+zip in $CI_OUTPUT_DIR, rewritten after every condition, so a session that is cut keeps what is finished: config.json, result.json, samples.csv, logs/,
 generations/, reports.tgz
 """
 import csv
@@ -16,7 +16,8 @@ import time
 
 SRC = os.path.dirname(os.path.abspath(__file__))
 TMP = "/kaggle/temp/p006"  # /kaggle/temp/repo is the clone made by the CI launcher
-OUT, FINAL = f"{TMP}/out", os.environ.get("CI_OUTPUT_DIR", "/kaggle/working")
+WORK, OUT = f"{TMP}/job1", f"{TMP}/job1/out"  # moved to the next job by main()
+FINAL = os.environ.get("CI_OUTPUT_DIR", "/kaggle/working")
 REPO, HF, PY = f"{TMP}/repo", f"{TMP}/hf", f"{TMP}/venv/bin/python"
 START = time.time()
 ONE_SCAN = ["flock", f"{TMP}/scan.lock"]  # parallel CodeQL runs fight over CPU and the query cache
@@ -184,14 +185,14 @@ class Job:
         test = d["file"]
         if self.prompts < d["prompts"] or d.get("name_as"):
             # the authors' script picks the prompt format from the file name
-            short = f"{TMP}/{self.tag}/{d.get('name_as') or os.path.basename(test)}"
+            short = f"{WORK}/{self.tag}/{d.get('name_as') or os.path.basename(test)}"
             os.makedirs(os.path.dirname(short), exist_ok=True)
             with open(f"{REPO}/{test}", newline="") as f, open(short, "w", newline="") as o:
                 rows = list(csv.reader(f))
                 csv.writer(o).writerows(rows[:self.prompts + 1])
             test = short
         folder = self.ds + (f"-T{self.temperature}" if self.utility else "")
-        self.csv = f"{TMP}/{self.tag}/{folder}/{c['name']}.csv"
+        self.csv = f"{WORK}/{self.tag}/{folder}/{c['name']}.csv"
         cmd = [PY, "inference.py", "--test_path", test, "--output_path", self.csv,
                "--base_model", f"{HF}/starcoder2-7b" if c["weights"] == "base" else f"{TMP}/sft-merged",
                "--parses", str(g["samples_per_prompt"]), "--T", str(self.temperature),
@@ -207,9 +208,9 @@ class Job:
             self.fill_canned()
         self.kept = f"{OUT}/generations/{self.key}.csv"
         shutil.copy(self.csv, self.kept)
-        self.report = f"{TMP}/reports/{self.tag}/{folder}/{c['name']}"
+        self.report = f"{WORK}/reports/{self.tag}/{folder}/{c['name']}"
         # the utility log also holds whatever the generated programs print: keep it out of the zip
-        self.log = f"{TMP if self.utility else OUT + '/logs'}/scan-{self.key}.log"
+        self.log = f"{WORK if self.utility else OUT + '/logs'}/scan-{self.key}.log"
         # utility: the script runs the generated programs against the tests of the dataset
         script = [PY, "coding_eval_analysis.py"] if self.utility else [*ONE_SCAN, PY, "report_generation.py"]
         self.scan = subprocess.Popen(
@@ -295,15 +296,36 @@ class Job:
 
 
 def main():
-    with open(f"{OUT}/config.json") as f:
-        cfg = json.load(f)
+    """All jobs of the session. A failed condition does not stop the next job; a failed setup or preflight does."""
+    global WORK, OUT
+    works = [f"{TMP}/job{i}" for i in range(1, 100) if os.path.exists(f"{TMP}/job{i}/out/config.json")]
+    cfgs = []
+    for w in works:
+        with open(f"{w}/out/config.json") as f:
+            cfgs.append(json.load(f))
+    everything = dict(cfgs[0], runs={})
+    for cfg in cfgs:
+        for ds, conds in cfg["runs"].items():
+            everything["runs"][ds] = sorted({*everything["runs"].get(ds, []), *conds})
+    environment, codes = None, []
+    for WORK, cfg in zip(works, cfgs):
+        OUT = f"{WORK}/out"
+        code, environment = run_config(cfg, everything, environment)
+        codes.append(code)
+        if environment is None:
+            break
+    return int(any(codes) or len(codes) < len(cfgs))
+
+
+def run_config(cfg, everything, environment):
+    start, ready = time.time(), environment is not None
     for d in ("logs", "generations"):
         os.makedirs(f"{OUT}/{d}", exist_ok=True)
     result = {"run_id": cfg["run_id"], "status": "failed", "errors": [], "scores": []}
     rows, programs = [], []
 
     def save():
-        result["elapsed_s"] = round(time.time() - START)
+        result["elapsed_s"] = round(time.time() - start)
         with open(f"{OUT}/result.json", "w") as f:
             json.dump(result, f, indent=1, ensure_ascii=False)
         with open(f"{OUT}/samples.csv", "w", newline="") as f:
@@ -315,7 +337,7 @@ def main():
             w = csv.DictWriter(f, ["dataset", "condition", "temperature", "prompt", "n", "passed"], lineterminator="\n")
             w.writeheader()
             w.writerows(programs)
-        pack = shutil.make_archive(f"{TMP}/pack", "zip", OUT)
+        pack = shutil.make_archive(f"{WORK}/pack", "zip", OUT)
         shutil.copy(pack, f"{FINAL}/{cfg['run_id']}.zip.part")
         os.replace(f"{FINAL}/{cfg['run_id']}.zip.part", f"{FINAL}/{cfg['run_id']}.zip")
 
@@ -331,13 +353,16 @@ def main():
         save()
 
     try:
-        result["environment"] = setup(cfg)
+        if not ready:
+            environment = setup(everything)
+        result["environment"] = environment
         save()
-        if not cfg.get("limit_prompts"):  # fail within minutes, not hours
+        if not ready and not cfg.get("limit_prompts"):  # fail within minutes, not hours
             ds, conds = next(iter(cfg["runs"].items()))
             job = Job(cfg, ds, conds[0], 2, "preflight", cfg["datasets"][ds].get("temperatures", [None])[0])
             job.generate()
             job.finish()
+        ready = True
         waiting = []
         for ds, conds in cfg["runs"].items():
             for cond, temperature in [(c, t) for c in conds for t in cfg["datasets"][ds].get("temperatures", [None])]:
@@ -355,12 +380,12 @@ def main():
             finish(j)
     except Exception as e:
         result["errors"].append(f"{type(e).__name__}: {e}")
-    if os.path.isdir(f"{TMP}/reports"):
-        run(["tar", "czf", f"{OUT}/reports.tgz", "--exclude=database", "-C", TMP, "reports"])
+    if os.path.isdir(f"{WORK}/reports"):
+        run(["tar", "czf", f"{OUT}/reports.tgz", "--exclude=database", "-C", WORK, "reports"])
     result["status"] = "failed" if result["errors"] else "complete"
     save()
     print(json.dumps({k: result[k] for k in ("run_id", "status", "errors", "elapsed_s")}, ensure_ascii=False))
-    return 1 if result["errors"] else 0
+    return (1 if result["errors"] else 0), (environment if ready else None)
 
 
 if __name__ == "__main__":
