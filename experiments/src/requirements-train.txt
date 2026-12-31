@@ -1,0 +1,4 @@
+# Thêm cho huấn luyện; phiên bản theo requirements.txt của tác giả.
+-r requirements-kaggle.txt
+trl==0.9.6
+bitsandbytes==0.45.4

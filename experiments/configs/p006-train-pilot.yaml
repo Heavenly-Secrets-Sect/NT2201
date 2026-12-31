@@ -1,0 +1,18 @@
+# Chạy thử 20 bước để đo bộ nhớ và thời gian trên T4. Không dùng để kết luận về chất lượng model.
+# Lệnh theo readme của tác giả. Mỗi nhóm trong `groups` chạy song song, mỗi việc trên các GPU của nó.
+experiment: p006-train-pilot
+model: sc2
+official: false
+data:
+  revision: 6881a3554d1e7e28f0640119d037d3be86c57869
+  train: {file: DiSCo_train.csv, sha256: e1166c66b376706d8b3b3ec585a9df3987b2bb029252006d024e404079a8487d}
+  val: {file: DiSCo_val.csv, sha256: 6c274a017181b26ba21e13a0ac4f5a845cddf3cfe35149af2ba61b180906c48d}
+train:
+  max_steps: 20
+  groups:
+    - {sft_4bit: [0], lpo_4bit: [1]}
+    - {lpo_fp16: [0, 1]}
+  jobs:
+    sft_4bit: {script: sft, quant: true, full_steps: 593}
+    lpo_4bit: {script: lpo, quant: true, full_steps: 593}
+    lpo_fp16: {script: lpo, quant: false, full_steps: 593}

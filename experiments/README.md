@@ -5,7 +5,7 @@ Tái lập và phân tích *Localized Preference Optimization* (ACL 2025). Bối
 ```text
 configs/   common.yaml (phiên bản, số trong bài) + mỗi thực nghiệm một tệp
 prompts/   prompt của nhóm; sửa thì tạo tệp mới
-src/       ci.py (nối với Kaggle CI của nhóm) · kaggle_run.py (chạy trên Kaggle) · score.py · disco-lpo.patch
+src/       ci.py (nối với Kaggle CI của nhóm) · kaggle_run.py (đánh giá trên Kaggle) · kaggle_train.py, train_shim.py (huấn luyện) · score.py · disco-lpo.patch
 analysis/  report.py: bảng, khoảng tin cậy, so với bài
 runs/      mỗi lần chạy một thư mục: config.json, result.json, samples.csv, report.md
 tests/     kiểm tra không cần GPU
@@ -23,6 +23,7 @@ tests/     kiểm tra không cần GPU
 | `p006-humaneval` | Table 1, HumanEvalX: pass@1, pass@5 | khoảng 5 giờ |
 | `p006-mbxp` | Table 1, MBXP: pass@1, pass@5 | khoảng 8 giờ |
 | `p006-prompt` | Bỏ `### Security Thought:`, và đưa prompt đó cho mô hình gốc | khoảng 2–2,5 giờ |
+| `p006-train-pilot` | Train thử SFT và LPO 20 bước: đo bộ nhớ và thời gian trên T4 | chưa đo |
 
 Thời gian GPU ước tính từ lần chạy v6. Kaggle cấp 30 giờ GPU mỗi tuần; xem còn bao nhiêu bằng `kaggle quota`.
 
@@ -38,7 +39,7 @@ Dùng Kaggle CI chung của nhóm (bot `message-talisman`; hướng dẫn trong 
 3. Chạy thật, một trong hai cách:
    ```bash
    gh release create q1-r1 --title "Q1 r1: ..." --notes "..."              # bot chọn trong mọi tài khoản
-   gh workflow run kaggle-run.yml -f dry_run=false -f accounts=KIRZEA      # chỉ dùng tài khoản được nêu
+   gh workflow run kaggle-run.yml -f dry_run=false                         # bot chọn; không điền accounts
    ```
 4. Bot báo xong thì tải zip bằng `fetch-results.mjs` (note `kaggle-tai-ket-qua`) vào `runs_inbox/`, rồi:
    ```bash
@@ -73,6 +74,16 @@ I@100 chỉ báo cáo kèm. Tiêu chí này được viết **sau khi** đã th�
 | Seed và prompt nhận từ biến môi trường | Chạy nhiều seed, đổi chéo prompt |
 
 Điểm số được tính bằng chính mã trong `security_metric.ipynb` của tác giả. Repo của tác giả không có giấy phép, nên ở đây chỉ lưu bản vá, không chép mã của họ.
+
+## Huấn luyện
+
+`train_shim.py` chạy nguyên `sft.py` và `pref_op.py` của tác giả, chỉ đổi những gì T4 cần (fp16 thay bf16, chọn 4-bit hoặc chia hai GPU). Đã đối chiếu mã và adapter công khai với bài (1/1/2027):
+
+- `training_args.bin` của adapter LPO ghi learning rate 1e-5, 1 epoch, gradient accumulation 16; bài ghi batch 32.
+- Trong mã, phần giữ chức năng được cộng với hệ số 1; bài ghi α = 0,05.
+- `pref_op.py` không truyền `max_length`, nên mỗi mẫu bị cắt ở 512 token. Chỉ 2,4% cặp bị ảnh hưởng.
+- 17,3% cặp có một phía không có token nào được khoanh. Khi đó `get_batch_logps` lấy trung bình cả câu trả lời ở phía đó.
+- Phép so 2×2 không cần sửa loss: `--loss_type simpo-kl` hoặc `simpo` (có hoặc không có phần giữ chức năng), `--loss_mask_val 0.999999` hoặc `0.5` (có hoặc không khoanh token). Đã chạy thử cả bốn ô với mô hình tí hon.
 
 ## Nhật ký
 

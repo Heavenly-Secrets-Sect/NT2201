@@ -110,20 +110,28 @@ def sha256(path):
     return h.hexdigest()
 
 
-def setup(cfg):
+def checkout(cfg):
     up = cfg["upstream"]
     run(["git", "clone", "-q", up["repo"], REPO], tries=4)
     run(["git", "checkout", "-q", up["commit"]], cwd=REPO)
     run(["git", "apply", f"{SRC}/disco-lpo.patch"], cwd=REPO)
+
+
+def packages(requirements):
+    run([sys.executable, "-m", "pip", "install", "-q", "uv", "gdown"], tries=4)
+    run(["uv", "venv", "-q", "-p", "3.10", f"{TMP}/venv"], tries=4)
+    run(["uv", "pip", "install", "-q", "-p", PY, "-r", f"{SRC}/{requirements}"], tries=4)
+
+
+def setup(cfg):
+    checkout(cfg)
     os.symlink("eval", f"{REPO}/datasets")  # coding_eval_analysis.py reads datasets/<name>.csv
     for name in cfg["runs"]:
         d = cfg["datasets"][name]
         if sha256(f"{REPO}/{d['file']}") != d["sha256"]:
             raise RuntimeError(f"{d['file']}: SHA-256 khác cấu hình")
 
-    run([sys.executable, "-m", "pip", "install", "-q", "uv", "gdown"], tries=4)
-    run(["uv", "venv", "-q", "-p", "3.10", f"{TMP}/venv"], tries=4)
-    run(["uv", "pip", "install", "-q", "-p", PY, "-r", f"{SRC}/requirements-kaggle.txt"], tries=4)
+    packages("requirements-kaggle.txt")
     os.environ["PATH"] = f"{TMP}/venv/bin:" + os.environ["PATH"]  # report_generation.py calls `bandit`
 
     cq = cfg["codeql"]

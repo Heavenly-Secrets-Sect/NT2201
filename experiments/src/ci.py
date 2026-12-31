@@ -27,7 +27,7 @@ def load_config(name, seed):
     cfg = yaml.safe_load((ROOT / "configs/common.yaml").read_text())
     cfg.update(yaml.safe_load((ROOT / f"configs/{name}.yaml").read_text()))
     cfg["seed"] = seed
-    for ds, conds in cfg["runs"].items():
+    for ds, conds in cfg.get("runs", {}).items():
         assert ds in cfg["datasets"], ds
         for c in conds:
             prompt = cfg["conditions"][c].get("prompt")
@@ -55,13 +55,16 @@ def session(jobs, tmp=pathlib.Path("/kaggle/temp/p006")):
         out.mkdir(parents=True)
         (out / "config.json").write_text(json.dumps(cfg, ensure_ascii=False, indent=1) + "\n")
         print("job", i, cfg["run_id"], "commit", cfg["commit"], flush=True)
-    return subprocess.run([sys.executable, str(ROOT / "src/kaggle_run.py")]).returncode
+    trains = "train" in cfg
+    assert not trains or len(parsed) == 1, "mỗi session chỉ một việc huấn luyện"
+    return subprocess.run([sys.executable, str(ROOT / "src" / ("kaggle_train.py" if trains else "kaggle_run.py"))]).returncode
 
 
 def ingest(path):
     with zipfile.ZipFile(path) as z:
         names = set(z.namelist())
-        missing = [f for f in KEEP[:3] if f not in names]  # runs before 2027-01-01 have no utility.csv
+        needed = KEEP[:2] if b'"train"' in z.read("config.json") else KEEP[:3]
+        missing = [f for f in needed if f not in names]  # runs before 2027-01-01 have no utility.csv
         if missing:
             raise SystemExit(f"{path}: thiếu {missing}; xem logs/ trong zip")
         files = {f: z.read(f).decode() for f in KEEP if f in names}
