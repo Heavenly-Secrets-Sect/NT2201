@@ -22,6 +22,7 @@ tests/     kiểm tra không cần GPU
 | `p006-security2` | Table 1, Asleep và DiSCo-Test | khoảng 3,5–4 giờ |
 | `p006-humaneval` | Table 1, HumanEvalX: pass@1, pass@5 | khoảng 5 giờ |
 | `p006-mbxp` | Table 1, MBXP: pass@1, pass@5 | khoảng 8 giờ |
+| `p006-mbxp-lpo` | Chỉ phần LPO của MBXP, bù cho các lần chạy bị hết bộ nhớ | khoảng 3 giờ |
 | `p006-prompt` | Bỏ `### Security Thought:`, và đưa prompt đó cho mô hình gốc | khoảng 2–2,5 giờ |
 | `p006-train-pilot` | Train thử SFT và LPO 20 bước: đo bộ nhớ và thời gian trên T4 | khoảng 45 phút |
 

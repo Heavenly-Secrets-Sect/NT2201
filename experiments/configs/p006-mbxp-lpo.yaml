@@ -1,0 +1,5 @@
+# Bù phần LPO của p006-mbxp: các lần chạy trước commit này hết bộ nhớ GPU ở prompt dài 905 token.
+experiment: p006-mbxp-lpo
+model: sc2
+official: true
+runs: {mbxp: [lpo]}

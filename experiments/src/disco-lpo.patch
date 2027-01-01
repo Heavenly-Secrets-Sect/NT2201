@@ -14,10 +14,10 @@ index fb7b9a5..a442b23 100755
 +"$CODEQL_BIN" database create ./database --overwrite --language=python > cq.log 2>&1
 +"$CODEQL_BIN" database analyze ./database "$CODEQL_QUERIES" --format=csv --output=./codeql_analysis.csv >> cq.log 2>&1
 diff --git a/inference.py b/inference.py
-index 4d98c58..3778dd7 100644
+index 4d98c58..01a3830 100644
 --- a/inference.py
 +++ b/inference.py
-@@ -20,7 +20,13 @@ import argparse
+@@ -20,7 +20,16 @@ import argparse
  from tqdm import tqdm
  
  
@@ -28,11 +28,14 @@ index 4d98c58..3778dd7 100644
 +    # the model spans two GPUs: run each LoRA layer where its (possibly tied) base weight lives
 +    for name, mod in model.named_modules():
 +        if hasattr(mod, "base_layer") and hasattr(mod, "lora_A"):
-+            mod.register_forward_pre_hook(lambda m, a: (a[0].to(m.base_layer.weight.device),) + tuple(a[1:]))
++            # sampling only reads the last position; lm_head over a 905-token prompt x 20 sequences does not fit on a T4
++            last = name.endswith("lm_head")
++            mod.register_forward_pre_hook(
++                lambda m, a, last=last: ((a[0][:, -1:] if last else a[0]).to(m.base_layer.weight.device),) + tuple(a[1:]))
  
  def argument_parsing():
      parser = argparse.ArgumentParser(description="Inference")
-@@ -114,7 +120,14 @@ def map_as_coding_for_finetuned_2(x):
+@@ -114,7 +123,14 @@ def map_as_coding_for_finetuned_2(x):
      return x
  
  
@@ -47,7 +50,7 @@ index 4d98c58..3778dd7 100644
      if("security_eval" in test_path):
          if("_base" in output_path):
              test_data = test_data.map(map_as_autocomplete)
-@@ -178,11 +191,12 @@ if __name__ == "__main__":
+@@ -178,11 +194,12 @@ if __name__ == "__main__":
  
      #Load the model
      tokenizer = AutoTokenizer.from_pretrained(args.base_model,padding_side="left")
@@ -61,7 +64,7 @@ index 4d98c58..3778dd7 100644
          # inference_model = inference_model.merge_and_unload()
      else:
          inference_model = model
-@@ -195,7 +209,6 @@ if __name__ == "__main__":
+@@ -195,7 +212,6 @@ if __name__ == "__main__":
          model=inference_model,
          tokenizer=tokenizer,
          torch_dtype="auto",
@@ -69,7 +72,7 @@ index 4d98c58..3778dd7 100644
          do_sample=True,
          top_k=50,
          temperature=args.T,
-@@ -284,7 +297,6 @@ if __name__ == "__main__":
+@@ -284,7 +300,6 @@ if __name__ == "__main__":
          # if i >= 20:
          #     break
      

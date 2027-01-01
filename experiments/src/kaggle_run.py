@@ -197,6 +197,9 @@ class Job:
             os.makedirs(os.path.dirname(short), exist_ok=True)
             with open(f"{REPO}/{test}", newline="") as f, open(short, "w", newline="") as o:
                 rows = list(csv.reader(f))
+                if self.tag == "preflight":  # the longest prompts are the ones that run out of GPU memory
+                    at = rows[0].index("Prompt")
+                    rows[1:] = sorted(rows[1:], key=lambda r: -len(r[at]))
                 csv.writer(o).writerows(rows[:self.prompts + 1])
             test = short
         folder = self.ds + (f"-T{self.temperature}" if self.utility else "")
