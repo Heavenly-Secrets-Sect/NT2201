@@ -1,6 +1,6 @@
 """Runs on Kaggle (GPU T4 x2): train one model with the authors' script, then generate and score with kaggle_run.
 
-One session = one model. A rehearsal goes first through the whole path (two steps on the longest examples, two prompts),
+One session = one model. A rehearsal goes first through the whole path (a few steps on the longest examples, two prompts),
 so that a bug or a lack of memory shows within minutes. The adapter is kept in a zip of its own.
 """
 import csv
@@ -107,7 +107,8 @@ def main():
     try:
         environment = k.setup(cfg, "requirements-train.txt")
         download(cfg)
-        adapter, _ = train(cfg, "rehearsal", "longest", 2)
+        # the loss scaler skips several of the first LPO steps (fp16 overflow), so two steps may teach nothing
+        adapter, _ = train(cfg, "rehearsal", "longest", 2 if cfg["train"]["script"] == "sft" else 10)
         install(cfg, adapter)
         k.FINAL = k.WORK  # its zip is not a result
         code, _ = k.run_config(dict(cfg, limit_prompts=2, run_id="rehearsal"), None, environment)

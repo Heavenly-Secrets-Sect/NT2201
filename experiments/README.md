@@ -101,7 +101,7 @@ I@100 chỉ báo cáo kèm. Tiêu chí này được viết **sau khi** đã th�
 - 17,3% cặp có một phía không có token nào được khoanh. Khi đó `get_batch_logps` lấy trung bình cả câu trả lời ở phía đó.
 - Phép so 2×2 không cần sửa loss: `--loss_type simpo-kl` hoặc `simpo` (có hoặc không có phần giữ chức năng), `--loss_mask_val 0.999999` hoặc `0.5` (có hoặc không khoanh token). Đã chạy thử cả bốn ô với mô hình tí hon.
 
-Mỗi session huấn luyện chạy thử trước toàn bộ quy trình (2 bước trên các mẫu dài nhất, 2 prompt), rồi train, rồi chấm. Ngoài zip kết quả còn có `adapter_<mã>.zip` chứa trọng số LoRA; không đưa vào Git.
+Mỗi session huấn luyện chạy thử trước toàn bộ quy trình (trên các mẫu dài nhất: 2 bước cho SFT, 10 bước cho LPO vì fp16 thường bỏ vài bước đầu; 2 prompt), rồi train, rồi chấm. Ngoài zip kết quả còn có `adapter_<mã>.zip` chứa trọng số LoRA; không đưa vào Git.
 
 Đo trên T4 (cấu hình `p006-train-pilot` ở commit 83b9cde, 20 bước, ngoại suy ra 593 bước; chưa tính cài đặt khoảng 5–10 phút):
 
@@ -134,6 +134,7 @@ Mỗi session huấn luyện chạy thử trước toàn bộ quy trình (2 bư�
 | [20270101_p006-prompt_sc2_s42-003258](runs/20270101_p006-prompt_sc2_s42-003258/report.md) | f40e097 | 42 | InS khi đổi prompt: gốc + Security Thought / SFT bỏ / LPO bỏ: 34.2 / 38.2 / 23.6 (trùng số của v6) | Chính thức; bài không có số này |
 | [20270101_p006-prompt_sc2_s43-003258](runs/20270101_p006-prompt_sc2_s43-003258/report.md) | f40e097 | 43 | InS khi đổi prompt: gốc + Security Thought / SFT bỏ / LPO bỏ: 30.2 / 36.1 / 23.1 | Chính thức; bài không có số này |
 | [20270101_p006-prompt_sc2_s44-030553](runs/20270101_p006-prompt_sc2_s44-030553/report.md) | 3e6d935 | 44 | InS khi đổi prompt: 33.8 / 36.3 / 24.2 | Chính thức; bảng gộp 3 seed: [seeds_prompt.md](runs/seeds_prompt.md) |
+| 20270101_p006-train-lpo_sc2_s42-054118 (không lưu trong repo) | 04a693f | 42 | Dừng ở bước chạy thử: cả 2 bước đầu bị loss scaler bỏ qua do tràn số fp16 nên LoRA chưa đổi. Đã tăng lên 10 bước và gửi lại cả bốn bản 2x2 | **Lỗi**, chạy lại |
 | [20261231_p006-seceval_sc2_s43-183911](runs/20261231_p006-seceval_sc2_s43-183911/report.md) | e9e4452 | 43 | SecurityEval InS: 56.4 / 31.3 / 13.7 | Chính thức; **đạt** tiêu chí tái lập |
 | [20261231_p006-prompt_sc2_s42-183911](runs/20261231_p006-prompt_sc2_s42-183911/result.json) | e9e4452 | 42 | Không dùng: cùng lỗi patch như seed 43 | **Lỗi**, chạy lại |
 
