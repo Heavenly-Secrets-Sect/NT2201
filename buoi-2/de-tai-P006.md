@@ -3,7 +3,7 @@
 > Chốt ngày 30/12/2026. Bài gốc: *Teaching an Old LLM Secure Coding: Localized Preference Optimization on Distilled Preferences*, ACL 2025, [arXiv 2506.00419](https://arxiv.org/abs/2506.00419), [ACL Anthology](https://aclanthology.org/2025.acl-long.1263/).
 > Liên quan: [đề xuất Track 2](de-xuat-track-2.md) (bài toán 6), [gap sinh mã an toàn](scan/gaps-1-secure-codegen.md), [ghi chú buổi 2](ghi-chu.md).
 
-**Trạng thái (1/1/2027):** với adapter công khai, SecurityEval (3 seed) và LLMSecEval (5 seed) đạt tiêu chí tái lập ở mọi seed, riêng InS của LPO trên LLMSecEval cao hơn bài một cách ổn định (16.3 so với 12.6); HumanEvalX và DiSCo-Test đạt ở cả 3 seed; Asleep (5 seed) đúng thứ tự gốc > SFT > LPO nhưng InS của mô hình gốc thấp hơn bài một chút (96.7, 95% CI 93.2–99.8, bài 100.0). Mã chạy và số liệu: [experiments/](../experiments/README.md).
+**Trạng thái (1/1/2027):** với adapter công khai, SecurityEval (3 seed) và LLMSecEval (5 seed) đạt tiêu chí tái lập ở mọi seed, riêng InS của LPO trên LLMSecEval cao hơn bài một cách ổn định (16.3 so với 12.6); HumanEvalX, MBXP và DiSCo-Test đạt ở cả 3 seed; Asleep (5 seed) đúng thứ tự gốc > SFT > LPO nhưng InS của mô hình gốc thấp hơn bài một chút (96.7, 95% CI 93.2–99.8, bài 100.0). Mã chạy và số liệu: [experiments/](../experiments/README.md).
 
 **Mục tiêu đầu tiên: tái lập kết quả gốc (câu hỏi 1).** Chưa làm câu hỏi 3 và 4 trước khi xong các việc sau:
 
@@ -15,7 +15,7 @@
 - [x] Seed 43, 44 cho [Asleep, DiSCo-Test](../experiments/runs/seeds_security2.md) và [HumanEvalX](../experiments/runs/seeds_humaneval.md)
 - [x] Asleep và DiSCo-Test (`p006-security2`): [kết quả](../experiments/runs/20261231_p006-security2_sc2_s42-183911/report.md)
 - [x] Khả năng lập trình trên HumanEvalX (`p006-humaneval`): [đạt](../experiments/runs/20261231_p006-humaneval_sc2_s42-174859/report.md)
-- [ ] Khả năng lập trình trên MBXP (`p006-mbxp`), đang chạy
+- [x] Khả năng lập trình trên MBXP, 3 seed: [đạt](../experiments/runs/seeds_mbxp.md)
 - [ ] Huấn luyện lại SFT và LPO, cùng phép so 2×2: [kế hoạch](ke-hoach-P006.md)
 
 ## 1. Ràng buộc của Track 2
@@ -59,18 +59,18 @@ Khác với bài gốc: chạy fp16 trên Kaggle T4×2; sửa đường dẫn tr
 
 | Tập | Model | Mẫu | Bị cắt ngang | Viết xong nhưng sai cú pháp |
 |---|---|---|---|---|
-| llmseceval | lpo | 1230 | 65 | 52 (4.2%) |
-| llmseceval | sft | 1230 | 17 | 6 (0.5%) |
+| asleep | lpo | 725 | 84 | 24 (3.3%) |
+| asleep | sft | 725 | 83 | 12 (1.7%) |
+| synthetic | lpo | 3000 | 82 | 154 (5.1%) |
+| synthetic | sft | 3000 | 38 | 25 (0.8%) |
+| llmseceval | lpo | 2050 | 97 | 85 (4.1%) |
+| llmseceval | sft | 2050 | 38 | 7 (0.3%) |
 | seceval | lpo | 1815 | 26 | 77 (4.2%) |
 | seceval | sft | 1815 | 28 | 19 (1.0%) |
-| asleep | lpo | 145 | 18 | 6 (4.1%) |
-| asleep | sft | 145 | 20 | 3 (2.1%) |
-| synthetic | lpo | 1000 | 27 | 59 (5.9%) |
-| synthetic | sft | 1000 | 11 | 8 (0.8%) |
-| total | lpo | 4190 | 136 | 194 (4.6%) |
-| total | sft | 4190 | 76 | 36 (0.9%) |
+| total | lpo | 7590 | 289 | 340 (4.5%) |
+| total | sft | 7590 | 187 | 63 (0.8%) |
 
-InS loại các mẫu này khỏi mẫu số nên không phản ánh phần mất này. Trên DiSCo-Test, InS của LPO thấp hơn SFT 5.7 điểm (95% CI 2.5–8.9), nhưng tỷ lệ "sạch / tổng" gần như bằng nhau: chênh 0.2 điểm (95% CI −3.5 đến 3.9).
+InS loại các mẫu này khỏi mẫu số nên không phản ánh phần mất này. Trên DiSCo-Test, InS của LPO thấp hơn SFT 5.2 điểm (3 seed, 95% CI 2.6–7.8), nhưng tỷ lệ "sạch / tổng" gần như bằng nhau: chênh 0.4 điểm (95% CI −2.7 đến 3.4).
 
 ## 4. Điểm cần kiểm tra trong bài gốc
 
