@@ -156,6 +156,8 @@ def test_seed_tables():
         runs = sorted((ROOT / "runs").glob(f"*_p006-{name}_sc2_s4?-*"))
         assert len(runs) >= 3
         assert seeds.seeds(runs) == (ROOT / f"runs/seeds_{name}.md").read_text()
+    runs_prompt = sorted((ROOT / "runs").glob("*_p006-seceval_sc2_s4?-*")) + sorted((ROOT / "runs").glob("20270101_p006-prompt_sc2_s4?-*"))
+    assert seeds.seeds(runs_prompt) == (ROOT / "runs/seeds_prompt.md").read_text()
     with pytest.raises(SystemExit, match="trùng"):
         seeds.seeds([runs[0], runs[0]])
     # mean 16, SD 1, n 3: 16 ± 4.303 * 1 * sqrt(4/3) = 11.0 to 21.0

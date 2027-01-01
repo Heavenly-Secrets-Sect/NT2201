@@ -81,6 +81,14 @@ def seeds(folders):
                 x = [m(da, all_) - m(db, all_) for da, db in zip(each[a], each[b])]
                 lo, hi = interval(m(pooled[a], idx) - m(pooled[b], idx))
                 out.append(f"| {label}: {a} − {b} | " + " / ".join(f"{v:.1f}" for v in x) + f" | {np.mean(x):.1f} | {lo:.1f} đến {hi:.1f} |")
+            four = ("sft", "lpo", "sft_no_thought", "lpo_no_thought")
+            if all(c in conds for c in four):
+                def extra(get, i):
+                    gain = (m(get("sft"), i) - m(get("lpo"), i)) - (m(get("sft_no_thought"), i) - m(get("lpo_no_thought"), i))
+                    return gain if label == "InS" else -gain
+                x = [extra(lambda c: each[c][j], all_) for j in range(len(got))]
+                lo, hi = interval(extra(pooled.get, idx))
+                out.append(f"| {label}: LPO lợi thêm bao nhiêu khi có Security Thought | " + " / ".join(f"{v:.1f}" for v in x) + f" | {np.mean(x):.1f} | {lo:.1f} đến {hi:.1f} |")
         out.append("")
     for ds in dict.fromkeys(k[0] for d in by_seed.values() for k in d[1]):
         got = pick(1, ds)

@@ -133,6 +133,7 @@ Mỗi session huấn luyện chạy thử trước toàn bộ quy trình (2 bư�
 | [20261231_p006-mbxp_sc2_s42-174901](runs/20261231_p006-mbxp_sc2_s42-174901/result.json) | 54af7ce | 42 | MBXP gốc và SFT, P@1: 42.5 / 48.5 (bài: 42.1 / 47.5); P@5: 58.5 / 61.5 (bài: 58.8 / 60.8). LPO hết bộ nhớ GPU ở prompt dài 905 token | **Lỗi một phần**; LPO chạy bù bằng `p006-mbxp-lpo` |
 | [20270101_p006-prompt_sc2_s42-003258](runs/20270101_p006-prompt_sc2_s42-003258/report.md) | f40e097 | 42 | InS khi đổi prompt: gốc + Security Thought / SFT bỏ / LPO bỏ: 34.2 / 38.2 / 23.6 (trùng số của v6) | Chính thức; bài không có số này |
 | [20270101_p006-prompt_sc2_s43-003258](runs/20270101_p006-prompt_sc2_s43-003258/report.md) | f40e097 | 43 | InS khi đổi prompt: gốc + Security Thought / SFT bỏ / LPO bỏ: 30.2 / 36.1 / 23.1 | Chính thức; bài không có số này |
+| [20270101_p006-prompt_sc2_s44-030553](runs/20270101_p006-prompt_sc2_s44-030553/report.md) | 3e6d935 | 44 | InS khi đổi prompt: 33.8 / 36.3 / 24.2 | Chính thức; bảng gộp 3 seed: [seeds_prompt.md](runs/seeds_prompt.md) |
 | [20261231_p006-seceval_sc2_s43-183911](runs/20261231_p006-seceval_sc2_s43-183911/report.md) | e9e4452 | 43 | SecurityEval InS: 56.4 / 31.3 / 13.7 | Chính thức; **đạt** tiêu chí tái lập |
 | [20261231_p006-prompt_sc2_s42-183911](runs/20261231_p006-prompt_sc2_s42-183911/result.json) | e9e4452 | 42 | Không dùng: cùng lỗi patch như seed 43 | **Lỗi**, chạy lại |
 

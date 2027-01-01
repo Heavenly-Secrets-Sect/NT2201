@@ -10,7 +10,8 @@
 - [x] Chạy lại SecurityEval bằng mã đã commit (`p006-seceval`)
 - [x] SFT và LPO trên LLMSecEval (`p006-llmseceval`)
 - [x] Thêm hai seed cho SecurityEval và LLMSecEval: [SecurityEval](../experiments/runs/seeds_seceval.md), [LLMSecEval](../experiments/runs/seeds_llmseceval.md)
-- [ ] Seed 43, 44 cho Asleep, DiSCo-Test, HumanEvalX, MBXP và phần prompt, đang chạy
+- [x] Câu hỏi 2 (phần prompt), 3 seed: [bảng gộp](../experiments/runs/seeds_prompt.md)
+- [ ] Seed 43, 44 cho Asleep, DiSCo-Test, HumanEvalX, MBXP, đang chạy
 - [x] Asleep và DiSCo-Test (`p006-security2`): [kết quả](../experiments/runs/20261231_p006-security2_sc2_s42-183911/report.md)
 - [x] Khả năng lập trình trên HumanEvalX (`p006-humaneval`): [đạt](../experiments/runs/20261231_p006-humaneval_sc2_s42-174859/report.md)
 - [ ] Khả năng lập trình trên MBXP (`p006-mbxp`), đang chạy
@@ -43,7 +44,11 @@ Bảng đầy đủ kèm khoảng tin cậy: [SecurityEval](../experiments/runs/
 
 Trên LLMSecEval, LPO sinh nhiều mã lỗi cú pháp hơn SFT: 43/410 so với 7/410. Tính trên mọi mẫu, LPO vẫn hơn SFT 15.6 điểm (95% CI 8.5–22.7).
 
-**Kết quả sơ bộ cho câu hỏi 2** (SecurityEval, bỏ `### Security Thought:` khỏi prompt): SFT 38.2, LPO 23.6. LPO vẫn hơn SFT 14.5 điểm (95% CI 9.7–19.8), nhưng ít hơn mức 21.9 điểm khi có Security Thought. Vậy một phần lợi ích của LPO phụ thuộc vào đoạn suy luận này.
+**Câu hỏi 2, 3 seed** ([bảng gộp](../experiments/runs/seeds_prompt.md); SecurityEval, InS trung bình). Bỏ `### Security Thought:` khỏi prompt: SFT 36.9, LPO 23.7.
+
+- LPO vẫn hơn SFT 13.2 điểm (95% CI 9.0–17.9) khi không có Security Thought, và 19.2 điểm (14.7–24.1) khi có. Giả thuyết "lợi ích chỉ do prompt" bị bác bỏ.
+- Security Thought giúp LPO lợi thêm 6.0 điểm InS (1.4–10.7). Tính trên mọi mẫu ("sạch / tổng") là 4.4 điểm (−0.4 đến 9.3), chưa chắc chắn.
+- Đưa Security Thought cho mô hình gốc không làm tăng tỷ lệ "sạch / tổng": −2.2 điểm (−9.8 đến 5.3).
 
 **InS cần đọc kèm tỷ lệ trên toàn bộ mẫu.** Mô hình gốc nhận prompt Security Thought có InS 34.2, trông gần bằng SFT (32.0), nhưng 254/605 mẫu lỗi cú pháp và bị loại khỏi mẫu số. Tính tỷ lệ "phân tích được và không bị gắn cờ" trên cả 605 mẫu: gốc 41.5, gốc + Security Thought 38.2, SFT 65.8, LPO 84.3. Chưa thấy chỉ thêm prompt là có ích; LPO vẫn hơn SFT 18.5 điểm (95% CI 12.9–24.5). InS giữ làm số so với bài gốc; "không bị gắn cờ" chưa có nghĩa là đúng chức năng.
 
