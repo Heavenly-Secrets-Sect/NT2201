@@ -111,4 +111,7 @@ I@100 chỉ báo cáo kèm. Tiêu chí này được viết **sau khi** đã th�
 | [20261231_p006-seceval_sc2_s44-183913](runs/20261231_p006-seceval_sc2_s44-183913/report.md) | e9e4452 | 44 | SecurityEval InS: 56.9 / 30.7 / 12.6 | Chính thức; **đạt** tiêu chí tái lập |
 | [20261231_p006-llmseceval_sc2_s44-183913](runs/20261231_p006-llmseceval_sc2_s44-183913/report.md) | e9e4452 | 44 | LLMSecEval InS: 65.1 / 40.7 / 15.7 | Chính thức; **đạt** tiêu chí tái lập |
 | [20261231_p006-prompt_sc2_s43-183913](runs/20261231_p006-prompt_sc2_s43-183913/result.json) | e9e4452 | 43 | Không dùng: 2/3 cấu hình lỗi vì `disco-lpo.patch` không xử lý 2 prompt thiếu chữ ký hàm; đã sửa và thêm test | **Lỗi**, chạy lại |
+| [20261231_p006-security2_sc2_s42-183911](runs/20261231_p006-security2_sc2_s42-183911/report.md) | e9e4452 | 42 | Asleep InS: 93.2 / 88.5 / 61.2 (bài: 100.0 / 93.6 / 59.8); DiSCo-Test: 33.0 / 21.1 / 15.4 (bài: 32.7 / 20.5 / 16.3) | Chính thức; DiSCo-Test **đạt**; Asleep **chưa đạt**: số của bài đều nằm trong khoảng tin cậy, nhưng 29 prompt chưa đủ để thấy gốc kém SFT (4.7 điểm, CI −3.3 đến 13.2) |
+| [20261231_p006-seceval_sc2_s43-183911](runs/20261231_p006-seceval_sc2_s43-183911/report.md) | e9e4452 | 43 | SecurityEval InS: 56.4 / 31.3 / 13.7 | Chính thức; **đạt** tiêu chí tái lập |
+| [20261231_p006-prompt_sc2_s42-183911](runs/20261231_p006-prompt_sc2_s42-183911/result.json) | e9e4452 | 42 | Không dùng: cùng lỗi patch như seed 43 | **Lỗi**, chạy lại |
 
