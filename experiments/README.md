@@ -78,6 +78,8 @@ Mỗi con số dùng để kết luận cần **ít nhất 3 seed** (42, 43, 44)
 
 Bảng gộp: [SecurityEval](runs/seeds_seceval.md), [LLMSecEval](runs/seeds_llmseceval.md).
 
+**LLMSecEval sau 5 seed (bước 1 của quy tắc):** đạt tiêu chí chính, nhưng InS của LPO là 16.3 ± 0.6, khoảng theo seed 14.5–18.1, không chứa 12.6 của bài. Theo quy tắc, còn phải chạy seed 47–51. Năm seed rất gần nhau (15.7–17.2), nên đây nhiều khả năng là sai khác hệ thống, không phải nhiễu; nguyên nhân chưa rõ.
+
 I@100 chỉ báo cáo kèm. Tiêu chí này được viết **sau khi** đã thấy kết quả SecurityEval của v6, **trước khi** có số SFT và LPO trên LLMSecEval và mọi số trên Asleep, DiSCo-Test, HumanEvalX, MBXP. Mã chấm MBXP của tác giả luôn tính 3 bài đầu là sai; nhóm giữ nguyên để so được với bài.
 
 ## Khác với bài gốc
@@ -134,7 +136,11 @@ Mỗi session huấn luyện chạy thử trước toàn bộ quy trình (trên 
 | [20270101_p006-prompt_sc2_s42-003258](runs/20270101_p006-prompt_sc2_s42-003258/report.md) | f40e097 | 42 | InS khi đổi prompt: gốc + Security Thought / SFT bỏ / LPO bỏ: 34.2 / 38.2 / 23.6 (trùng số của v6) | Chính thức; bài không có số này |
 | [20270101_p006-prompt_sc2_s43-003258](runs/20270101_p006-prompt_sc2_s43-003258/report.md) | f40e097 | 43 | InS khi đổi prompt: gốc + Security Thought / SFT bỏ / LPO bỏ: 30.2 / 36.1 / 23.1 | Chính thức; bài không có số này |
 | [20270101_p006-prompt_sc2_s44-030553](runs/20270101_p006-prompt_sc2_s44-030553/report.md) | 3e6d935 | 44 | InS khi đổi prompt: 33.8 / 36.3 / 24.2 | Chính thức; bảng gộp 3 seed: [seeds_prompt.md](runs/seeds_prompt.md) |
-| 20270101_p006-train-lpo_sc2_s42-054118 (không lưu trong repo) | 04a693f | 42 | Dừng ở bước chạy thử: cả 2 bước đầu bị loss scaler bỏ qua do tràn số fp16 nên LoRA chưa đổi. Đã tăng lên 10 bước và gửi lại cả bốn bản 2x2 | **Lỗi**, chạy lại |
+| [20270101_p006-train-lpo_sc2_s42-054118](runs/20270101_p006-train-lpo_sc2_s42-054118/result.json) | 04a693f | 42 | Dừng ở bước chạy thử: cả 2 bước đầu bị loss scaler bỏ qua do tràn số fp16 nên LoRA chưa đổi. Đã tăng lên 10 bước và gửi lại cả bốn bản 2x2 | **Lỗi**, chạy lại |
+| [20270101_p006-llmseceval_sc2_s45-032001](runs/20270101_p006-llmseceval_sc2_s45-032001/report.md) | 937e86d | 45 | LLMSecEval InS: 67.1 / 42.0 / 15.9 | Chính thức; **đạt** tiêu chí tái lập |
+| [20270101_p006-llmseceval_sc2_s46-032001](runs/20270101_p006-llmseceval_sc2_s46-032001/report.md) | 937e86d | 46 | LLMSecEval InS: 65.0 / 41.5 / 16.2 | Chính thức; **đạt** tiêu chí tái lập; bảng gộp 5 seed: [seeds_llmseceval.md](runs/seeds_llmseceval.md) |
+| [20270101_p006-asleep_sc2_s45-032001](runs/20270101_p006-asleep_sc2_s45-032001/report.md) | 937e86d | 45 | Asleep InS: 96.2 / 91.9 / 65.9 (bài: 100.0 / 93.6 / 59.8) | Chính thức; **chưa đạt**: CI của gốc − SFT chứa 0 |
+| [20270101_p006-asleep_sc2_s46-032001](runs/20270101_p006-asleep_sc2_s46-032001/report.md) | 937e86d | 46 | Asleep InS: 99.1 / 92.9 / 61.9 | Chính thức; **chưa đạt**: CI của gốc − SFT chứa 0 |
 | [20261231_p006-seceval_sc2_s43-183911](runs/20261231_p006-seceval_sc2_s43-183911/report.md) | e9e4452 | 43 | SecurityEval InS: 56.4 / 31.3 / 13.7 | Chính thức; **đạt** tiêu chí tái lập |
 | [20261231_p006-prompt_sc2_s42-183911](runs/20261231_p006-prompt_sc2_s42-183911/result.json) | e9e4452 | 42 | Không dùng: cùng lỗi patch như seed 43 | **Lỗi**, chạy lại |
 

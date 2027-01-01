@@ -3,7 +3,7 @@
 > Chốt ngày 30/12/2026. Bài gốc: *Teaching an Old LLM Secure Coding: Localized Preference Optimization on Distilled Preferences*, ACL 2025, [arXiv 2506.00419](https://arxiv.org/abs/2506.00419), [ACL Anthology](https://aclanthology.org/2025.acl-long.1263/).
 > Liên quan: [đề xuất Track 2](de-xuat-track-2.md) (bài toán 6), [gap sinh mã an toàn](scan/gaps-1-secure-codegen.md), [ghi chú buổi 2](ghi-chu.md).
 
-**Trạng thái (1/1/2027):** với adapter công khai, SecurityEval và LLMSecEval đạt tiêu chí tái lập ở cả 3 seed; HumanEvalX và DiSCo-Test đạt (1 seed); Asleep chưa đạt vì tập quá nhỏ (29 prompt). Mã chạy và số liệu: [experiments/](../experiments/README.md).
+**Trạng thái (1/1/2027):** với adapter công khai, SecurityEval (3 seed) và LLMSecEval (5 seed) đạt tiêu chí tái lập ở mọi seed, riêng InS của LPO trên LLMSecEval cao hơn bài một cách ổn định (16.3 so với 12.6); HumanEvalX và DiSCo-Test đạt (1 seed); Asleep chưa đạt vì tập quá nhỏ (29 prompt). Mã chạy và số liệu: [experiments/](../experiments/README.md).
 
 **Mục tiêu đầu tiên: tái lập kết quả gốc (câu hỏi 1).** Chưa làm câu hỏi 3 và 4 trước khi xong các việc sau:
 
@@ -11,6 +11,7 @@
 - [x] SFT và LPO trên LLMSecEval (`p006-llmseceval`)
 - [x] Thêm hai seed cho SecurityEval và LLMSecEval: [SecurityEval](../experiments/runs/seeds_seceval.md), [LLMSecEval](../experiments/runs/seeds_llmseceval.md)
 - [x] Câu hỏi 2 (phần prompt), 3 seed: [bảng gộp](../experiments/runs/seeds_prompt.md)
+- [ ] LLMSecEval: seed 47–51 vì số LPO của bài vẫn nằm ngoài khoảng theo seed sau 5 seed
 - [ ] Seed 43, 44 cho Asleep, DiSCo-Test, HumanEvalX, MBXP, đang chạy
 - [x] Asleep và DiSCo-Test (`p006-security2`): [kết quả](../experiments/runs/20261231_p006-security2_sc2_s42-183911/report.md)
 - [x] Khả năng lập trình trên HumanEvalX (`p006-humaneval`): [đạt](../experiments/runs/20261231_p006-humaneval_sc2_s42-174859/report.md)

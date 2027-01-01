@@ -1,0 +1,8 @@
+{
+ "run_id": "20270101_p006-train-lpo_sc2_s42-054118",
+ "status": "failed",
+ "errors": [
+  "RuntimeError: rehearsal: trọng số không hữu hạn hoặc có lớp LoRA không được học"
+ ],
+ "scores": []
+}
