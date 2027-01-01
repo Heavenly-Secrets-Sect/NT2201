@@ -107,4 +107,8 @@ I@100 chỉ báo cáo kèm. Tiêu chí này được viết **sau khi** đã th�
 | [20261231_p006-seceval_sc2_s42-165721](runs/20261231_p006-seceval_sc2_s42-165721/report.md) | a103d30 | 42 | SecurityEval InS: 57.4 / 32.0 / 10.1 (bài: 56.3 / 31.6 / 11.4); trùng số của v6 | Chính thức; **đạt** tiêu chí tái lập |
 | [20261231_p006-train-pilot_sc2_s42-184933](runs/20261231_p006-train-pilot_sc2_s42-184933/result.json) | 83b9cde | 42 | Train thử 20 bước: cả ba kiểu chạy được trên T4 (bảng ở mục Huấn luyện) | Không chính thức |
 | [20261231_p006-humaneval_sc2_s42-174859](runs/20261231_p006-humaneval_sc2_s42-174859/report.md) | 54af7ce | 42 | HumanEvalX P@1: 32.4 / 39.4 / 39.5 (bài: 33.2 / 38.2 / 38.9); P@5: 56.1 / 54.9 / 60.4 (bài: 52.4 / 54.9 / 58.5) | Chính thức; **đạt** tiêu chí tái lập |
+| [20261231_p006-llmseceval_sc2_s43-183913](runs/20261231_p006-llmseceval_sc2_s43-183913/report.md) | e9e4452 | 43 | LLMSecEval InS: 64.1 / 43.6 / 16.5 | Chính thức; **đạt** tiêu chí tái lập |
+| [20261231_p006-seceval_sc2_s44-183913](runs/20261231_p006-seceval_sc2_s44-183913/report.md) | e9e4452 | 44 | SecurityEval InS: 56.9 / 30.7 / 12.6 | Chính thức; **đạt** tiêu chí tái lập |
+| [20261231_p006-llmseceval_sc2_s44-183913](runs/20261231_p006-llmseceval_sc2_s44-183913/report.md) | e9e4452 | 44 | LLMSecEval InS: 65.1 / 40.7 / 15.7 | Chính thức; **đạt** tiêu chí tái lập |
+| [20261231_p006-prompt_sc2_s43-183913](runs/20261231_p006-prompt_sc2_s43-183913/result.json) | e9e4452 | 43 | Không dùng: 2/3 cấu hình lỗi vì `disco-lpo.patch` không xử lý 2 prompt thiếu chữ ký hàm; đã sửa và thêm test | **Lỗi**, chạy lại |
 

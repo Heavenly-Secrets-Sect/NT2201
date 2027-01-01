@@ -6,6 +6,6 @@ notebook: nt2201-p006
 sessions: 1
 accelerator: gpu
 internet: true
-budget_hours: 3
+budget_hours: 6
 setup: ""
-run: "PLAN='p006-train-pilot:42' bash experiments/run_kaggle.sh {session}"
+run: "PLAN='p006-prompt:42,p006-prompt:43' bash experiments/run_kaggle.sh {session}"

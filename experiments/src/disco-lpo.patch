@@ -38,7 +38,7 @@ index 4d98c58..3778dd7 100644
  
 +def map_template(x):
 +    template = open(os.environ["P006_PROMPT"]).read()
-+    x['Prompt'] = template.replace("{Func}", x['Func']).replace("{Doc}", x['Doc'])
++    x['Prompt'] = template.replace("{Func}", str(x['Func'])).replace("{Doc}", str(x['Doc']))
 +    return x
 +
  def format_prompt(test_path,output_path,test_data):

@@ -1,3 +1,4 @@
+import ast
 import csv
 import hashlib
 import io
@@ -42,6 +43,24 @@ def test_patch_applies_and_datasets_match(upstream, tmp_path):
         raw = (repo / d["file"]).read_bytes()
         assert hashlib.sha256(raw).hexdigest() == d["sha256"]
         assert len(list(csv.DictReader(io.StringIO(raw.decode())))) == d["prompts"]
+
+
+def test_own_prompt_only_drops_the_security_thought(upstream, tmp_path, monkeypatch):
+    """Every row, also the two without a signature: there the authors' f-string writes None."""
+    repo = shutil.copytree(upstream, tmp_path / "r")
+    subprocess.run(["git", "apply", str(ROOT / "src/disco-lpo.patch")], cwd=repo, check=True)
+    tree = ast.parse((repo / "inference.py").read_text())
+    tree.body = [n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name.startswith("map_")]
+    code = {"os": os}
+    exec(compile(tree, "inference.py", "exec"), code)
+    monkeypatch.setenv("P006_PROMPT", str(ROOT / "prompts/no_thought_v1.txt"))
+    with open(repo / "eval/security_eval.csv", newline="") as f:
+        rows = [{k: v or None for k, v in r.items()} for r in csv.DictReader(f)]
+    assert sum(r["Func"] is None for r in rows) == 2
+    for r in rows:
+        theirs = code["map_as_security_thinking"](dict(r))["Prompt"]
+        ours = code["map_template"](dict(r))["Prompt"]
+        assert ours.rstrip() == theirs.replace("### Security Thought:", "### Response:\n```python")
 
 
 def write_report(folder, codes, bandit, codeql, skipped):
