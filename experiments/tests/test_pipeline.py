@@ -19,6 +19,7 @@ sys.path[:0] = [str(ROOT / "src"), str(ROOT / "analysis")]
 import ci  # noqa: E402
 import report  # noqa: E402
 import score  # noqa: E402
+import seeds  # noqa: E402
 
 CONFIGS = sorted(p.stem for p in (ROOT / "configs").glob("p006-*.yaml"))
 RUNS = sorted(p.parent for p in (ROOT / "runs").glob("*/report.md"))
@@ -147,6 +148,18 @@ def test_ingest(monkeypatch, tmp_path):
 @pytest.mark.parametrize("run", RUNS, ids=lambda p: p.name)
 def test_committed_report_matches_its_data(run):
     assert report.report([run])[0] == (run / "report.md").read_text()
+
+
+def test_seed_tables():
+    """Committed tables match their data; one seed given twice is refused; the intervals are the textbook ones."""
+    for name in ("seceval", "llmseceval"):
+        runs = sorted((ROOT / "runs").glob(f"*_p006-{name}_sc2_s4?-*"))
+        assert len(runs) == 3
+        assert seeds.seeds(runs) == (ROOT / f"runs/seeds_{name}.md").read_text()
+    with pytest.raises(SystemExit, match="hai seed"):
+        seeds.seeds([runs[0], runs[0]])
+    # mean 16, SD 1, n 3: 16 ± 4.303 * 1 * sqrt(4/3) = 11.0 to 21.0
+    assert seeds.line("x", [15, 16, 17], 10, 20, 12.0) == "| x | 15.0 / 16.0 / 17.0 | 16.0 ± 1.0 | 10.0–20.0 | 11.0–21.0 | 12.0 | có | có |"
 
 
 def altered(tmp_path, edit):

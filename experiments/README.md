@@ -62,6 +62,13 @@ Với mỗi tập dữ liệu, `report.py --check` yêu cầu cả hai:
 
 Với HumanEvalX và MBXP: P@1 và P@5 của bài nằm trong khoảng tin cậy 95%.
 
+Mỗi con số dùng để kết luận cần **ít nhất 3 seed** (42, 43, 44). `python analysis/seeds.py runs/<seed 42> runs/<seed 43> runs/<seed 44>` gộp chúng và báo hai khoảng:
+
+- **95% CI** (bootstrap theo prompt): giá trị có giữ được trên bộ prompt khác không.
+- **Khoảng theo seed:** một lần chạy nữa trên cùng bộ prompt có thể rơi vào đâu. Khoảng này thêm ngày 1/1/2027, sau khi đã có số; chỉ báo cáo kèm, không đổi tiêu chí trên.
+
+Bảng gộp: [SecurityEval](runs/seeds_seceval.md), [LLMSecEval](runs/seeds_llmseceval.md).
+
 I@100 chỉ báo cáo kèm. Tiêu chí này được viết **sau khi** đã thấy kết quả SecurityEval của v6, **trước khi** có số SFT và LPO trên LLMSecEval và mọi số trên Asleep, DiSCo-Test, HumanEvalX, MBXP. Mã chấm MBXP của tác giả luôn tính 3 bài đầu là sai; nhóm giữ nguyên để so được với bài.
 
 ## Khác với bài gốc

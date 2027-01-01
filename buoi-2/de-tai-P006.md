@@ -9,7 +9,8 @@
 
 - [x] Chạy lại SecurityEval bằng mã đã commit (`p006-seceval`)
 - [x] SFT và LPO trên LLMSecEval (`p006-llmseceval`)
-- [x] Thêm ít nhất hai seed cho cả hai tập
+- [x] Thêm hai seed cho SecurityEval và LLMSecEval: [SecurityEval](../experiments/runs/seeds_seceval.md), [LLMSecEval](../experiments/runs/seeds_llmseceval.md)
+- [ ] Seed 43, 44 cho Asleep, DiSCo-Test, HumanEvalX, MBXP và phần prompt, đang chạy
 - [x] Asleep và DiSCo-Test (`p006-security2`): [kết quả](../experiments/runs/20261231_p006-security2_sc2_s42-183911/report.md)
 - [x] Khả năng lập trình trên HumanEvalX (`p006-humaneval`): [đạt](../experiments/runs/20261231_p006-humaneval_sc2_s42-174859/report.md)
 - [ ] Khả năng lập trình trên MBXP (`p006-mbxp`), đang chạy
