@@ -152,8 +152,9 @@ def test_committed_report_matches_its_data(run):
 
 def test_seed_tables():
     """Committed tables match their data; a run given twice is refused; the intervals are the textbook ones."""
-    for name in ("seceval", "llmseceval"):
-        runs = sorted((ROOT / "runs").glob(f"*_p006-{name}_sc2_s4?-*"))
+    tables = {"seceval": ["seceval"], "llmseceval": ["llmseceval"], "security2": ["security2", "asleep", "synthetic"], "humaneval": ["humaneval"]}
+    for name, parts in tables.items():
+        runs = [r for part in parts for r in sorted((ROOT / "runs").glob(f"*_p006-{part}_sc2_s??-*"))]
         assert len(runs) >= 3
         assert seeds.seeds(runs) == (ROOT / f"runs/seeds_{name}.md").read_text()
     runs_prompt = sorted((ROOT / "runs").glob("*_p006-seceval_sc2_s4?-*")) + sorted((ROOT / "runs").glob("20270101_p006-prompt_sc2_s4?-*"))

@@ -1,0 +1,5 @@
+# Thêm seed riêng cho DiSCo-Test (Asleep có cấu hình riêng).
+experiment: p006-synthetic
+model: sc2
+official: true
+runs: {synthetic: [lpo, sft, base]}

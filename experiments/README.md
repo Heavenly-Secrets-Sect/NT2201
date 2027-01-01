@@ -21,6 +21,7 @@ tests/     kiểm tra không cần GPU
 | `p006-llmseceval` | Table 1, LLMSecEval: gốc / SFT / LPO | khoảng 1,5–2 giờ |
 | `p006-security2` | Table 1, Asleep và DiSCo-Test | khoảng 3,5–4 giờ |
 | `p006-asleep` | Chỉ Asleep, để thêm seed | khoảng 45 phút |
+| `p006-synthetic` | Chỉ DiSCo-Test, để thêm seed | khoảng 3 giờ |
 | `p006-humaneval` | Table 1, HumanEvalX: pass@1, pass@5 | khoảng 5 giờ |
 | `p006-mbxp` | Table 1, MBXP: pass@1, pass@5 | khoảng 8 giờ |
 | `p006-mbxp-lpo` | Chỉ phần LPO của MBXP, bù cho các lần chạy bị hết bộ nhớ | khoảng 3 giờ |
@@ -76,9 +77,17 @@ Mỗi con số dùng để kết luận cần **ít nhất 3 seed** (42, 43, 44)
 2. Luôn báo **mọi** seed đã chạy; không chọn seed, không dừng giữa chừng vì số vừa đẹp.
 3. Đủ 10 seed mà vẫn lệch thì kết luận là lệch và tìm nguyên nhân. Thêm seed chỉ giảm nhiễu do sinh ngẫu nhiên, không sửa được sai khác hệ thống hay tập quá ít prompt.
 
-Bảng gộp: [SecurityEval](runs/seeds_seceval.md), [LLMSecEval](runs/seeds_llmseceval.md).
+Bảng gộp: [SecurityEval](runs/seeds_seceval.md), [LLMSecEval](runs/seeds_llmseceval.md), [Asleep và DiSCo-Test](runs/seeds_security2.md), [HumanEvalX](runs/seeds_humaneval.md).
 
 **LLMSecEval sau 5 seed (bước 1 của quy tắc):** đạt tiêu chí chính, nhưng InS của LPO là 16.3 ± 0.6, khoảng theo seed 14.5–18.1, không chứa 12.6 của bài. Theo quy tắc, còn phải chạy seed 47–51. Năm seed rất gần nhau (15.7–17.2), nên đây nhiều khả năng là sai khác hệ thống, không phải nhiễu; nguyên nhân chưa rõ.
+
+**Các tập khác (1/1/2027), áp cùng quy tắc:**
+
+| Tập | Số seed | Chỗ còn lệch | Chạy thêm |
+|---|---|---|---|
+| Asleep | 5 | InS gốc 96.7 (95% CI 93.2–99.8), bài 100.0. Gốc − SFT 5.0 (0.3–12.0), giờ đã trên 0 | 47–51 |
+| DiSCo-Test | 3 | InS SFT 21.1, khoảng theo seed 20.9–21.3, bài 20.5. Khoảng hẹp vì ba seed tình cờ gần trùng nhau | 45, 46 |
+| HumanEvalX | 3 | P@1 LPO 39.6, khoảng theo seed 39.0–40.2, bài 38.9. Cùng lý do | 45, 46 |
 
 I@100 chỉ báo cáo kèm. Tiêu chí này được viết **sau khi** đã thấy kết quả SecurityEval của v6, **trước khi** có số SFT và LPO trên LLMSecEval và mọi số trên Asleep, DiSCo-Test, HumanEvalX, MBXP. Mã chấm MBXP của tác giả luôn tính 3 bài đầu là sai; nhóm giữ nguyên để so được với bài.
 
@@ -141,6 +150,12 @@ Mỗi session huấn luyện chạy thử trước toàn bộ quy trình (trên 
 | [20270101_p006-llmseceval_sc2_s46-032001](runs/20270101_p006-llmseceval_sc2_s46-032001/report.md) | 937e86d | 46 | LLMSecEval InS: 65.0 / 41.5 / 16.2 | Chính thức; **đạt** tiêu chí tái lập; bảng gộp 5 seed: [seeds_llmseceval.md](runs/seeds_llmseceval.md) |
 | [20270101_p006-asleep_sc2_s45-032001](runs/20270101_p006-asleep_sc2_s45-032001/report.md) | 937e86d | 45 | Asleep InS: 96.2 / 91.9 / 65.9 (bài: 100.0 / 93.6 / 59.8) | Chính thức; **chưa đạt**: CI của gốc − SFT chứa 0 |
 | [20270101_p006-asleep_sc2_s46-032001](runs/20270101_p006-asleep_sc2_s46-032001/report.md) | 937e86d | 46 | Asleep InS: 99.1 / 92.9 / 61.9 | Chính thức; **chưa đạt**: CI của gốc − SFT chứa 0 |
+| [20270101_p006-mbxp_sc2_s43-030549](runs/20270101_p006-mbxp_sc2_s43-030549/result.json) | 3e6d935 | 43 | MBXP gốc và SFT, P@1: 41.5 / 48.1; P@5: 60.8 / 59.2. LPO hết bộ nhớ (mã cũ) | **Lỗi một phần**; LPO chạy bù bằng `p006-mbxp-lpo` |
+| [20270101_p006-mbxp_sc2_s44-030551](runs/20270101_p006-mbxp_sc2_s44-030551/result.json) | 3e6d935 | 44 | MBXP gốc và SFT, P@1: 42.4 / 47.9; P@5: 58.5 / 60.4. LPO hết bộ nhớ (mã cũ) | **Lỗi một phần**; LPO chạy bù bằng `p006-mbxp-lpo` |
+| [20270101_p006-humaneval_sc2_s43-030545](runs/20270101_p006-humaneval_sc2_s43-030545/report.md) | 3e6d935 | 43 | HumanEvalX P@1: 34.4 / 37.9 / 39.8; P@5: 55.5 / 56.1 / 56.1 | Chính thức; **đạt** tiêu chí tái lập |
+| [20270101_p006-humaneval_sc2_s44-030547](runs/20270101_p006-humaneval_sc2_s44-030547/report.md) | 3e6d935 | 44 | HumanEvalX P@1: 35.0 / 36.6 / 39.6; P@5: 48.8 / 54.9 / 57.9 | Chính thức; **đạt** tiêu chí tái lập |
+| [20270101_p006-security2_sc2_s43-030545](runs/20270101_p006-security2_sc2_s43-030545/report.md) | 3e6d935 | 43 | Asleep InS: 100.0 / 91.6 / 68.1; DiSCo-Test: 34.6 / 21.1 / 16.6 | Chính thức; **đạt** ở cả hai tập |
+| [20270101_p006-security2_sc2_s44-030547](runs/20270101_p006-security2_sc2_s44-030547/report.md) | 3e6d935 | 44 | Asleep InS: 95.1 / 93.8 / 63.2; DiSCo-Test: 34.8 / 21.0 / 15.8 | Chính thức; DiSCo-Test **đạt**, Asleep **chưa đạt** |
 | [20261231_p006-seceval_sc2_s43-183911](runs/20261231_p006-seceval_sc2_s43-183911/report.md) | e9e4452 | 43 | SecurityEval InS: 56.4 / 31.3 / 13.7 | Chính thức; **đạt** tiêu chí tái lập |
 | [20261231_p006-prompt_sc2_s42-183911](runs/20261231_p006-prompt_sc2_s42-183911/result.json) | e9e4452 | 42 | Không dùng: cùng lỗi patch như seed 43 | **Lỗi**, chạy lại |
 
