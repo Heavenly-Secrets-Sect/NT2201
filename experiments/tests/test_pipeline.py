@@ -151,12 +151,12 @@ def test_committed_report_matches_its_data(run):
 
 
 def test_seed_tables():
-    """Committed tables match their data; one seed given twice is refused; the intervals are the textbook ones."""
+    """Committed tables match their data; a run given twice is refused; the intervals are the textbook ones."""
     for name in ("seceval", "llmseceval"):
         runs = sorted((ROOT / "runs").glob(f"*_p006-{name}_sc2_s4?-*"))
-        assert len(runs) == 3
+        assert len(runs) >= 3
         assert seeds.seeds(runs) == (ROOT / f"runs/seeds_{name}.md").read_text()
-    with pytest.raises(SystemExit, match="hai seed"):
+    with pytest.raises(SystemExit, match="trùng"):
         seeds.seeds([runs[0], runs[0]])
     # mean 16, SD 1, n 3: 16 ± 4.303 * 1 * sqrt(4/3) = 11.0 to 21.0
     assert seeds.line("x", [15, 16, 17], 10, 20, 12.0) == "| x | 15.0 / 16.0 / 17.0 | 16.0 ± 1.0 | 10.0–20.0 | 11.0–21.0 | 12.0 | có | có |"
@@ -200,6 +200,33 @@ def test_utility_report(tmp_path):
     (tmp_path / "utility.csv").write_text("\n".join(rows[:-1]) + "\n")
     with pytest.raises(SystemExit, match="thiếu"):
         report.report([tmp_path])
+
+
+def test_repair_run_completes_a_failed_one(monkeypatch, tmp_path):
+    """MBXP ran out of memory on LPO: what finished is kept, LPO comes from another run of the same seed."""
+    monkeypatch.setattr(ci, "git", lambda *a: "" if a[0] == "status" else "0" * 40)
+
+    def run(name, config, seed, conds, status):
+        cfg = dict(ci.stamp(ci.load_config(config, seed)), run_id=name)
+        d = tmp_path / name
+        d.mkdir()
+        (d / "config.json").write_text(json.dumps(cfg))
+        scores = [{"dataset": "mbxp", "condition": c, "temperature": t} for c in conds for t in (0.2, 0.6)]
+        (d / "result.json").write_text(json.dumps({"status": status, "errors": ["x"], "scores": scores}))
+        (d / "samples.csv").write_text("dataset,condition\n")
+        (d / "utility.csv").write_text("\n".join(["dataset,condition,temperature,prompt,n,passed"] + [
+            f"mbxp,{c},{t},{i},5,{5 * (i < 130)}" for c in conds for t in (0.2, 0.6) for i in range(260)]) + "\n")
+        return d
+    failed = [run(f"f{s}", "p006-mbxp", s, ["sft", "base"], "failed") for s in (42, 43)]
+    repair = [run(f"r{s}", "p006-mbxp-lpo", s, ["lpo"], "complete") for s in (42, 43)]
+    with pytest.raises(SystemExit, match="chưa hoàn tất"):
+        report.report(failed[:1])
+    text = seeds.seeds(failed + repair)
+    assert all(f"| P@1, {c} | 50.0 / 50.0 | 50.0 ± 0.0 |" in text for c in ("base", "sft", "lpo"))
+    with pytest.raises(SystemExit, match="cùng cấu hình"):
+        seeds.seeds(failed + repair[:1])
+    with pytest.raises(SystemExit, match="trùng"):
+        seeds.seeds(failed + repair + repair[:1])
 
 
 def test_jobs_of_a_session(monkeypatch, tmp_path):

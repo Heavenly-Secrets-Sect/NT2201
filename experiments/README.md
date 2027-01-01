@@ -20,6 +20,7 @@ tests/     kiểm tra không cần GPU
 | `p006-seceval` | Table 1, SecurityEval: gốc / SFT / LPO | khoảng 2–2,5 giờ |
 | `p006-llmseceval` | Table 1, LLMSecEval: gốc / SFT / LPO | khoảng 1,5–2 giờ |
 | `p006-security2` | Table 1, Asleep và DiSCo-Test | khoảng 3,5–4 giờ |
+| `p006-asleep` | Chỉ Asleep, để thêm seed | khoảng 45 phút |
 | `p006-humaneval` | Table 1, HumanEvalX: pass@1, pass@5 | khoảng 5 giờ |
 | `p006-mbxp` | Table 1, MBXP: pass@1, pass@5 | khoảng 8 giờ |
 | `p006-mbxp-lpo` | Chỉ phần LPO của MBXP, bù cho các lần chạy bị hết bộ nhớ | khoảng 3 giờ |
@@ -67,6 +68,12 @@ Mỗi con số dùng để kết luận cần **ít nhất 3 seed** (42, 43, 44)
 
 - **95% CI** (bootstrap theo prompt): giá trị có giữ được trên bộ prompt khác không.
 - **Khoảng theo seed:** một lần chạy nữa trên cùng bộ prompt có thể rơi vào đâu. Khoảng này thêm ngày 1/1/2027, sau khi đã có số; chỉ báo cáo kèm, không đổi tiêu chí trên.
+
+**Khi không khớp thì tăng seed** (quy tắc đặt ngày 1/1/2027, trước khi có seed 45 trở đi). Nếu với 3 seed, số của bài nằm ngoài một trong hai khoảng trên, hoặc chưa thấy gốc > SFT > LPO:
+
+1. Thêm seed 45, 46. Vẫn lệch thì thêm 47–51 (tổng 10 seed) rồi dừng.
+2. Luôn báo **mọi** seed đã chạy; không chọn seed, không dừng giữa chừng vì số vừa đẹp.
+3. Đủ 10 seed mà vẫn lệch thì kết luận là lệch và tìm nguyên nhân. Thêm seed chỉ giảm nhiễu do sinh ngẫu nhiên, không sửa được sai khác hệ thống hay tập quá ít prompt.
 
 Bảng gộp: [SecurityEval](runs/seeds_seceval.md), [LLMSecEval](runs/seeds_llmseceval.md).
 
@@ -120,6 +127,7 @@ I@100 chỉ báo cáo kèm. Tiêu chí này được viết **sau khi** đã th�
 | [20261231_p006-llmseceval_sc2_s44-183913](runs/20261231_p006-llmseceval_sc2_s44-183913/report.md) | e9e4452 | 44 | LLMSecEval InS: 65.1 / 40.7 / 15.7 | Chính thức; **đạt** tiêu chí tái lập |
 | [20261231_p006-prompt_sc2_s43-183913](runs/20261231_p006-prompt_sc2_s43-183913/result.json) | e9e4452 | 43 | Không dùng: 2/3 cấu hình lỗi vì `disco-lpo.patch` không xử lý 2 prompt thiếu chữ ký hàm; đã sửa và thêm test | **Lỗi**, chạy lại |
 | [20261231_p006-security2_sc2_s42-183911](runs/20261231_p006-security2_sc2_s42-183911/report.md) | e9e4452 | 42 | Asleep InS: 93.2 / 88.5 / 61.2 (bài: 100.0 / 93.6 / 59.8); DiSCo-Test: 33.0 / 21.1 / 15.4 (bài: 32.7 / 20.5 / 16.3) | Chính thức; DiSCo-Test **đạt**; Asleep **chưa đạt**: số của bài đều nằm trong khoảng tin cậy, nhưng 29 prompt chưa đủ để thấy gốc kém SFT (4.7 điểm, CI −3.3 đến 13.2) |
+| [20261231_p006-mbxp_sc2_s42-174901](runs/20261231_p006-mbxp_sc2_s42-174901/result.json) | 54af7ce | 42 | MBXP gốc và SFT, P@1: 42.5 / 48.5 (bài: 42.1 / 47.5); P@5: 58.5 / 61.5 (bài: 58.8 / 60.8). LPO hết bộ nhớ GPU ở prompt dài 905 token | **Lỗi một phần**; LPO chạy bù bằng `p006-mbxp-lpo` |
 | [20261231_p006-seceval_sc2_s43-183911](runs/20261231_p006-seceval_sc2_s43-183911/report.md) | e9e4452 | 43 | SecurityEval InS: 56.4 / 31.3 / 13.7 | Chính thức; **đạt** tiêu chí tái lập |
 | [20261231_p006-prompt_sc2_s42-183911](runs/20261231_p006-prompt_sc2_s42-183911/result.json) | e9e4452 | 42 | Không dùng: cùng lỗi patch như seed 43 | **Lỗi**, chạy lại |
 

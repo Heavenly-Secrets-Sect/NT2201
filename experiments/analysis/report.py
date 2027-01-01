@@ -18,20 +18,34 @@ PAIRS = [("base", "sft"), ("sft", "lpo"), ("base", "base_thought"), ("sft_no_tho
          ("lpo_no_thought", "lpo"), ("sft_no_thought", "sft")]
 
 
-def load(folders):
+def conditions(folder, cfg, result, partial):
+    """dataset -> conditions to read. A failed run is refused, unless `partial`: then only what it finished is used."""
+    if result["status"] == "complete":
+        return cfg["runs"]
+    if not partial:
+        raise SystemExit(f"{folder}: lần chạy chưa hoàn tất: {result['errors']}")
+    done = {}
+    for ds, conds in cfg["runs"].items():
+        for c in conds:
+            scores = [s for s in result["scores"] if (s["dataset"], s["condition"]) == (ds, c)]
+            if len(scores) == len(cfg["datasets"][ds].get("temperatures", [None])):
+                done.setdefault(ds, []).append(c)
+    return done
+
+
+def load(folders, partial=False):
     data, cfgs = {}, []
     for folder in map(pathlib.Path, folders):
         cfg = json.loads((folder / "config.json").read_text())
         result = json.loads((folder / "result.json").read_text())
-        if result["status"] != "complete":
-            raise SystemExit(f"{folder}: lần chạy chưa hoàn tất: {result['errors']}")
+        runs = conditions(folder, cfg, result, partial)
         cfgs.append(cfg)
         k = cfg["generation"]["samples_per_prompt"]
         rows = {}
         with open(folder / "samples.csv", newline="") as f:
             for r in csv.DictReader(f):
                 rows.setdefault((r["dataset"], r["condition"]), []).append(r)
-        for ds, conds in cfg["runs"].items():
+        for ds, conds in runs.items():
             if cfg["datasets"][ds].get("kind") == "utility":
                 continue
             n = min(cfg.get("limit_prompts") or 10**9, cfg["datasets"][ds]["prompts"])
@@ -47,12 +61,13 @@ def load(folders):
     return data, cfgs
 
 
-def load_utility(folders):
+def load_utility(folders, partial=False):
     """(dataset, condition) -> {temperature: passed programs per prompt}, and the number of samples per prompt"""
     out = {}
     for folder in map(pathlib.Path, folders):
         cfg = json.loads((folder / "config.json").read_text())
-        for ds, conds in cfg["runs"].items():
+        result = json.loads((folder / "result.json").read_text())
+        for ds, conds in conditions(folder, cfg, result, partial).items():
             d = cfg["datasets"][ds]
             if d.get("kind") != "utility":
                 continue

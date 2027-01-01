@@ -1,0 +1,5 @@
+# Thêm seed riêng cho Asleep: 29 prompt, 3 seed chưa đủ.
+experiment: p006-asleep
+model: sc2
+official: true
+runs: {asleep: [lpo, sft, base]}

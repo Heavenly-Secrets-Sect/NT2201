@@ -1,4 +1,4 @@
-# Gộp seed 42, 43, 44
+# Gộp nhiều seed
 
 - `20261231_p006-llmseceval_sc2_s42-165719` (commit `a103d3018ff6`)
 - `20261231_p006-llmseceval_sc2_s43-183913` (commit `e9e44522df82`)
