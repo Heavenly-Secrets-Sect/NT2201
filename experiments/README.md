@@ -160,6 +160,7 @@ Mỗi session huấn luyện chạy thử trước toàn bộ quy trình (trên 
 | [20270101_p006-mbxp-lpo_sc2_s42-031750](runs/20270101_p006-mbxp-lpo_sc2_s42-031750/report.md) | 60c722e | 42 | MBXP, LPO P@1: 45.2; P@5: 61.2 (bài: 44.9; 61.9) | Chính thức; **đạt** tiêu chí tái lập |
 | [20270101_p006-mbxp-lpo_sc2_s43-031751](runs/20270101_p006-mbxp-lpo_sc2_s43-031751/report.md) | 60c722e | 43 | MBXP, LPO P@1: 45.0; P@5: 60.0 (bài: 44.9; 61.9) | Chính thức; **đạt** tiêu chí tái lập |
 | [20270101_p006-mbxp-lpo_sc2_s44-031751](runs/20270101_p006-mbxp-lpo_sc2_s44-031751/report.md) | 60c722e | 44 | MBXP, LPO P@1: 46.3; P@5: 60.4 (bài: 44.9; 61.9) | Chính thức; **đạt** tiêu chí tái lập |
+| [20270101_p006-train-sft_sc2_s42-055347](runs/20270101_p006-train-sft_sc2_s42-055347/report.md) | 04a693f | 42 | **SFT tự train**: SecurityEval InS 33.0 (bài: 31.6), LLMSecEval 42.3 (bài: 40.1); 0/592 bước bị bỏ; [so với adapter công khai](runs/20270101_p006-train-sft_sc2_s42-055347/compare.md) | Chính thức; **đạt** tiêu chí bước 1, một seed |
 | [20261231_p006-seceval_sc2_s43-183911](runs/20261231_p006-seceval_sc2_s43-183911/report.md) | e9e4452 | 43 | SecurityEval InS: 56.4 / 31.3 / 13.7 | Chính thức; **đạt** tiêu chí tái lập |
 | [20261231_p006-prompt_sc2_s42-183911](runs/20261231_p006-prompt_sc2_s42-183911/result.json) | e9e4452 | 42 | Không dùng: cùng lỗi patch như seed 43 | **Lỗi**, chạy lại |
 

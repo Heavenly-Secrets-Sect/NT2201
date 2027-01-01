@@ -48,6 +48,11 @@ Báo kèm InS như bài gốc và HumanEvalX P@1. Kết quả nào cũng dùng �
 - **Số bước bị bỏ do tràn số fp16** dưới 5% (30/593 bước). Nhiều hơn thì chỉnh cách chạy fp16 rồi train lại.
 - Không đạt: tăng seed theo [quy tắc chung](../experiments/README.md#tiêu-chí-tái-lập-được), rồi tìm nguyên nhân (fp16, batch 16 hay 32, hệ số 1 hay 0.05).
 
+## Kết quả bước 1
+
+- **SFT tự train, seed 42 (1/1/2027): đạt.** InS 33.0 trên SecurityEval (95% CI 26.8–39.4, bài 31.6) và 42.3 trên LLMSecEval (34.6–50.0, bài 40.1); không bước nào bị bỏ. Chưa thấy khác adapter công khai ([so sánh](../experiments/runs/20270101_p006-train-sft_sc2_s42-055347/compare.md)). Mới một seed train.
+- Bốn bản 2×2: đang chờ chạy.
+
 ## Khác với bài gốc
 
 - Chạy fp16, tác giả dùng bf16. SFT dùng 4-bit như tác giả; LPO không nén.
