@@ -7,7 +7,6 @@ import ast
 import collections
 import csv
 import io
-import json
 import sys
 import zipfile
 
@@ -18,8 +17,6 @@ def count(path, table):
     with zipfile.ZipFile(path) as z:
         def rows(name):
             return list(csv.DictReader(io.StringIO(z.read(name).decode())))
-        if "train" in json.loads(z.read("config.json")):
-            return
         valid = {(r["dataset"], r["condition"], int(r["prompt"]), int(r["sample"])): r["valid"] == "1" for r in rows("samples.csv")}
         for ds, cond in sorted({k[:2] for k in valid if k[1] in ("sft", "lpo")}):
             n = table[ds, cond]

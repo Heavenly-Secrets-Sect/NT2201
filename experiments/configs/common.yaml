@@ -38,3 +38,8 @@ paper:
   synthetic: {base: [32.7, 61], sft: [20.5, 35], lpo: [16.3, 26]}
   humaneval: {base: [33.2, 52.4], sft: [38.2, 54.9], lpo: [38.9, 58.5]}
   mbxp: {base: [42.1, 58.8], sft: [47.5, 60.8], lpo: [44.9, 61.9]}
+# DiSCo, chỉ dùng khi huấn luyện
+data:
+  revision: 6881a3554d1e7e28f0640119d037d3be86c57869
+  train: {file: DiSCo_train.csv, sha256: e1166c66b376706d8b3b3ec585a9df3987b2bb029252006d024e404079a8487d}
+  val: {file: DiSCo_val.csv, sha256: 6c274a017181b26ba21e13a0ac4f5a845cddf3cfe35149af2ba61b180906c48d}

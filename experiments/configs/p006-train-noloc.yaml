@@ -1,0 +1,11 @@
+# Không khoanh token, có phần giữ chức năng.
+# Một trong bốn bản của phép so 2x2: lpo, noloc, noreg, neither. Chỉ loss_type và loss_mask_val khác nhau.
+# Xuất phát từ SFT công khai của tác giả. Tên cấu hình chấm là "lpo" vì nó quyết định prompt.
+experiment: p006-train-noloc
+model: sc2
+official: true
+train:
+  script: lpo
+  args: {loss_type: simpo-kl, loss_mask_val: 0.5, beta: 10.0, gamma: 5.4, learning_rate: 1.0e-5}
+runs: {seceval: [lpo], llmseceval: [lpo], humaneval: [lpo]}
+paper: {}

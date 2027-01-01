@@ -14,7 +14,7 @@
 - [x] Asleep và DiSCo-Test (`p006-security2`): [kết quả](../experiments/runs/20261231_p006-security2_sc2_s42-183911/report.md)
 - [x] Khả năng lập trình trên HumanEvalX (`p006-humaneval`): [đạt](../experiments/runs/20261231_p006-humaneval_sc2_s42-174859/report.md)
 - [ ] Khả năng lập trình trên MBXP (`p006-mbxp`), đang chạy
-- [ ] Quyết định có huấn luyện lại SFT và LPO không; hiện chỉ dùng adapter công khai của tác giả
+- [ ] Huấn luyện lại SFT và LPO, cùng phép so 2×2: [kế hoạch](ke-hoach-P006.md)
 
 ## 1. Ràng buộc của Track 2
 

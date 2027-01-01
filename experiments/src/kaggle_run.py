@@ -123,7 +123,7 @@ def packages(requirements):
     run(["uv", "pip", "install", "-q", "-p", PY, "-r", f"{SRC}/{requirements}"], tries=4)
 
 
-def setup(cfg):
+def setup(cfg, requirements="requirements-kaggle.txt"):
     checkout(cfg)
     os.symlink("eval", f"{REPO}/datasets")  # coding_eval_analysis.py reads datasets/<name>.csv
     for name in cfg["runs"]:
@@ -131,7 +131,7 @@ def setup(cfg):
         if sha256(f"{REPO}/{d['file']}") != d["sha256"]:
             raise RuntimeError(f"{d['file']}: SHA-256 khác cấu hình")
 
-    packages("requirements-kaggle.txt")
+    packages(requirements)
     os.environ["PATH"] = f"{TMP}/venv/bin:" + os.environ["PATH"]  # report_generation.py calls `bandit`
 
     cq = cfg["codeql"]
@@ -328,11 +328,12 @@ def main():
     return int(any(codes) or len(codes) < len(cfgs))
 
 
-def run_config(cfg, everything, environment):
+def run_config(cfg, everything, environment, extra=None):
+    """`extra` goes into result.json as it is."""
     start, ready = time.time(), environment is not None
     for d in ("logs", "generations"):
         os.makedirs(f"{OUT}/{d}", exist_ok=True)
-    result = {"run_id": cfg["run_id"], "status": "failed", "errors": [], "scores": []}
+    result = {"run_id": cfg["run_id"], "status": "failed", "errors": [], "scores": [], **(extra or {})}
     rows, programs = [], []
 
     def save():

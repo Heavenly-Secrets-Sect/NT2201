@@ -98,7 +98,7 @@ def test_score_rejects_a_broken_scan(upstream, tmp_path):
 @pytest.mark.parametrize("name", CONFIGS)
 def test_config_loads(name):
     cfg = ci.load_config(name, 7)
-    assert cfg["seed"] == 7 and (cfg.get("runs") or cfg["train"]["groups"])
+    assert cfg["seed"] == 7 and cfg["runs"]
 
 
 def test_official_only_from_committed_code(monkeypatch):

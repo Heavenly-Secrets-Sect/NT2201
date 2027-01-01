@@ -1,0 +1,6 @@
+# Tự train SFT từ mô hình gốc (lệnh trong readme của tác giả), rồi chấm như Table 1.
+experiment: p006-train-sft
+model: sc2
+official: true
+train: {script: sft}
+runs: {seceval: [sft], llmseceval: [sft]}

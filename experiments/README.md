@@ -25,7 +25,8 @@ tests/     kiểm tra không cần GPU
 | `p006-mbxp` | Table 1, MBXP: pass@1, pass@5 | khoảng 8 giờ |
 | `p006-mbxp-lpo` | Chỉ phần LPO của MBXP, bù cho các lần chạy bị hết bộ nhớ | khoảng 3 giờ |
 | `p006-prompt` | Bỏ `### Security Thought:`, và đưa prompt đó cho mô hình gốc | khoảng 2–2,5 giờ |
-| `p006-train-pilot` | Train thử SFT và LPO 20 bước: đo bộ nhớ và thời gian trên T4 | khoảng 45 phút |
+| `p006-train-sft` | Tự train SFT, chấm SecurityEval và LLMSecEval | khoảng 11 giờ |
+| `p006-train-{lpo,noloc,noreg,neither}` | Phép so 2×2 ([kế hoạch](../buoi-2/ke-hoach-P006.md)): train một bản, chấm SecurityEval, LLMSecEval, HumanEvalX | khoảng 10,5 giờ mỗi bản |
 
 Thời gian GPU ước tính từ lần chạy v6. Kaggle cấp 30 giờ GPU mỗi tuần; xem còn bao nhiêu bằng `kaggle quota`.
 
@@ -100,7 +101,9 @@ I@100 chỉ báo cáo kèm. Tiêu chí này được viết **sau khi** đã th�
 - 17,3% cặp có một phía không có token nào được khoanh. Khi đó `get_batch_logps` lấy trung bình cả câu trả lời ở phía đó.
 - Phép so 2×2 không cần sửa loss: `--loss_type simpo-kl` hoặc `simpo` (có hoặc không có phần giữ chức năng), `--loss_mask_val 0.999999` hoặc `0.5` (có hoặc không khoanh token). Đã chạy thử cả bốn ô với mô hình tí hon.
 
-Đo trên T4 (20 bước, ngoại suy ra 593 bước; chưa tính cài đặt khoảng 5–10 phút):
+Mỗi session huấn luyện chạy thử trước toàn bộ quy trình (2 bước trên các mẫu dài nhất, 2 prompt), rồi train, rồi chấm. Ngoài zip kết quả còn có `adapter_<mã>.zip` chứa trọng số LoRA; không đưa vào Git.
+
+Đo trên T4 (cấu hình `p006-train-pilot` ở commit 83b9cde, 20 bước, ngoại suy ra 593 bước; chưa tính cài đặt khoảng 5–10 phút):
 
 | Kiểu | GPU | Bộ nhớ cao nhất | Giây/bước | Train đủ | Bước bị bỏ do tràn số fp16 |
 |---|---|---|---|---|---|

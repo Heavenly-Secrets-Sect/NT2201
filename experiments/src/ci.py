@@ -61,10 +61,11 @@ def session(jobs, tmp=pathlib.Path("/kaggle/temp/p006")):
 
 
 def ingest(path):
+    if pathlib.Path(path).name.startswith("adapter_"):
+        raise SystemExit(f"{path}: đây là trọng số, không phải kết quả")
     with zipfile.ZipFile(path) as z:
         names = set(z.namelist())
-        needed = KEEP[:2] if b'"train"' in z.read("config.json") else KEEP[:3]
-        missing = [f for f in needed if f not in names]  # runs before 2027-01-01 have no utility.csv
+        missing = [f for f in KEEP[:3] if f not in names]  # runs before 2027-01-01 have no utility.csv
         if missing:
             raise SystemExit(f"{path}: thiếu {missing}; xem logs/ trong zip")
         files = {f: z.read(f).decode() for f in KEEP if f in names}

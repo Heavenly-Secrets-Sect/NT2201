@@ -1,6 +1,6 @@
 """Run one of the authors' training scripts unchanged on Kaggle's T4s: train_shim.py <sft.py|pref_op.py> <its arguments>.
 
-$P006_TRAIN (JSON) = {"quant": bool, "max_steps": int or null, "metrics": path}. What changes, and nothing else:
+$P006_TRAIN (JSON) = {"quant": bool, "max_steps": int or null, "metrics": path, "seed": int}. What changes, and nothing else:
 - fp16 with loss scaling instead of bf16, which the T4 only emulates; the LoRA weights stay in float32
 - "quant": 4-bit nf4 (what the authors use for SFT) so that one T4 is enough; otherwise the model spans all visible GPUs
 - no evaluation, checkpoints or wandb while training
@@ -53,7 +53,7 @@ def lora(original):
 def arguments(original):
     def init(self, *a, **kw):
         kw.pop("evaluation_strategy", None)
-        kw.update(eval_strategy="no", save_strategy="no", report_to=[], fp16=GPU, bf16=False, use_cpu=not GPU, logging_steps=1)
+        kw.update(eval_strategy="no", save_strategy="no", report_to=[], fp16=GPU, bf16=False, seed=OPT["seed"], use_cpu=not GPU, logging_steps=1)
         if not GPU:
             kw["optim"] = "adamw_torch"
         if OPT["max_steps"]:
@@ -103,5 +103,6 @@ import trl  # noqa: E402  after the patches, because it copies peft.get_peft_mod
 wrap(trl.CPOConfig, "__init__", arguments)
 sys.modules["utils"] = types.SimpleNamespace(find_all_linear_names=None, print_trainable_parameters=lambda m: m.print_trainable_parameters())
 sys.argv = sys.argv[1:]
+transformers.set_seed(OPT["seed"])  # sft.py creates the LoRA weights before any seed is set
 sys.path.insert(0, os.getcwd())
 runpy.run_path(sys.argv[0], run_name="__main__")

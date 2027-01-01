@@ -181,7 +181,7 @@ def report(folders):
     lines += more
     failures += bad
     # table 1 needs all three models; other experiments have no published number to match
-    checkable = any(all((ds, c) in data for c in ("base", "sft", "lpo")) for ds in cfg["paper"]) or bool(utility)
+    checkable = any(all((ds, c) in data for c in ("base", "sft", "lpo")) for ds in cfg["paper"]) or any(ds in cfg["paper"] for ds, _, _ in utility)
     if any(c.get("limit_prompts") for c in cfgs):
         lines.append("**Tái lập:** không đánh giá (chạy thử).")
         failures = []
