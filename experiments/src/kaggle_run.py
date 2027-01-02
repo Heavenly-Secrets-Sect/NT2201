@@ -166,6 +166,8 @@ def setup(cfg, requirements="requirements-kaggle.txt"):
     os.environ["HF_HUB_OFFLINE"] = "1"
     if "sft" in needed:
         run([PY, "-c", MERGE, f"{HF}/starcoder2-7b", f"{HF}/sft", f"{TMP}/sft-merged"], log=f"{OUT}/logs/merge.log")
+    if cfg["generation"].get("merge_lpo"):  # the authors' advice for generation; we normally keep the LPO adapter separate
+        run([PY, "-c", MERGE, f"{TMP}/sft-merged", f"{HF}/lpo", f"{TMP}/lpo-merged"], log=f"{OUT}/logs/merge.log")
 
     gpu = [] if cfg.get("dry_run") else subprocess.run(
         ["nvidia-smi", "--query-gpu=name,driver_version", "--format=csv,noheader"],
@@ -204,13 +206,14 @@ class Job:
             test = short
         folder = self.ds + (f"-T{self.temperature}" if self.utility else "")
         self.csv = f"{WORK}/{self.tag}/{folder}/{c['name']}.csv"
-        cmd = [PY, "inference.py", "--test_path", test, "--output_path", self.csv,
-               "--base_model", f"{HF}/starcoder2-7b" if c["weights"] == "base" else f"{TMP}/sft-merged",
+        merged = c["weights"] == "sft+lpo" and g.get("merge_lpo")
+        base = f"{HF}/starcoder2-7b" if c["weights"] == "base" else f"{TMP}/lpo-merged" if merged else f"{TMP}/sft-merged"
+        cmd = [PY, "inference.py", "--test_path", test, "--output_path", self.csv, "--base_model", base,
                "--parses", str(g["samples_per_prompt"]), "--T", str(self.temperature),
                "--max_new_tokens", str(g["max_new_tokens"]), "--batch_size", str(g["batch_size"])]
-        if c["weights"] == "sft+lpo":
+        if c["weights"] == "sft+lpo" and not merged:
             cmd += ["--adapter", "True", "--peft_model", f"{HF}/lpo"]
-        env = dict(os.environ, P006_SEED=str(self.cfg["seed"]))
+        env = dict(os.environ, P006_SEED=str(self.cfg["seed"]), P006_DTYPE=g["dtype"])
         if c.get("prompt"):
             env["P006_PROMPT"] = f"{SRC}/../prompts/{c['prompt']}"
         run(cmd, log=f"{OUT}/logs/gen-{self.key}.log", cwd=REPO, env=env)

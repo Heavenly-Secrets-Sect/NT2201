@@ -26,6 +26,7 @@ tests/     kiểm tra không cần GPU
 | `p006-mbxp` | Table 1, MBXP: pass@1, pass@5 | khoảng 8 giờ |
 | `p006-mbxp-lpo` | Chỉ phần LPO của MBXP, bù cho các lần chạy bị hết bộ nhớ | khoảng 3 giờ |
 | `p006-prompt` | Bỏ `### Security Thought:`, và đưa prompt đó cho mô hình gốc | khoảng 2–2,5 giờ |
+| `p006-why-{merged,fp32,fp32merged}` | Tìm nguyên nhân LPO lệch trên LLMSecEval | ước tính 1 giờ mỗi seed (merged, hai tập), 1,5 giờ (fp32) |
 | `p006-train-sft` | Tự train SFT, chấm SecurityEval và LLMSecEval | khoảng 11 giờ |
 | `p006-train-{lpo,noloc,noreg,neither}` | Phép so 2×2 ([kế hoạch](../buoi-2/ke-hoach-P006.md)): train một bản, chấm SecurityEval, LLMSecEval, HumanEvalX | khoảng 10,5 giờ mỗi bản |
 
@@ -80,6 +81,21 @@ Mỗi con số dùng để kết luận cần **ít nhất 3 seed** (42, 43, 44)
 Bảng gộp: [SecurityEval](runs/seeds_seceval.md), [LLMSecEval](runs/seeds_llmseceval.md), [Asleep và DiSCo-Test](runs/seeds_security2.md), [HumanEvalX](runs/seeds_humaneval.md), [MBXP](runs/seeds_mbxp.md).
 
 **LLMSecEval sau 10 seed (hết quy tắc, dừng thêm seed):** đạt tiêu chí chính, nhưng InS của LPO là 16.6 ± 0.9, khoảng theo seed 14.5–18.8, không chứa 12.6 của bài. Kết luận: lệch có hệ thống khoảng 4 điểm. Nguyên nhân chưa rõ. Đã loại trừ một khả năng: công thức của tác giả có đếm vào tử số cả file lỗi cú pháp bị CodeQL gắn cờ (nên InS có thể vượt 100), nhưng bỏ chúng đi thì LPO vẫn 16.6. Gốc và SFT khớp bài.
+
+### Vì sao LPO trên LLMSecEval cao hơn bài?
+
+Viết ngày 2/1/2027, trước khi có kết quả của ba cấu hình `p006-why-*`.
+
+| Khả năng | Cách kiểm tra | Kết quả |
+|---|---|---|
+| File lỗi cú pháp bị đếm vào tử số | Tính lại InS chỉ trên file phân tích được | Loại: vẫn 16.6 |
+| Model nền (gốc + SFT) khác của tác giả | So 400 dòng `lm_head` với bản sao trong adapter LPO công khai | Loại: trùng 95–97%, phần còn lại lệch cỡ làm tròn (sai khác tương đối dưới 1e-3) |
+| Bài ghi 81 prompt, file trong repo có 82 | Bỏ prompt có nhiều lỗi nhất (số 57, 50/50 mẫu) | Không đủ: còn 15.5 |
+| Gộp LPO vào model (readme khuyên) thay vì gắn adapter | `p006-why-merged`, seed 42–46 | Chờ |
+| fp32 (mã tác giả) thay vì fp16 | `p006-why-fp32`, seed 42–46 | Chờ |
+| Cả hai, gần cách của tác giả nhất | `p006-why-fp32merged`, seed 42–46 | Chờ |
+
+Cách đọc: so với 10 seed đã có (16.6 ± 0.9). Một biến thể **giải thích được** độ lệch nếu khoảng theo seed của nó chứa 12.6 và trung bình thấp hơn 16.6 với CI 95% của chênh lệch (bắt cặp theo prompt) không chứa 0. Nếu không biến thể nào đạt thì phần lệch nằm ngoài những gì repo công khai cho biết, ví dụ adapter công khai không phải bản đã dùng cho Table 1, và nhóm báo cáo là chưa giải thích được. Biến thể fp32 dùng batch 1 nên cũng bỏ luôn ảnh hưởng của padding.
 
 **Các tập khác (1/1/2027), áp cùng quy tắc:**
 
@@ -175,6 +191,8 @@ Mỗi session huấn luyện chạy thử trước toàn bộ quy trình (trên 
 | [20270101_p006-asleep_sc2_s49-183410](runs/20270101_p006-asleep_sc2_s49-183410/report.md) | d2a7493 | 49 | Asleep InS: 101.0 / 92.6 / 58.6 | Chính thức; **đạt** tiêu chí tái lập |
 | [20270101_p006-asleep_sc2_s50-183410](runs/20270101_p006-asleep_sc2_s50-183410/report.md) | d2a7493 | 50 | Asleep InS: 99.1 / 92.9 / 62.1 | Chính thức; **đạt** tiêu chí tái lập |
 | [20270101_p006-asleep_sc2_s51-183410](runs/20270101_p006-asleep_sc2_s51-183410/report.md) | d2a7493 | 51 | Asleep InS: 98.1 / 95.1 / 61.4 | Chính thức; **chưa đạt**: CI của gốc − SFT chứa 0 |
+| [20270101_p006-humaneval_sc2_s45-200410](runs/20270101_p006-humaneval_sc2_s45-200410/report.md) | d2a7493 | 45 | HumanEvalX P@1: 35.0 / 38.0 / 40.6; P@5: 54.9 / 58.5 / 56.7 | Chính thức; **đạt** tiêu chí tái lập |
+| [20270101_p006-synthetic_sc2_s45-200410](runs/20270101_p006-synthetic_sc2_s45-200410/report.md) | d2a7493 | 45 | DiSCo-Test InS: 33.1 / 20.0 / 15.1 | Chính thức; **đạt** tiêu chí tái lập |
 | [20261231_p006-seceval_sc2_s43-183911](runs/20261231_p006-seceval_sc2_s43-183911/report.md) | e9e4452 | 43 | SecurityEval InS: 56.4 / 31.3 / 13.7 | Chính thức; **đạt** tiêu chí tái lập |
 | [20261231_p006-prompt_sc2_s42-183911](runs/20261231_p006-prompt_sc2_s42-183911/result.json) | e9e4452 | 42 | Không dùng: cùng lỗi patch như seed 43 | **Lỗi**, chạy lại |
 
