@@ -51,7 +51,20 @@ Báo kèm InS như bài gốc và HumanEvalX P@1. Kết quả nào cũng dùng �
 ## Kết quả bước 1
 
 - **SFT tự train, seed 42 (1/1/2027): đạt.** InS 33.0 trên SecurityEval (95% CI 26.8–39.4, bài 31.6) và 42.3 trên LLMSecEval (34.6–50.0, bài 40.1); không bước nào bị bỏ. Chưa thấy khác adapter công khai ([so sánh](../experiments/runs/20270101_p006-train-sft_sc2_s42-055347/compare.md)). Mới một seed train.
-- Bốn bản 2×2: đang chờ chạy.
+- **LPO tự train, seed 42 (2/1/2027): chưa đạt.** SecurityEval 13.8 (95% CI 9.6–18.4, bài 11.4) khớp; LLMSecEval 21.6 (14.9–28.7) không chứa 12.6 của bài, và cao hơn adapter công khai 5.3 điểm (1.8–8.9). Vẫn thấp hơn hẳn SFT. Chỉ 7/593 bước bị bỏ (1.2%). Theo tiêu chí, thêm seed train 43, 44 trước khi sang bước 2.
+- **Bốn bản 2×2, seed 42, cùng learning rate 1e-5** ([bảng](../experiments/runs/arms_s42.md)). Chỉ thăm dò: một seed, và chưa dò learning rate riêng cho từng bản.
+
+| Gộp SecurityEval và LLMSecEval, 1015 mẫu | `lpo` | `noloc` | `noreg` | `neither` |
+|---|---|---|---|---|
+| Sạch / tổng | 77.9 | 59.8 | 43.8 | 0.0 |
+| Viết xong nhưng sai cú pháp | 4.9 | 12.7 | 13.9 | 0.0 |
+| Không có khối code | 0.0 | 0.0 | 30.9 | 100.0 |
+| HumanEvalX P@1 | 43.5 | 42.6 | 10.7 | 3.7 |
+
+  - H1: `lpo` hơn `noloc` 18.1 điểm "sạch / tổng" (13.9–22.4), đúng chiều dự đoán.
+  - H2: **ngược chiều.** `lpo` sai cú pháp ít hơn `noloc` 7.8 điểm (4.8–10.7). Việc khoanh token không phải nguyên nhân LPO sai cú pháp nhiều hơn SFT.
+  - Bỏ phần giữ chức năng (`noreg`): InS giảm nhưng khả năng lập trình sụp, cùng chiều với Table 3 của bài. InS 4.2 / 6.1 ở đây gây hiểu nhầm, vì hơn nửa số mẫu bị loại khỏi mẫu số.
+  - Dòng "w/o localization" của bài là SimPO, tức bỏ cả khoanh token lẫn phần giữ chức năng (và đổi β, γ). Ở cùng siêu tham số, `neither` hỏng hẳn còn `noloc` thì không, nên một phần thiệt hại bài quy cho khoanh token có thể đến từ phần giữ chức năng. Cần learning rate riêng cho từng bản mới kết luận được.
 
 ## Khác với bài gốc
 

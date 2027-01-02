@@ -3,9 +3,9 @@
 # Kaggle cho session chạy tới 12 giờ kể cả khi hết quota giữa chừng, nên hãy gộp việc cho gần đủ giờ. `sessions` phải bằng số mục (có test kiểm tra).
 # Tài khoản: để bot tự chọn (bỏ trống ô `accounts`).
 notebook: nt2201-p006
-sessions: 3
+sessions: 4
 accelerator: gpu
 internet: true
 budget_hours: 11.5
 setup: ""
-run: "PLAN='p006-llmseceval:47,p006-asleep:47,p006-llmseceval:48,p006-asleep:48,p006-llmseceval:49,p006-asleep:49,p006-llmseceval:50,p006-asleep:50,p006-llmseceval:51,p006-asleep:51 p006-humaneval:45,p006-synthetic:45 p006-humaneval:46,p006-synthetic:46' bash experiments/run_kaggle.sh {session}"
+run: "PLAN='p006-train-lpo:43 p006-train-lpo:44 p006-train-sft:43 p006-train-sft:44' bash experiments/run_kaggle.sh {session}"
