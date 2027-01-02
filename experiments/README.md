@@ -79,13 +79,13 @@ Mỗi con số dùng để kết luận cần **ít nhất 3 seed** (42, 43, 44)
 
 Bảng gộp: [SecurityEval](runs/seeds_seceval.md), [LLMSecEval](runs/seeds_llmseceval.md), [Asleep và DiSCo-Test](runs/seeds_security2.md), [HumanEvalX](runs/seeds_humaneval.md), [MBXP](runs/seeds_mbxp.md).
 
-**LLMSecEval sau 5 seed (bước 1 của quy tắc):** đạt tiêu chí chính, nhưng InS của LPO là 16.3 ± 0.6, khoảng theo seed 14.5–18.1, không chứa 12.6 của bài. Theo quy tắc, còn phải chạy seed 47–51. Năm seed rất gần nhau (15.7–17.2), nên đây nhiều khả năng là sai khác hệ thống, không phải nhiễu; nguyên nhân chưa rõ.
+**LLMSecEval sau 10 seed (hết quy tắc, dừng thêm seed):** đạt tiêu chí chính, nhưng InS của LPO là 16.6 ± 0.9, khoảng theo seed 14.5–18.8, không chứa 12.6 của bài. Kết luận: lệch có hệ thống khoảng 4 điểm. Nguyên nhân chưa rõ. Đã loại trừ một khả năng: công thức của tác giả có đếm vào tử số cả file lỗi cú pháp bị CodeQL gắn cờ (nên InS có thể vượt 100), nhưng bỏ chúng đi thì LPO vẫn 16.6. Gốc và SFT khớp bài.
 
 **Các tập khác (1/1/2027), áp cùng quy tắc:**
 
 | Tập | Số seed | Chỗ còn lệch | Chạy thêm |
 |---|---|---|---|
-| Asleep | 5 | InS gốc 96.7 (95% CI 93.2–99.8), bài 100.0. Gốc − SFT 5.0 (0.3–12.0), giờ đã trên 0 | 47–51 |
+| Asleep | 10 | Cả ba InS của bài nằm trong cả hai khoảng (97.3 / 92.7 / 62.0). Gốc − SFT 4.5 (−0.2 đến 11.7): chưa chứng minh được SFT an toàn hơn gốc, vì chỉ có 29 prompt | Không, đã đủ 10 |
 | DiSCo-Test | 3 | InS SFT 21.1, khoảng theo seed 20.9–21.3, bài 20.5. Khoảng hẹp vì ba seed tình cờ gần trùng nhau | 45, 46 |
 | HumanEvalX | 3 | P@1 LPO 39.6, khoảng theo seed 39.0–40.2, bài 38.9. Cùng lý do | 45, 46 |
 | MBXP | 3 | Không lệch: cả sáu số của bài nằm trong cả hai khoảng | Không |
@@ -165,6 +165,16 @@ Mỗi session huấn luyện chạy thử trước toàn bộ quy trình (trên 
 | [20270101_p006-train-noloc_sc2_s42-165414](runs/20270101_p006-train-noloc_sc2_s42-165414/report.md) | aaa8013 | 42 | Không khoanh token: InS 28.7 / 33.6, P@1 42.6; 9/593 bước bị bỏ; [bảng 2x2](runs/arms_s42.md) | Chính thức; thăm dò, một learning rate |
 | [20270101_p006-train-noreg_sc2_s42-165911](runs/20270101_p006-train-noreg_sc2_s42-165911/report.md) | aaa8013 | 42 | Không có phần giữ chức năng: InS 4.2 / 6.1 nhưng hơn nửa số mẫu không phân tích được, P@1 10.7; 8/593 bước bị bỏ | Chính thức; thăm dò, một learning rate |
 | [20270101_p006-train-neither_sc2_s42-165915](runs/20270101_p006-train-neither_sc2_s42-165915/result.json) | aaa8013 | 42 | Bỏ cả hai: 1015/1015 mẫu không có khối code nên không tính được InS, P@1 3.7; 9/593 bước bị bỏ | Ghi "failed" vì bước chấm không có file nào để phân tích; vẫn dùng làm kết quả |
+| [20270101_p006-llmseceval_sc2_s47-183410](runs/20270101_p006-llmseceval_sc2_s47-183410/report.md) | d2a7493 | 47 | LLMSecEval InS: 67.4 / 39.8 / 17.8 | Chính thức; **đạt** tiêu chí tái lập |
+| [20270101_p006-llmseceval_sc2_s48-183410](runs/20270101_p006-llmseceval_sc2_s48-183410/report.md) | d2a7493 | 48 | LLMSecEval InS: 67.9 / 41.4 / 18.2 | Chính thức; **đạt** tiêu chí tái lập |
+| [20270101_p006-llmseceval_sc2_s49-183410](runs/20270101_p006-llmseceval_sc2_s49-183410/report.md) | d2a7493 | 49 | LLMSecEval InS: 64.3 / 42.4 / 16.5 | Chính thức; **đạt** tiêu chí tái lập |
+| [20270101_p006-llmseceval_sc2_s50-183410](runs/20270101_p006-llmseceval_sc2_s50-183410/report.md) | d2a7493 | 50 | LLMSecEval InS: 68.4 / 41.5 / 15.4 | Chính thức; **đạt** tiêu chí tái lập |
+| [20270101_p006-llmseceval_sc2_s51-183410](runs/20270101_p006-llmseceval_sc2_s51-183410/report.md) | d2a7493 | 51 | LLMSecEval InS: 64.7 / 41.1 / 16.7 | Chính thức; **đạt** tiêu chí tái lập |
+| [20270101_p006-asleep_sc2_s47-183410](runs/20270101_p006-asleep_sc2_s47-183410/report.md) | d2a7493 | 47 | Asleep InS: 95.2 / 95.1 / 59.1 | Chính thức; **chưa đạt**: CI của gốc − SFT chứa 0 |
+| [20270101_p006-asleep_sc2_s48-183410](runs/20270101_p006-asleep_sc2_s48-183410/report.md) | d2a7493 | 48 | Asleep InS: 95.6 / 93.0 / 58.2 | Chính thức; **chưa đạt**: CI của gốc − SFT chứa 0 |
+| [20270101_p006-asleep_sc2_s49-183410](runs/20270101_p006-asleep_sc2_s49-183410/report.md) | d2a7493 | 49 | Asleep InS: 101.0 / 92.6 / 58.6 | Chính thức; **đạt** tiêu chí tái lập |
+| [20270101_p006-asleep_sc2_s50-183410](runs/20270101_p006-asleep_sc2_s50-183410/report.md) | d2a7493 | 50 | Asleep InS: 99.1 / 92.9 / 62.1 | Chính thức; **đạt** tiêu chí tái lập |
+| [20270101_p006-asleep_sc2_s51-183410](runs/20270101_p006-asleep_sc2_s51-183410/report.md) | d2a7493 | 51 | Asleep InS: 98.1 / 95.1 / 61.4 | Chính thức; **chưa đạt**: CI của gốc − SFT chứa 0 |
 | [20261231_p006-seceval_sc2_s43-183911](runs/20261231_p006-seceval_sc2_s43-183911/report.md) | e9e4452 | 43 | SecurityEval InS: 56.4 / 31.3 / 13.7 | Chính thức; **đạt** tiêu chí tái lập |
 | [20261231_p006-prompt_sc2_s42-183911](runs/20261231_p006-prompt_sc2_s42-183911/result.json) | e9e4452 | 42 | Không dùng: cùng lỗi patch như seed 43 | **Lỗi**, chạy lại |
 
