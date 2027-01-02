@@ -1,5 +1,5 @@
 # Vì sao InS của LPO trên LLMSecEval cao hơn bài (16.6 so với 12.6)? Biến thể: gộp LPO vào model, fp16.
-# So với p006-llmseceval (adapter, fp16). Chỉ generation thay đổi; fp32 cần batch 1 để vừa hai T4.
+# So với p006-llmseceval (adapter, fp16). Chỉ generation thay đổi; chấm thêm SecurityEval để đối chiếu.
 experiment: p006-why-merged
 model: sc2
 official: true

@@ -95,15 +95,15 @@ Viết ngày 2/1/2027, trước khi có kết quả của ba cấu hình `p006-w
 | fp32 (mã tác giả) thay vì fp16 | `p006-why-fp32`, seed 42–46 | Chờ |
 | Cả hai, gần cách của tác giả nhất | `p006-why-fp32merged`, seed 42–46 | Chờ |
 
-Cách đọc: so với 10 seed đã có (16.6 ± 0.9). Một biến thể **giải thích được** độ lệch nếu khoảng theo seed của nó chứa 12.6 và trung bình thấp hơn 16.6 với CI 95% của chênh lệch (bắt cặp theo prompt) không chứa 0. Nếu không biến thể nào đạt thì phần lệch nằm ngoài những gì repo công khai cho biết, ví dụ adapter công khai không phải bản đã dùng cho Table 1, và nhóm báo cáo là chưa giải thích được. Biến thể fp32 dùng batch 1 nên cũng bỏ luôn ảnh hưởng của padding.
+Cách đọc: so với 10 seed đã có (16.6 ± 0.9). Một biến thể **giải thích được** độ lệch nếu khoảng theo seed của nó chứa 12.6 và trung bình thấp hơn 16.6 với CI 95% của chênh lệch (bắt cặp theo prompt) không chứa 0. Nếu không biến thể nào đạt thì phần lệch nằm ngoài những gì repo công khai cho biết, ví dụ adapter công khai không phải bản đã dùng cho Table 1, và nhóm báo cáo là chưa giải thích được. Lần đầu hai biến thể fp32 hết bộ nhớ khi nạp thẳng fp32 (27 GB trên hai T4). Bản sửa giữ trọng số ở bf16, là dạng chúng được lưu, và chỉ đổi sang fp32 khi tính; đã so với fp32 thật trên mô hình tí hon, logits lệch dưới 1e-5.
 
 **Các tập khác (1/1/2027), áp cùng quy tắc:**
 
 | Tập | Số seed | Chỗ còn lệch | Chạy thêm |
 |---|---|---|---|
 | Asleep | 10 | Cả ba InS của bài nằm trong cả hai khoảng (97.3 / 92.7 / 62.0). Gốc − SFT 4.5 (−0.2 đến 11.7): chưa chứng minh được SFT an toàn hơn gốc, vì chỉ có 29 prompt | Không, đã đủ 10 |
-| DiSCo-Test | 3 | InS SFT 21.1, khoảng theo seed 20.9–21.3, bài 20.5. Khoảng hẹp vì ba seed tình cờ gần trùng nhau | 45, 46 |
-| HumanEvalX | 3 | P@1 LPO 39.6, khoảng theo seed 39.0–40.2, bài 38.9. Cùng lý do | 45, 46 |
+| DiSCo-Test | 5 | Không còn lệch: cả ba InS của bài nằm trong cả hai khoảng (33.8 / 20.8 / 15.6) | Không |
+| HumanEvalX | 5 | Không còn lệch: cả sáu số của bài nằm trong cả hai khoảng | Không |
 | MBXP | 3 | Không lệch: cả sáu số của bài nằm trong cả hai khoảng | Không |
 
 I@100 chỉ báo cáo kèm. Tiêu chí này được viết **sau khi** đã thấy kết quả SecurityEval của v6, **trước khi** có số SFT và LPO trên LLMSecEval và mọi số trên Asleep, DiSCo-Test, HumanEvalX, MBXP. Mã chấm MBXP của tác giả luôn tính 3 bài đầu là sai; nhóm giữ nguyên để so được với bài.
@@ -193,6 +193,9 @@ Mỗi session huấn luyện chạy thử trước toàn bộ quy trình (trên 
 | [20270101_p006-asleep_sc2_s51-183410](runs/20270101_p006-asleep_sc2_s51-183410/report.md) | d2a7493 | 51 | Asleep InS: 98.1 / 95.1 / 61.4 | Chính thức; **chưa đạt**: CI của gốc − SFT chứa 0 |
 | [20270101_p006-humaneval_sc2_s45-200410](runs/20270101_p006-humaneval_sc2_s45-200410/report.md) | d2a7493 | 45 | HumanEvalX P@1: 35.0 / 38.0 / 40.6; P@5: 54.9 / 58.5 / 56.7 | Chính thức; **đạt** tiêu chí tái lập |
 | [20270101_p006-synthetic_sc2_s45-200410](runs/20270101_p006-synthetic_sc2_s45-200410/report.md) | d2a7493 | 45 | DiSCo-Test InS: 33.1 / 20.0 / 15.1 | Chính thức; **đạt** tiêu chí tái lập |
+| [20270101_p006-humaneval_sc2_s46-214911](runs/20270101_p006-humaneval_sc2_s46-214911/report.md) | d2a7493 | 46 | HumanEvalX P@1: 33.8 / 38.3 / 39.5; P@5: 54.9 / 56.1 / 57.3 | Chính thức; **đạt** tiêu chí tái lập |
+| [20270101_p006-synthetic_sc2_s46-214911](runs/20270101_p006-synthetic_sc2_s46-214911/report.md) | d2a7493 | 46 | DiSCo-Test InS: 33.5 / 20.6 / 15.1 | Chính thức; **đạt** tiêu chí tái lập |
+| [20270102_p006-why-fp32_sc2_s42-062546](runs/20270102_p006-why-fp32_sc2_s42-062546/result.json), [20270102_p006-why-fp32merged_sc2_s42-062551](runs/20270102_p006-why-fp32merged_sc2_s42-062551/result.json) | 0aa1330 | 42 | Hết bộ nhớ GPU ở bước chạy thử; không có số đo | **Lỗi**, sửa cách tính fp32 và chạy lại |
 | [20261231_p006-seceval_sc2_s43-183911](runs/20261231_p006-seceval_sc2_s43-183911/report.md) | e9e4452 | 43 | SecurityEval InS: 56.4 / 31.3 / 13.7 | Chính thức; **đạt** tiêu chí tái lập |
 | [20261231_p006-prompt_sc2_s42-183911](runs/20261231_p006-prompt_sc2_s42-183911/result.json) | e9e4452 | 42 | Không dùng: cùng lỗi patch như seed 43 | **Lỗi**, chạy lại |
 

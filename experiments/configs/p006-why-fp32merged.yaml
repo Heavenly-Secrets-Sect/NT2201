@@ -1,7 +1,7 @@
 # Vì sao InS của LPO trên LLMSecEval cao hơn bài (16.6 so với 12.6)? Biến thể: gộp LPO vào model, fp32, gần cách của tác giả nhất.
-# So với p006-llmseceval (adapter, fp16). Chỉ generation thay đổi; fp32 cần batch 1 để vừa hai T4.
+# So với p006-llmseceval (adapter, fp16). Chỉ generation thay đổi; fp32: trọng số giữ ở bf16 (như bản gốc lưu), chỉ đổi sang fp32 khi tính.
 experiment: p006-why-fp32merged
 model: sc2
 official: true
-generation: {samples_per_prompt: 5, temperature: 0.4, max_new_tokens: 512, batch_size: 1, dtype: float32, merge_lpo: true}
+generation: {samples_per_prompt: 5, temperature: 0.4, max_new_tokens: 512, batch_size: 4, dtype: float32, merge_lpo: true}
 runs: {llmseceval: [lpo]}

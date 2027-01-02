@@ -3,7 +3,7 @@
 > Chốt ngày 30/12/2026. Bài gốc: *Teaching an Old LLM Secure Coding: Localized Preference Optimization on Distilled Preferences*, ACL 2025, [arXiv 2506.00419](https://arxiv.org/abs/2506.00419), [ACL Anthology](https://aclanthology.org/2025.acl-long.1263/).
 > Liên quan: [đề xuất Track 2](de-xuat-track-2.md) (bài toán 6), [gap sinh mã an toàn](scan/gaps-1-secure-codegen.md), [ghi chú buổi 2](ghi-chu.md).
 
-**Trạng thái (2/1/2027):** với adapter công khai, SecurityEval (3 seed), LLMSecEval (10 seed), HumanEvalX, MBXP và DiSCo-Test (3 seed) đạt tiêu chí tái lập. Hai điểm còn lệch: InS của LPO trên LLMSecEval là 16.6, cao hơn 12.6 của bài ở mọi seed, chưa rõ nguyên nhân; Asleep (10 seed) khớp cả ba số nhưng 29 prompt không đủ để chứng minh SFT an toàn hơn gốc. SFT tự train đạt; LPO tự train đang thêm seed ([kế hoạch](ke-hoach-P006.md)). Mã chạy và số liệu: [experiments/](../experiments/README.md).
+**Trạng thái (2/1/2027):** với adapter công khai, SecurityEval (3 seed), LLMSecEval (10 seed), HumanEvalX và DiSCo-Test (5 seed), MBXP (3 seed) đạt tiêu chí tái lập. Hai điểm còn lệch: InS của LPO trên LLMSecEval là 16.6, cao hơn 12.6 của bài ở mọi seed, chưa rõ nguyên nhân; Asleep (10 seed) khớp cả ba số nhưng 29 prompt không đủ để chứng minh SFT an toàn hơn gốc. SFT tự train đạt; LPO tự train đang thêm seed ([kế hoạch](ke-hoach-P006.md)). Mã chạy và số liệu: [experiments/](../experiments/README.md).
 
 **Mục tiêu đầu tiên: tái lập kết quả gốc (câu hỏi 1).** Chưa làm câu hỏi 3 và 4 trước khi xong các việc sau:
 
@@ -12,7 +12,8 @@
 - [x] Thêm hai seed cho SecurityEval và LLMSecEval: [SecurityEval](../experiments/runs/seeds_seceval.md), [LLMSecEval](../experiments/runs/seeds_llmseceval.md)
 - [x] Câu hỏi 2 (phần prompt), 3 seed: [bảng gộp](../experiments/runs/seeds_prompt.md)
 - [x] LLMSecEval và Asleep đủ 10 seed (42–51)
-- [ ] DiSCo-Test và HumanEvalX seed 45, 46, đang chạy ([lý do](../experiments/README.md))
+- [x] DiSCo-Test và HumanEvalX đủ 5 seed (42–46), không còn lệch
+- [ ] Tìm nguyên nhân LPO lệch trên LLMSecEval (`p006-why-*`) ([lý do](../experiments/README.md))
 - [x] Seed 43, 44 cho [Asleep, DiSCo-Test](../experiments/runs/seeds_security2.md) và [HumanEvalX](../experiments/runs/seeds_humaneval.md)
 - [x] Asleep và DiSCo-Test (`p006-security2`): [kết quả](../experiments/runs/20261231_p006-security2_sc2_s42-183911/report.md)
 - [x] Khả năng lập trình trên HumanEvalX (`p006-humaneval`): [đạt](../experiments/runs/20261231_p006-humaneval_sc2_s42-174859/report.md)
